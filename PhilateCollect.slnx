@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="PhilateCollect.Data/PhilateCollect.Data.csproj" />
+  <Project Path="PhilateCollect.Entity/PhilateCollect.Entity.csproj" />
+  <Project Path="PhilateCollect/PhilateCollect.csproj" />
+</Solution>
