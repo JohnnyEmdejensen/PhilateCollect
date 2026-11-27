@@ -1,0 +1,51 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace PhilateCollect.Repository
+{
+    public class SupplierDealRepository
+    {
+        private Data.ApiContext _context;
+        public SupplierDealRepository()
+        {
+            Data.ApiContextFactory factory = new();
+            _context = factory.CreateDbContext(null);
+        }
+        public Entity.SupplierDeals? Get(long Id)
+        {
+            return _context.Supplierdeals.FirstOrDefault(x => x.Id == Id && !x.IsDeleted);
+        }
+        public List<Entity.SupplierDeals>? GetAll()
+        {
+            return _context.Supplierdeals.Where(x => !x.IsDeleted).ToList();
+        }
+        public Entity.SupplierDeals? Create(Entity.SupplierDeals? Source)
+        {
+            if (Source == null) return null;
+            _context.Supplierdeals.Add(Source);
+            _context.SaveChanges();
+            return Source;
+        }
+        public Entity.SupplierDeals? Update(Entity.SupplierDeals? Source)
+        {
+            if (Source == null) return null;
+            var record = Get(Source.Id);
+            if (record == null) return null;
+            record.Items = Source.Items;
+            record.Price = Source.Price;
+            record.Purchased = Source.Purchased;
+            record.SupplierId = Source.SupplierId;
+            _context.SaveChanges();
+            return record;
+        }
+        public Entity.SupplierDeals? delete(long Id)
+        {
+            var record = Get(Id);
+            if (record == null) return null;
+            record.IsDeleted = false;
+            _context.SaveChanges();
+            return record;
+        }
+    }
+}

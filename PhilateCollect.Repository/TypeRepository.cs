@@ -1,0 +1,51 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace PhilateCollect.Repository
+{
+    public class TypeRepository
+    {
+        private Data.ApiContext _context;
+        public TypeRepository()
+        {
+            Data.ApiContextFactory factory = new();
+            _context = factory.CreateDbContext(null);
+        }
+
+        public Entity.Tyype? Get(long Id)
+        {
+            return _context.Types.FirstOrDefault(x => x.Id == Id && !x.IsDeleted);
+        }
+        public List<Entity.Tyype>? GetAll()
+        {
+            return _context.Types.Where(x => !x.IsDeleted).ToList();
+        }
+        public Entity.Tyype? Create(Entity.Tyype? Source)
+        {
+            if (Source == null) return null;
+            _context.Types.Add(Source);
+            _context.SaveChanges();
+            return Source;
+        }
+        public Entity.Tyype? Update(Entity.Tyype? Source)
+        {
+            if (Source == null) return null;
+            var record = Get(Source.Id);
+            if (record == null) return null;
+            record.Key = Source.Key;
+            record.Value = Source.Value;
+            record.UKValue = Source.UKValue;
+            _context.SaveChanges();
+            return record;
+        }
+        public Entity.Tyype? Delete(long Id)
+        {
+            var record = Get(Id);
+            if (record == null) return null;
+            record.IsDeleted = true;
+            _context.SaveChanges();
+            return record;
+        }
+    }
+}

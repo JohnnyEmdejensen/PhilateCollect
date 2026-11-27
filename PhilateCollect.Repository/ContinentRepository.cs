@@ -1,0 +1,50 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace PhilateCollect.Repository
+{
+    public class ContinentRepository
+    {
+        Data.ApiContext _context;
+        public ContinentRepository()
+        {
+            Data.ApiContextFactory factory = new Data.ApiContextFactory();
+            _context = factory.CreateDbContext(null);
+        }
+
+        public Entity.Continent? Get(long Id)
+        {
+            return _context.Continents.FirstOrDefault(x => x.Id == Id && !x.IsDeleted);
+        }
+        public List<Entity.Continent>? GetAll()
+        {
+            return _context.Continents.Where(x => !x.IsDeleted).ToList();
+        }
+        public Entity.Continent? Create(Entity.Continent? Source)
+        {
+            if (Source == null) return null;
+            _context.Add(Source);
+            _context.SaveChanges();
+            return Source;
+        }
+        public Entity.Continent? Update(Entity.Continent? Source)
+        {
+            if (Source == null) return;
+            var record = Get(Source.Id);
+            if (record == null) return null;
+            record.Key = Source.Key;
+            record.Value = Source.Value;
+            _context.SaveChanges();
+            return record;
+        }
+        public Entity.Continent? Delete(long Id)
+        {
+            var record = Get(Id);
+            if (record == null) return null;
+            record.IsDeleted = true;
+            _context.SaveChanges();
+            return record;
+        }
+    }
+}

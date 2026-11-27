@@ -1,0 +1,50 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace PhilateCollect.Repository
+{
+    public class PublicationCountryRepository
+    {
+        Data.ApiContext _context;
+        public PublicationCountryRepository()
+        {
+            Data.ApiContextFactory factory = new Data.ApiContextFactory();
+            _context = factory.CreateDbContext(null);
+        }
+
+        public Entity.PublicationCountry? Get(long Id)
+        {
+            return _context.Publicationcountries.FirstOrDefault(x => x.Id == Id && !x.IsDeleted);
+        }
+        public List<Entity.PublicationCountry>? GetAll()
+        {
+            return _context.Publicationcountries.Where(x => !x.IsDeleted).ToList();
+        }
+        public Entity.PublicationCountry? Create(Entity.PublicationCountry? Source)
+        {
+            if (Source == null) return null;
+            _context.Publicationcountries.Add(Source);
+            _context.SaveChanges();
+            return Source;
+        }
+        public Entity.PublicationCountry? Update(Entity.PublicationCountry? Source)
+        {
+            if (Source == null) return null;
+            var record = Get(Source.Id);
+            if (record == null) return null;
+            record.Key = Source.Key;
+            record.Value = Source.Value;
+            record.UKValue = Source.UKValue;
+            return record;
+        }
+        public Entity.PublicationCountry? Delete(long Id)
+        {
+            var record = Get(Id);
+            if (record == null) return null;
+            record.IsDeleted = true;
+            _context.SaveChanges();
+            return record;
+        }
+    }
+}

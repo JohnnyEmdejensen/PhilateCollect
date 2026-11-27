@@ -31,5 +31,25 @@ namespace PhilateCollect.Data
         {
             base.OnModelCreating(modelBuilder);
         }
+
+        public DbSet<Entity.Continent> Continents { get; set; }
+        public DbSet<Entity.Country> Countries { get; set; }
+        public DbSet<Entity.PublicationCountry> Publicationcountries { get; set; }
+        public DbSet<Entity.Category> Categories { get; set; }
+        public DbSet<Entity.Color> Colors { get; set; }
+        public DbSet<Entity.Imperforation> Imperforations { get; set; }
+        public DbSet<Entity.Coin> Coins { get; set; }
+        public DbSet<Entity.Catalog> Catalogs { get; set; }
+        public DbSet<Entity.Topic> Topics { get; set; }
+        public DbSet<Entity.Classs> Classes { get; set; }
+        public DbSet<Entity.Tyype> Types { get; set; }
+        public DbSet<Entity.Location> Locations { get; set; }
+        public DbSet<Entity.Condition> Conditions { get; set; }
+        public DbSet<Entity.Stamp> Stamps { get; set; }
+        public DbSet<Entity.StampImage> Stampimages { get; set; }
+        public DbSet<Entity.Stock> Stocks { get; set; }
+        public DbSet<Entity.Supplier> Suppliers { get; set; }
+        public DbSet<Entity.SupplierDeals> Supplierdeals { get; set; }
+
     }
 }
