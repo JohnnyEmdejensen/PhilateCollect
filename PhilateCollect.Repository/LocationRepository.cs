@@ -48,4 +48,12 @@ namespace PhilateCollect.Repository
         }
 
     }
+    public class LocationEventArgs : EventArgs
+    {
+        public Entity.Location Location { get; private set; }
+        public LocationEventArgs(Entity.Location location)
+        {
+            Location = location;
+        }
+    }
 }

@@ -47,4 +47,12 @@ namespace PhilateCollect.Repository
             return record;
         }
     }
+    public class ColorEventArgs : EventArgs
+    {
+        public Entity.Color Color { get; private set; }
+        public ColorEventArgs(Entity.Color color)
+        {
+            Color = color;
+        }
+    }
 }

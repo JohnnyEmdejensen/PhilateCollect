@@ -48,4 +48,13 @@ namespace PhilateCollect.Repository
             return record;
         }
     }
+
+    public class SupplierDealEventArgs : EventArgs
+    {
+        public Entity.SupplierDeals SupplierDeal { get; private set }
+        public SupplierDealEventArgs(Entity.SupplierDeals supplierdeal)
+        {
+            SupplierDeal = supplierdeal;
+        }
+    }
 }

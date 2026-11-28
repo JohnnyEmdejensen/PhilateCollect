@@ -47,4 +47,12 @@ namespace PhilateCollect.Repository
             return record;
         }
     }
+    public class ContinentEventArgs : EventArgs
+    {
+        public Entity.Continent Continent { get; private set; }
+        public ContinentEventArgs(Entity.Continent continent)
+        {
+            Continent = continent;
+        }
+    }
 }

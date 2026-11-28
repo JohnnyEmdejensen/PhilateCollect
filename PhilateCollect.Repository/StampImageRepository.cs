@@ -47,4 +47,12 @@ namespace PhilateCollect.Repository
             return record;
         }
     }
+    public class StampImageEventArgs : EventArgs
+    {
+        public Entity.StampImage StampImage { get; private set; }
+        public StampImageEventArgs(Entity.StampImage stampimage)
+        {
+            StampImage = stampimage;
+        }
+    }
 }

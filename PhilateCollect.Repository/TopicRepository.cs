@@ -47,4 +47,12 @@ namespace PhilateCollect.Repository
             return record;
         }
     }
+    public class TopicEventArgs : EventArgs
+    {
+        public Entity.Topic Topic { get; private set; }
+        public TopicEventArgs(Entity.Topic topic)
+        {
+            Topic = topic;
+        }
+    }
 }

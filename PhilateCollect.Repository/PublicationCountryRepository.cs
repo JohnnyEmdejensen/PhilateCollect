@@ -47,4 +47,12 @@ namespace PhilateCollect.Repository
             return record;
         }
     }
+    public class PublicationCountryEventArgs : EventArgs
+    {
+        public Entity.PublicationCountry PublicationCountry { get; private set; }
+        public PublicationCountryEventArgs(Entity.PublicationCountry publicationcountry)
+        {
+            PublicationCountry = publicationcountry;
+        }
+    }
 }

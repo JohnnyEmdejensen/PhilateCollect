@@ -48,4 +48,12 @@ namespace PhilateCollect.Repository
             return record;
         }
     }
+    public class TypeEventArgs : EventArgs
+    {
+        public Entity.Tyype Tyype { get; private set; }
+        public TypeEventArgs(Entity.Tyype tyype)
+        {
+            Tyype = tyype;
+        }
+    }
 }

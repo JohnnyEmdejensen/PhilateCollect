@@ -49,4 +49,12 @@ namespace PhilateCollect.Repository
             return record;
         }
     }
+    public class StockEventArgs : EventArgs
+    {
+        public Entity.Stock Stock { get; set; }
+        public StockEventArgs(Entity.Stock stock)
+        {
+            Stock = stock;
+        }
+    }
 }

@@ -48,4 +48,12 @@ namespace PhilateCollect.Repository
         }
 
     }
+    public class ConditionEventArgs : EventArgs
+    {
+        public Entity.Condition Condition { get; private set; }
+        public ConditionEventArgs(Entity.Condition condition)
+        {
+            Condition = condition;
+        }
+    }
 }

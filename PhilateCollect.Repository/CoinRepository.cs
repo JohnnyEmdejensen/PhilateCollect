@@ -47,4 +47,12 @@ namespace PhilateCollect.Repository
             return record;
         }
     }
+    public class CoinEventArgs : EventArgs
+    {
+        public Entity.Coin Coin { get; private set; }
+        public CoinEventArgs(Entity.Coin coin)
+        {
+            Coin = coin;
+        }
+    }
 }

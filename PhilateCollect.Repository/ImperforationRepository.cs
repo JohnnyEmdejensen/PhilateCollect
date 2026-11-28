@@ -44,4 +44,12 @@ namespace PhilateCollect.Repository
         }
 
     }
+    public class ImperforationEventArgs : EventArgs
+    {
+        public Entity.Imperforation Imperforation { get; private set; }
+        public ImperforationEventArgs(Entity.Imperforation imperforation)
+        {
+            Imperforation = imperforation;
+        }
+    }
 }

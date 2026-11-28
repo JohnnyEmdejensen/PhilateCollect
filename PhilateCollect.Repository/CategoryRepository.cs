@@ -46,4 +46,12 @@ namespace PhilateCollect.Repository
             return _context.Categories.FirstOrDefault(x => x.Id == Id && !x.IsDeleted);
         }
     }
+    public class CategoryEventArgs : EventArgs
+    {
+        public Entity.Category Category { get; private set; }
+        public CategoryEventArgs(Entity.Category category)
+        {
+            Category = category;
+        }
+    }
 }

@@ -64,4 +64,12 @@ namespace PhilateCollect.Repository
             return record;
         }
     }
+    public class StampEventArgs : EventArgs
+    {
+        public Entity.Stamp Stamp { get; private set; }
+        public StampEventArgs(Entity.Stamp stamp)
+        {
+            Stamp = stamp;
+        }
+    }
 }
