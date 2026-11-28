@@ -29,6 +29,7 @@ namespace PhilateCollect.Repository
             if (Source == null) return null;
             _context.Imperforations.Add(Source);
             _context.SaveChanges();
+            ImperforationCreated?.Invoke(this, new(Source));
             return Source;
         }
         public Entity.Imperforation? Update(Entity.Imperforation? Source)
@@ -36,6 +37,11 @@ namespace PhilateCollect.Repository
             if (Source == null) return null;
             var record = Get(Source.Id);
             if (record == null) return null;
+            record.Key = Source.Key;
+            record.Value = Source.Value;
+            record.UKValue = Source.UKValue;
+            _context.SaveChanges();
+            ImperforationUpdated?.Invoke(this, new(record));
             return record;
         }
         public Entity.Imperforation? Delete(long Id)
@@ -44,6 +50,7 @@ namespace PhilateCollect.Repository
             if (record == null) return null;
             record.IsDeleted = true;
             _context.SaveChanges();
+            ImperforationDeleted?.Invoke(this, new(record));
             return record;
         }
 

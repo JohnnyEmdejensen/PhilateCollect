@@ -30,6 +30,7 @@ namespace PhilateCollect.Repository
             if (Source == null) return null;
             _context.Add(Source);
             _context.SaveChanges();
+            ContinentCreated?.Invoke(this, new(Source));
             return Source;
         }
         public Entity.Continent? Update(Entity.Continent? Source)
@@ -40,6 +41,7 @@ namespace PhilateCollect.Repository
             record.Key = Source.Key;
             record.Value = Source.Value;
             _context.SaveChanges();
+            ContinentUpdated?.Invoke(this, new(record));
             return record;
         }
         public Entity.Continent? Delete(long Id)
@@ -48,6 +50,7 @@ namespace PhilateCollect.Repository
             if (record == null) return null;
             record.IsDeleted = true;
             _context.SaveChanges();
+            ContinentDeleted?.Invoke(this, new(record));
             return record;
         }
     }

@@ -29,6 +29,7 @@ namespace PhilateCollect.Repository
             if (Source == null) return null;
             _context.Suppliers.Add(Source);
             _context.SaveChanges();
+            SupplierCreated?.Invoke(this, new(Source));
             return Source;
         }
         public Entity.Supplier? Update(Entity.Supplier? Source)
@@ -42,6 +43,7 @@ namespace PhilateCollect.Repository
             record.Name = Source.Name;
             record.Zipcode = Source.Zipcode;
             _context.SaveChanges();
+            SupplierUpdated?.Invoke(this, new(record));
             return record;
         }
         public Entity.Supplier? Delete(long Id)
@@ -50,6 +52,7 @@ namespace PhilateCollect.Repository
             if (record == null) return null;
             record.IsDeleted = true;
             _context.SaveChanges();
+            SupplierDeleted?.Invoke(this, new(record));
             return record;
         }
     }

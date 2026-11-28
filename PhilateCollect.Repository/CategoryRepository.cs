@@ -30,6 +30,7 @@ namespace PhilateCollect.Repository
             if (Source == null) return null;
             _context.Categories.Add(Source);
             _context.SaveChanges();
+            CategoryCreated?.Invoke(this, new(Source));
             return Source;
         }
         public Entity.Category? Update(Entity.Category? Source)
@@ -40,6 +41,8 @@ namespace PhilateCollect.Repository
             record.Key = Source.Key;
             record.Value = Source.Value;
             record.UKValue = Source.UKValue;
+            _context.SaveChanges();
+            CategoryUpdated?.Invoke(this, new(record));
             return record;
         }
         public Entity.Category? Delete(long Id)
@@ -47,7 +50,9 @@ namespace PhilateCollect.Repository
             var record = Get(Id);
             if (record == null) return null;
             record.IsDeleted = true;
-            return _context.Categories.FirstOrDefault(x => x.Id == Id && !x.IsDeleted);
+            _context.SaveChanges();
+            CategoryDeleted?.Invoke(this, new(record));
+            return record;
         }
     }
     public class CategoryEventArgs : EventArgs

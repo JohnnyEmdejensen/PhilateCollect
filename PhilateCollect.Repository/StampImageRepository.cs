@@ -29,6 +29,7 @@ namespace PhilateCollect.Repository
             if (Source == null) return null;
             _context.Stampimages.Add(Source);
             _context.SaveChanges();
+            StampImageCreated?.Invoke(this, new(Source));
             return Source;
         }
         public Entity.StampImage? Update(Entity.StampImage? Source)
@@ -40,6 +41,7 @@ namespace PhilateCollect.Repository
             record.SearchingImage = Source.SearchingImage;
             record.StampId = Source.StampId;
             _context.SaveChanges();
+            StampImageUpdated?.Invoke(this, new(record));
             return record;
         }
         public Entity.StampImage? Delete(long Id)
@@ -48,6 +50,7 @@ namespace PhilateCollect.Repository
             if (record == null) return record;
             record.IsDeleted = true;
             _context.SaveChanges();
+            StampImageDeleted?.Invoke(this, new(record));
             return record;
         }
     }

@@ -29,6 +29,7 @@ namespace PhilateCollect.Repository
             if (Source == null) return null;
             _context.Stocks.Add(Source);
             _context.SaveChanges();
+            StockCreated?.Invoke(this, new(Source));
             return Source;
         }
         public Entity.Stock? Update(Entity.Stock? Source)
@@ -42,6 +43,7 @@ namespace PhilateCollect.Repository
             record.StampId = Source.StampId;
             record.SupplierDealId = Source.SupplierDealId;
             _context.SaveChanges();
+            StockUpdated?.Invoke(this, new(record));
             return record;
         }
         public Entity.Stock? Delete(long Id)
@@ -50,6 +52,7 @@ namespace PhilateCollect.Repository
             if (record == null) return null;
             record.IsDeleted = true;
             _context.SaveChanges();
+            StockDeleted?.Invoke(this, new(record));
             return record;
         }
     }

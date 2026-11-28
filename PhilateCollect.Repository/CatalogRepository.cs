@@ -30,6 +30,7 @@ namespace PhilateCollect.Repository
             if (Source == null) return null;
             _context.Catalogs.Add(Source);
             _context.SaveChanges();
+            CatalogCreated?.Invoke(this, new(Source));
             return Source;
         }
         public Entity.Catalog? Update(Entity.Catalog? Source)
@@ -41,6 +42,7 @@ namespace PhilateCollect.Repository
             record.Value = Source.Value;
             record.UKValue = Source.UKValue;
             _context.SaveChanges();
+            CatalogUpdated?.Invoke(this, new(record));
             return record;
         }
         public Entity.Catalog? Delete(long Id)
@@ -49,6 +51,7 @@ namespace PhilateCollect.Repository
             if (record == null) return null;
             record.IsDeleted = true;
             _context.SaveChanges();
+            CatalogDeleted?.Invoke(this, new(record));
             return record;
         }
     }

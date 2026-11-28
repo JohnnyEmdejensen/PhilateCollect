@@ -29,6 +29,7 @@ namespace PhilateCollect.Repository
             if (Source == null) return null;
             _context.Coins.Add(Source);
             _context.SaveChanges();
+            CoinCreated?.Invoke(this, new(Source));
             return Source;
         }
         public Entity.Coin? Update(Entity.Coin? Source)
@@ -40,6 +41,7 @@ namespace PhilateCollect.Repository
             record.Value = Source.Value;
             record.UKValue = Source.UKValue;
             _context.SaveChanges();
+            CoinUpdated?.Invoke(this, new(record));
             return record;
         }
         public Entity.Coin? Delete(long Id)
@@ -48,6 +50,7 @@ namespace PhilateCollect.Repository
             if (record == null) return null;
             record.IsDeleted = true;
             _context.SaveChanges();
+            CoinDeleted?.Invoke(this, new(record));
             return record;
         }
     }

@@ -30,6 +30,7 @@ namespace PhilateCollect.Repository
             if (Source == null) return null;
             _context.Colors.Add(Source);
             _context.SaveChanges();
+            ColorCreated?.Invoke(this, new(Source));
             return Source;
         }
         public Entity.Color? Update(Entity.Color? Source)
@@ -40,6 +41,8 @@ namespace PhilateCollect.Repository
             record.Key = Source.Key;
             record.Value = Source.Value;
             record.UKValue = Source.UKValue;
+            _context.SaveChanges();
+            ColorUpdated?.Invoke(this, new(record));
             return record;
         }
         public Entity.Color? Delete(long Id)
@@ -48,6 +51,7 @@ namespace PhilateCollect.Repository
             if (record == null) return null;
             record.IsDeleted = false;
             _context.SaveChanges();
+            ColorDeleted?.Invoke(this, new(record));
             return record;
         }
     }

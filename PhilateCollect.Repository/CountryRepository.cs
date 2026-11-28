@@ -29,6 +29,7 @@ namespace PhilateCollect.Repository
             if (Source == null) return null;
             _context.Countries.Add(Source);
             _context.SaveChanges();
+            CountryCreated?.Invoke(this, new(Source));
             return Source;
         }
         public Entity.Country? Update(Entity.Country? Source)
@@ -41,6 +42,7 @@ namespace PhilateCollect.Repository
             record.Name = Source.Name;
             record.Number = Source.Number;
             _context.SaveChanges();
+            CountryUpdated?.Invoke(this, new(record));
             return record;
         }
         public Entity.Country? Delete(long Id)
@@ -49,6 +51,7 @@ namespace PhilateCollect.Repository
             if (record == null) return null;
             record.IsDeleted = true;
             _context.SaveChanges();
+            CountryDeleted?.Invoke(this, new(record));
             return record;
         }
     }
