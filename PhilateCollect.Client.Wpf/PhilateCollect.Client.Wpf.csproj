@@ -1,0 +1,57 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Images\address_book2_16.png" />
+    <None Remove="Images\address_book2_24.png" />
+    <None Remove="Images\address_book2_32.png" />
+    <None Remove="Images\address_book2_48.png" />
+    <None Remove="Images\close.png" />
+    <None Remove="Images\close_pas.png" />
+    <None Remove="Images\maximize.png" />
+    <None Remove="Images\maximize_pas.png" />
+    <None Remove="Images\minimize.png" />
+    <None Remove="Images\minimize_pas.png" />
+    <None Remove="Images\photo_portrait_16.png" />
+    <None Remove="Images\photo_portrait_24.png" />
+    <None Remove="Images\photo_portrait_32.png" />
+    <None Remove="Images\photo_portrait_48.png" />
+    <None Remove="Images\photo_scenery_16.png" />
+    <None Remove="Images\photo_scenery_24.png" />
+    <None Remove="Images\photo_scenery_32.png" />
+    <None Remove="Images\photo_scenery_48.png" />
+    <None Remove="Images\restore.png" />
+    <None Remove="Images\restore_pas.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Images\address_book2_16.png" />
+    <Resource Include="Images\address_book2_24.png" />
+    <Resource Include="Images\address_book2_32.png" />
+    <Resource Include="Images\address_book2_48.png" />
+    <Resource Include="Images\close.png" />
+    <Resource Include="Images\close_pas.png" />
+    <Resource Include="Images\maximize.png" />
+    <Resource Include="Images\maximize_pas.png" />
+    <Resource Include="Images\minimize.png" />
+    <Resource Include="Images\minimize_pas.png" />
+    <Resource Include="Images\photo_portrait_16.png" />
+    <Resource Include="Images\photo_portrait_24.png" />
+    <Resource Include="Images\photo_portrait_32.png" />
+    <Resource Include="Images\photo_portrait_48.png" />
+    <Resource Include="Images\photo_scenery_16.png" />
+    <Resource Include="Images\photo_scenery_24.png" />
+    <Resource Include="Images\photo_scenery_32.png" />
+    <Resource Include="Images\photo_scenery_48.png" />
+    <Resource Include="Images\restore.png" />
+    <Resource Include="Images\restore_pas.png" />
+  </ItemGroup>
+
+</Project>
