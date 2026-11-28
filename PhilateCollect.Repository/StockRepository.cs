@@ -6,6 +6,10 @@ namespace PhilateCollect.Repository
 {
     public class StockRepository
     {
+        public delegate void StockEventHandler(object sender, StockEventArgs e);
+        public event StockEventHandler? StockCreated;
+        public event StockEventHandler? StockUpdated;
+        public event StockEventHandler? StockDeleted;
         Data.ApiContext _context;
         public StockRepository()
         {

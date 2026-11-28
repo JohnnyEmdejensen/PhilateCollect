@@ -6,6 +6,10 @@ namespace PhilateCollect.Repository
 {
     public class PublicationCountryRepository
     {
+        public delegate void PublicationCountryEventHandler(object sender, PublicationCountryEventArgs e);
+        public event PublicationCountryEventHandler? PublicationCountryCreated;
+        public event PublicationCountryEventHandler? PublicationCountryUpdated;
+        public event PublicationCountryEventHandler? PublicationCountryDeleted;
         Data.ApiContext _context;
         public PublicationCountryRepository()
         {

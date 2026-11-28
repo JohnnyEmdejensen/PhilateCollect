@@ -6,6 +6,10 @@ namespace PhilateCollect.Repository
 {
     public class ContinentRepository
     {
+        public delegate void ContinentEventHandler(object sender, ContinentEventArgs e);
+        public event ContinentEventHandler? ContinentCreated;
+        public event ContinentEventHandler? ContinentUpdated;
+        public event ContinentEventHandler? ContinentDeleted;
         Data.ApiContext _context;
         public ContinentRepository()
         {
@@ -30,7 +34,7 @@ namespace PhilateCollect.Repository
         }
         public Entity.Continent? Update(Entity.Continent? Source)
         {
-            if (Source == null) return;
+            if (Source == null) return null;
             var record = Get(Source.Id);
             if (record == null) return null;
             record.Key = Source.Key;

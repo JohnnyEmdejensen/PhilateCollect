@@ -6,6 +6,10 @@ namespace PhilateCollect.Repository
 {
     public class ColorRepository
     {
+        public delegate void ColorEventHandler(object sender, ColorEventArgs e);
+        public event ColorEventHandler? ColorCreated;
+        public event ColorEventHandler? ColorUpdated;
+        public event ColorEventHandler? ColorDeleted;
         private Data.ApiContext _context;
         public ColorRepository()
         {
@@ -36,7 +40,7 @@ namespace PhilateCollect.Repository
             record.Key = Source.Key;
             record.Value = Source.Value;
             record.UKValue = Source.UKValue;
-            return _context.Colors.FirstOrDefault(x => x.Id == Id && !x.IsDeleted);
+            return record;
         }
         public Entity.Color? Delete(long Id)
         {

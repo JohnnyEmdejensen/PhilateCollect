@@ -6,6 +6,10 @@ namespace PhilateCollect.Repository
 {
     public class CoinRepository
     {
+        public delegate void CoinEventHandler(object sender, CoinEventArgs e);
+        public event CoinEventHandler? CoinCreated;
+        public event CoinEventHandler? CoinUpdated;
+        public event CoinEventHandler? CoinDeleted;
         private Data.ApiContext _context;
         public CoinRepository()
         {

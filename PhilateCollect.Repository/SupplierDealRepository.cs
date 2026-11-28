@@ -6,6 +6,10 @@ namespace PhilateCollect.Repository
 {
     public class SupplierDealRepository
     {
+        public delegate void SupplierDealEventHandler(object sender, SupplierDealEventArgs e);
+        public event SupplierDealEventHandler? SupplierDealCreated;
+        public event SupplierDealEventHandler? SupplierDealUpdated;
+        public event SupplierDealEventHandler? SupplierDealDeleted;
         private Data.ApiContext _context;
         public SupplierDealRepository()
         {
@@ -51,7 +55,7 @@ namespace PhilateCollect.Repository
 
     public class SupplierDealEventArgs : EventArgs
     {
-        public Entity.SupplierDeals SupplierDeal { get; private set }
+        public Entity.SupplierDeals SupplierDeal { get; private set; }
         public SupplierDealEventArgs(Entity.SupplierDeals supplierdeal)
         {
             SupplierDeal = supplierdeal;

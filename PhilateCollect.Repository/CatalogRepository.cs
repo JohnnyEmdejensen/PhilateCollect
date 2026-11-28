@@ -6,6 +6,11 @@ namespace PhilateCollect.Repository
 {
     public class CatalogRepository
     {
+        public delegate void CatalogEventHandler(object sender, CatalogEventArgs e);
+        public event CatalogEventHandler? CatalogCreated;
+        public event CatalogEventHandler? CatalogUpdated;
+        public event CatalogEventHandler? CatalogDeleted;
+
         Data.ApiContext _context;
         public CatalogRepository()
         {

@@ -6,6 +6,10 @@ namespace PhilateCollect.Repository
 {
     public class LocationRepository
     {
+        public delegate void LocationEventHandler(object sender, LocationEventArgs e);
+        public event LocationEventHandler? LocationCreated;
+        public event LocationEventHandler? LocationUpdated;
+        public event LocationEventHandler? LocationDeleted;
         private Data.ApiContext _context;
         public LocationRepository()
         {

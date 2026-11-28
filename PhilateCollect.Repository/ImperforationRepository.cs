@@ -6,6 +6,10 @@ namespace PhilateCollect.Repository
 {
     public class ImperforationRepository
     {
+        public delegate void ImperforationEventHandler(object sender, ImperforationEventArgs e);
+        public event ImperforationEventHandler? ImperforationCreated;
+        public event ImperforationEventHandler? ImperforationUpdated;
+        public event ImperforationEventHandler? ImperforationDeleted;
         private Data.ApiContext _context;
         public ImperforationRepository()
         {
@@ -16,7 +20,7 @@ namespace PhilateCollect.Repository
         {
             return _context.Imperforations.FirstOrDefault(x => x.Id == Id && !x.IsDeleted);
         }
-        public Long<Entity.Imperforation>? GetAll()
+        public List<Entity.Imperforation>? GetAll()
         {
             return _context.Imperforations.Where(x => !x.IsDeleted).ToList();
         }
@@ -32,7 +36,7 @@ namespace PhilateCollect.Repository
             if (Source == null) return null;
             var record = Get(Source.Id);
             if (record == null) return null;
-            return _context.Imperforations.FirstOrDefault(x => x.Id == Id && !x.IsDeleted);
+            return record;
         }
         public Entity.Imperforation? Delete(long Id)
         {

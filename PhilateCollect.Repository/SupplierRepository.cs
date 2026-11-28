@@ -6,6 +6,10 @@ namespace PhilateCollect.Repository
 {
     public class SupplierRepository
     {
+        public delegate void SupplierEventHandler(object sender, SupplierEventArgs e);
+        public event SupplierEventHandler? SupplierCreated;
+        public event SupplierEventHandler? SupplierUpdated;
+        public event SupplierEventHandler? SupplierDeleted;
         private Data.ApiContext _context;
         public SupplierRepository()
         {

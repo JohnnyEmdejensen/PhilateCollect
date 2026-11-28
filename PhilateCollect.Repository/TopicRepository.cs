@@ -6,6 +6,10 @@ namespace PhilateCollect.Repository
 {
     public class TopicRepository
     {
+        public delegate void TopicEventHandler(object sender, TopicEventArgs e);
+        public event TopicEventHandler? TopicCreated;
+        public event TopicEventHandler? TopicUpdated;
+        public event TopicEventHandler? TopicDeleted;
         Data.ApiContext _context;
         public TopicRepository()
         {

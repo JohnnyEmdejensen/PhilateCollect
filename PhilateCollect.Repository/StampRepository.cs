@@ -6,6 +6,10 @@ namespace PhilateCollect.Repository
 {
     public class StampRepository
     {
+        public delegate void StampEventHandler(object sender, StampEventArgs e);
+        public event StampEventHandler? StampCreated;
+        public event StampEventHandler? StampUpdated;
+        public event StampEventHandler? StampDeleted;
         private Data.ApiContext _context;
         public StampRepository()
         {

@@ -6,6 +6,10 @@ namespace PhilateCollect.Repository
 {
     public class ConditionRepository
     {
+        public delegate void ConditionEventHandler(object sender, ConditionEventArgs e);
+        public event ConditionEventHandler? ConditionCreated;
+        public event ConditionEventHandler? ConditionUpdated;
+        public event ConditionEventHandler? ConditionDeleted;
         private Data.ApiContext _context;
         public ConditionRepository()
         {

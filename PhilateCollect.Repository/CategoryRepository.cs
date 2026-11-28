@@ -6,6 +6,10 @@ namespace PhilateCollect.Repository
 {
     public class CategoryRepository
     {
+        public delegate void CategoryEventHandler(object sender, CategoryEventArgs e);
+        public event CategoryEventHandler? CategoryCreated;
+        public event CategoryEventHandler? CategoryUpdated;
+        public event CategoryEventHandler? CategoryDeleted;
         Data.ApiContext _context;
         public CategoryRepository()
         {

@@ -6,6 +6,10 @@ namespace PhilateCollect.Repository
 {
     public class TypeRepository
     {
+        public delegate void TypeEventHandler(object sender, TypeEventArgs e);
+        public event TypeEventHandler? TypeCreated;
+        public event TypeEventHandler? TypeUpdated;
+        public event TypeEventHandler? TypeDeleted;
         private Data.ApiContext _context;
         public TypeRepository()
         {

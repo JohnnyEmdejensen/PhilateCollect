@@ -6,6 +6,10 @@ namespace PhilateCollect.Repository
 {
     public class CountryRepository
     {
+        public delegate void CountryEventHandler(object sender, CountryEventArgs e);
+        public event CountryEventHandler? CountryCreated;
+        public event CountryEventHandler? CountryUpdated;
+        public event CountryEventHandler? CountryDeleted;
         Data.ApiContext _context;
         public CountryRepository()
         {
@@ -51,7 +55,7 @@ namespace PhilateCollect.Repository
 
     public class CountryEventArgs : EventArgs
     {
-        public Entity.Country Country { get; private set }
+        public Entity.Country Country { get; private set; }
         public CountryEventArgs(Entity.Country country)
         {
             Country = country;
