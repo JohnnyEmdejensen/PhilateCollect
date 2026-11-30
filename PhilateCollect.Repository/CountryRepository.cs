@@ -41,6 +41,7 @@ namespace PhilateCollect.Repository
             record.IsoCode = Source.IsoCode;
             record.Name = Source.Name;
             record.Number = Source.Number;
+            record.FlagImage = Source.FlagImage;
             _context.SaveChanges();
             CountryUpdated?.Invoke(this, new(record));
             return record;

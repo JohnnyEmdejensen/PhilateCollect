@@ -36,6 +36,8 @@
     <system:String x:Key="country.header.isocode">Isocode</system:String>
     <system:String x:Key="country.header.number">Number</system:String>
     <system:String x:Key="country.header.continent">Continent</system:String>
+    <system:String x:Key="country.header.flag">PASTE FLAG PICTURE</system:String>
+    <system:String x:Key="country.header.pasteflag">PASTE FLAG</system:String>
     <system:String x:Key="country.grid.column.header.name">Name</system:String>
     <system:String x:Key="country.grid.column.header.isocode">Iso</system:String>
     <system:String x:Key="country.grid.column.header.number">Number</system:String>

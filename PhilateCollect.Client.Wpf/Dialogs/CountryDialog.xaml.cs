@@ -1,6 +1,7 @@
 ﻿using Microsoft.VisualBasic;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Text;
 using System.Transactions;
 using System.Windows;
@@ -53,6 +54,7 @@ namespace PhilateCollect.Client.Wpf.Dialogs
         private void DoAdd()
         {
             _country = new();
+            imgDialogFlag.Source = null;
             DataContext = _country;
             SetGui();
             txtName.Focus();
@@ -72,16 +74,19 @@ namespace PhilateCollect.Client.Wpf.Dialogs
         {
             _country = DataContext as Entity.Country;
             if (_country == null || !DataValidated()) return;
+            var c = Mouse.OverrideCursor;
+            Mouse.OverrideCursor = Cursors.Wait;
             if (_country.Id == 0)
             {
                 _country = App.DataShare.Repositories.CountryRepository.Create(_country);
             }
             else
             {
-                _country = App.DataShare.Repositories.CountryRepository.Create(_country);
+                _country = App.DataShare.Repositories.CountryRepository.Update(_country);
             }
             DataContext = _country;
             SetGui();
+            Mouse.OverrideCursor = c;
             if (CloseAfter)
             {
                 DoClose();
@@ -155,6 +160,19 @@ namespace PhilateCollect.Client.Wpf.Dialogs
 
         private void CountryDialog_ContentRendered(object? sender, EventArgs e)
         {
+            _country = DataContext as Entity.Country;
+            if (_country != null)
+            {
+                if (_country.FlagImage != null)
+                {
+                    var src = App.ToolsHelper.ConvertByteArrayToBitmapImage(_country.FlagImage);
+                    if (src != null)
+                    {
+                        imgDialogFlag.Source = src;
+                        imgDialogFlag.Visibility = Visibility.Visible;
+                    }
+                }
+            }
             SetGui();
             SetEnvironments();
         }
@@ -239,8 +257,49 @@ namespace PhilateCollect.Client.Wpf.Dialogs
         {
             _country = dgCountries.SelectedItem as Entity.Country;
             DataContext = _country;
+            if (_country != null)
+            {
+                if (_country.FlagImage != null)
+                {
+                    var src = App.ToolsHelper.ConvertByteArrayToBitmapImage(_country.FlagImage);
+                    if (src != null)
+                    {
+                        imgDialogFlag.Source = src;
+                        imgDialogFlag.Visibility = Visibility.Visible;
+                    }
+                }
+            }
             SetGui();
             txtName.Focus();
+        }
+
+        private void btnPaste_Click(object sender, RoutedEventArgs e)
+        {
+            _country = DataContext as Entity.Country;
+            if (_country == null) return;
+            var c = Mouse.OverrideCursor;
+            Mouse.OverrideCursor = Cursors.Wait;
+            if (Clipboard.ContainsImage())
+            {
+                BitmapSource? src = Clipboard.GetImage();
+                imgDialogFlag.Source = src;
+                imgDialogFlag.Visibility = Visibility.Visible;
+
+                PngBitmapEncoder encoder = new PngBitmapEncoder();
+                MemoryStream memoryStream = new MemoryStream();
+                BitmapImage bImg = new BitmapImage();
+                encoder.Frames.Add(BitmapFrame.Create(src));
+                encoder.Save(memoryStream);
+                memoryStream.Position = 0;
+                bImg.BeginInit();
+                bImg.StreamSource = memoryStream;
+                bImg.EndInit();
+                var data = App.ToolsHelper.ConvertImageToByteArray(bImg);
+                _country.FlagImage = data;
+                DataContext = _country;
+                DoSave(false);
+            }
+            Mouse.OverrideCursor = c;
         }
     }
 }

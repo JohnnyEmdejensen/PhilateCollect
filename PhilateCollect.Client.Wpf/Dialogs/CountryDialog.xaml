@@ -46,8 +46,14 @@
                 <Grid Grid.Column="0">
                     
                 </Grid>
+                <Canvas Grid.Column="2" Margin="8 ">
+                    <Canvas.Left>0</Canvas.Left>
+                    <Canvas.Top>0</Canvas.Top>
+                    <Image Source="/Images/earth_48.png" Width="48" Height="48"></Image>
+                    <Image x:Name="imgDialogState" Visibility="Collapsed" Source="/Images/add_24.png" Width="24" Height="24" Stretch="Fill" Canvas.Left="0" Canvas.Top="0" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                    <Image x:Name="imgDialogFlag" Visibility="Collapsed"  Source="/Images/add_24.png" Width="24" Height="24" Stretch="Fill" Canvas.Left="32" Canvas.Top="32" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                </Canvas>
                 <Grid Grid.Column="2" Margin="8">
-                    <Image Source="/Images/earth_48.png"></Image>
                 </Grid>
             </Grid>
             <Label Grid.Row="3" Background="{DynamicResource desktop.bordercolor}"></Label>
@@ -108,28 +114,43 @@
                         <TextBox x:Name="txtName" Grid.Row="1" MaxLength="128" Text="{Binding Name}"></TextBox>
                     </Grid>
                     <Grid Grid.Row="2">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="16"></RowDefinition>
-                            <RowDefinition></RowDefinition>
-                        </Grid.RowDefinitions>
-                        <Label Content="{DynamicResource country.header.isocode}" Style="{StaticResource HeaderLabel}"></Label>
-                        <TextBox Grid.Row="1" MaxLength="8" Text="{Binding IsoCode}" Width="80" HorizontalAlignment="Left"></TextBox>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition></ColumnDefinition>
+                            <ColumnDefinition Width="8"></ColumnDefinition>
+                            <ColumnDefinition></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+                        <Grid Grid.Column="0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="16"></RowDefinition>
+                                <RowDefinition></RowDefinition>
+                            </Grid.RowDefinitions>
+                            <Label Content="{DynamicResource country.header.isocode}" Style="{StaticResource HeaderLabel}"></Label>
+                            <TextBox Grid.Row="1" MaxLength="8" Text="{Binding IsoCode}"></TextBox>
+                        </Grid>
+                        <Grid Grid.Column="2">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="16"></RowDefinition>
+                                <RowDefinition></RowDefinition>
+                            </Grid.RowDefinitions>
+                            <Label Content="{DynamicResource country.header.number}" Style="{StaticResource HeaderLabel}"></Label>
+                            <TextBox Grid.Row="1" MaxLength="6" Text="{Binding Number}"></TextBox>
+                        </Grid>
                     </Grid>
                     <Grid Grid.Row="4">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="16"></RowDefinition>
                             <RowDefinition></RowDefinition>
                         </Grid.RowDefinitions>
-                        <Label Content="{DynamicResource country.header.number}" Style="{StaticResource HeaderLabel}"></Label>
-                        <TextBox Grid.Row="1" MaxLength="6" Text="{Binding Number}" Width="80" HorizontalAlignment="Left"></TextBox>
+                        <Label x:Name="lblContinent" MouseLeftButtonDown="lblContinent_MouseLeftButtonDown" Content="{DynamicResource country.header.continent}" Style="{StaticResource HeaderLabelClickAble}"></Label>
+                        <ComboBox Grid.Row="1" x:Name="cboContinent" SelectedValue="{Binding ContinentId}"></ComboBox>
                     </Grid>
                     <Grid Grid.Row="6">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="16"></RowDefinition>
                             <RowDefinition></RowDefinition>
                         </Grid.RowDefinitions>
-                        <Label x:Name="lblContinent" MouseLeftButtonDown="lblContinent_MouseLeftButtonDown" Content="{DynamicResource country.header.continent}" Style="{StaticResource HeaderLabelClickAble}"></Label>
-                        <ComboBox Grid.Row="1" x:Name="cboContinent" SelectedValue="{Binding ContinentId}"></ComboBox>
+                        <Label Content="{DynamicResource country.header.flag}" Style="{StaticResource HeaderLabel}"></Label>
+                        <Button x:Name="btnPaste" Click="btnPaste_Click" Padding="8 0 8 0" Grid.Row="1" Content="{DynamicResource country.header.pasteflag}" HorizontalAlignment="Center"></Button>
                     </Grid>
                 </Grid>
                 <GridSplitter Grid.Column="1"></GridSplitter>

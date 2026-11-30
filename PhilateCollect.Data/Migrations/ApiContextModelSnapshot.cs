@@ -276,6 +276,9 @@ namespace PhilateCollect.Data.Migrations
                     b.Property<long>("Created")
                         .HasColumnType("INTEGER");
 
+                    b.Property<byte[]>("FlagImage")
+                        .HasColumnType("BLOB");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("INTEGER");
 

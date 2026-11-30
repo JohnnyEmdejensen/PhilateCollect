@@ -12,7 +12,7 @@ namespace PhilateCollect.Entity
         [MaxLength(8)]
         public string? IsoCode { get; set; }
         public int? Number { get; set; }
-
+        public byte[]? FlagImage { get; set; }
         public long ContinentId { get; set; }
     }
 }

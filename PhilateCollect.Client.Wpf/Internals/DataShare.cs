@@ -73,17 +73,17 @@ namespace PhilateCollect.Client.Wpf.Internals
         }
         private void CountryRepository_CountryUpdated(object sender, Repository.CountryEventArgs e)
         {
-
+            GetCountries();
         }
 
         private void CountryRepository_CountryDeleted(object sender, Repository.CountryEventArgs e)
         {
-
+            GetCountries();
         }
 
         private void CountryRepository_CountryCreated(object sender, Repository.CountryEventArgs e)
         {
-
+            GetCountries();
         }
     }
 }
