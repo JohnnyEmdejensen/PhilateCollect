@@ -17,10 +17,17 @@ namespace PhilateCollect.Client.Wpf
     /// </summary>
     public partial class MainWindow : Window
     {
+        private Internals.DialogSettings _settings;
         public MainWindow()
         {
             InitializeComponent();
+            _settings = new(this);
+            ContentRendered += MainWindow_ContentRendered;
+            Closing += MainWindow_Closing;
+            KeyDown += MainWindow_KeyDown;
+            _settings.Load();
         }
+
 
         private void SetViewsGui(RibbonToggleButton? Button)
         {
@@ -47,6 +54,24 @@ namespace PhilateCollect.Client.Wpf
                 grdViewStocks.Visibility = Visibility.Collapsed;
                 grdViewMangos.Visibility = Visibility.Visible;
             }
+        }
+        private void MainWindow_KeyDown(object sender, KeyEventArgs e)
+        {
+
+        }
+
+        private void MainWindow_Closing(object? sender, System.ComponentModel.CancelEventArgs e)
+        {
+            _settings.Save();
+        }
+
+        private void MainWindow_ContentRendered(object? sender, EventArgs e)
+        {
+            var c = Mouse.OverrideCursor;
+            Mouse.OverrideCursor = Cursors.Wait;
+            App.DataShare.ResumeEvents();
+            App.DataShare.GetAllData();
+            Mouse.OverrideCursor = c;
         }
         private void imgMin_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
@@ -93,6 +118,21 @@ namespace PhilateCollect.Client.Wpf
         private void tglViewMango_Click(object sender, RoutedEventArgs e)
         {
             SetViewsGui(sender as RibbonToggleButton);
+        }
+
+        private void btnCountries_Click(object sender, RoutedEventArgs e)
+        {
+            App.DialogHelper.ShowCountries(null);
+        }
+
+        private void btnPuplationCountries_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void btnCreateStamp_Click(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }

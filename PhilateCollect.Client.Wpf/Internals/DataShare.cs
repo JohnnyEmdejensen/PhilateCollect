@@ -1,0 +1,89 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Windows.Input;
+
+namespace PhilateCollect.Client.Wpf.Internals
+{
+    public class DataShare
+    {
+        public Repository.Repositories Repositories { get; private set; }
+        public List<Entity.Continent>? ContinentCollection { get; private set; }
+        public List<Entity.Country>? CountryCollection { get; private set; }
+        public List<Entity.PublicationCountry>? PublicationCountryCollection { get; private set; }
+        public DataShare()
+        {
+            Repositories = new();
+        }
+
+        public void ResumeEvents()
+        {
+            Repositories.ContinentRepository.ContinentCreated += ContinentRepository_ContinentCreated;
+            Repositories.ContinentRepository.ContinentDeleted += ContinentRepository_ContinentDeleted;
+            Repositories.ContinentRepository.ContinentUpdated += ContinentRepository_ContinentUpdated;
+            Repositories.CountryRepository.CountryCreated += CountryRepository_CountryCreated;
+            Repositories.CountryRepository.CountryDeleted += CountryRepository_CountryDeleted;
+            Repositories.CountryRepository.CountryUpdated += CountryRepository_CountryUpdated;
+        }
+
+        public void GetAllData()
+        {
+            var c = Mouse.OverrideCursor;
+            Mouse.OverrideCursor = Cursors.Wait;
+            GetContinents();
+            GetCountries();
+            Mouse.OverrideCursor = c;
+        }
+
+        public void GetContinents()
+        {
+            var c = Mouse.OverrideCursor;
+            Mouse.OverrideCursor = Cursors.Wait;
+            var records = Repositories.ContinentRepository.GetAll();
+            if (records != null)
+                records = records.OrderBy(x => x.Value).ToList();
+            ContinentCollection = records;
+            App.EventHelper.RaiseContinentCollectionChangedEvent();
+            Mouse.OverrideCursor = c;
+        }
+        public void GetCountries()
+        {
+            var c = Mouse.OverrideCursor;
+            Mouse.OverrideCursor = Cursors.Wait;
+            var records = Repositories.CountryRepository.GetAll();
+            if (records != null)
+                records = records.OrderBy(x => x.Name).ToList();
+            CountryCollection = records;
+            App.EventHelper.RaiseCountryCollectionChangedEvent();
+            Mouse.OverrideCursor = c;
+        }
+        private void ContinentRepository_ContinentUpdated(object sender, Repository.ContinentEventArgs e)
+        {
+            GetContinents();
+        }
+
+        private void ContinentRepository_ContinentDeleted(object sender, Repository.ContinentEventArgs e)
+        {
+            GetContinents();
+        }
+
+        private void ContinentRepository_ContinentCreated(object sender, Repository.ContinentEventArgs e)
+        {
+            GetContinents();
+        }
+        private void CountryRepository_CountryUpdated(object sender, Repository.CountryEventArgs e)
+        {
+
+        }
+
+        private void CountryRepository_CountryDeleted(object sender, Repository.CountryEventArgs e)
+        {
+
+        }
+
+        private void CountryRepository_CountryCreated(object sender, Repository.CountryEventArgs e)
+        {
+
+        }
+    }
+}

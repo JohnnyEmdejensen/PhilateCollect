@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PhilateCollect.Client.Wpf"
         mc:Ignorable="d"
-        Title="Philately Collector" MinHeight="800" MinWidth="1200" ResizeMode="CanResizeWithGrip" WindowStyle="None" AllowsTransparency="True" Background="Transparent">
+        Tag="Philately Collector" MinHeight="800" MinWidth="1200" ResizeMode="CanResizeWithGrip" WindowStyle="None" AllowsTransparency="True" Background="Transparent">
     <Border BorderThickness="3" CornerRadius="16" BorderBrush="{DynamicResource desktop.bordercolor}" Background="{DynamicResource desktop.background}">
         <Grid>
             <Grid.RowDefinitions>
@@ -37,7 +37,9 @@
             <Label Grid.Row="1" Background="{DynamicResource desktop.bordercolor}"></Label>
             <Ribbon Grid.Row="2">
                 <RibbonTab Header="{DynamicResource ribbon.tab.header.home}">
-                    <RibbonGroup Header="{DynamicResource ribbon.group.header.creations}"></RibbonGroup>
+                    <RibbonGroup Header="{DynamicResource ribbon.group.header.creations}">
+                        <RibbonButton x:Name="btnCreateStamp" Click="btnCreateStamp_Click" Label="{DynamicResource ribbon.creations.header.stamp}" LargeImageSource="/Images/stamp_32.png" SmallImageSource="/Images/stamp_16.png" ></RibbonButton>
+                    </RibbonGroup>
                     <RibbonGroup Header="{DynamicResource ribbon.group.header.views}">
                         <RibbonToggleButton x:Name="tglViewStamps" IsChecked="True" Click="tglViewStamps_Click" Label="{DynamicResource ribbon.views.header.stamps}" LargeImageSource="/Images/photo_scenery_32.png" SmallImageSource="/Images/photo_scenery_16.png" ></RibbonToggleButton>
                         <RibbonToggleButton x:Name="tglViewStocks" IsChecked="False" Click="tglViewStocks_Click" Label="{DynamicResource ribbon.views.header.stocks}" LargeImageSource="/Images/address_book2_32.png" SmallImageSource="/Images/address_book2_16.png"></RibbonToggleButton>
@@ -47,7 +49,8 @@
                 </RibbonTab>
                 <RibbonTab Header="{DynamicResource ribbon.tab.header.data}">
                     <RibbonGroup Header="{DynamicResource ribbon.group.header.systemdata}">
-                        
+                        <RibbonButton x:Name="btnCountries" Label="{DynamicResource ribbon.data.systemdata.header.countries}" Click="btnCountries_Click" LargeImageSource="/Images/earth_32.png" SmallImageSource="/Images/earth_16.png"></RibbonButton>
+                        <RibbonButton x:Name="btnPuplationCountries" Label="{DynamicResource ribbon.data.systemdata.header.populatedcountries}" Click="btnPuplationCountries_Click" LargeImageSource="/Images/earth_location_32.png" SmallImageSource="/Images/earth_location_16.png"></RibbonButton>
                     </RibbonGroup>
                 </RibbonTab>
             </Ribbon>

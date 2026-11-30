@@ -14,8 +14,36 @@
     <system:String x:Key="ribbon.group.header.views">Views</system:String>
     <system:String x:Key="ribbon.group.header.stamp">Stamp</system:String>
     <system:String x:Key="ribbon.group.header.systemdata">System data</system:String>
+    <system:String x:Key="ribbon.creations.header.stamp">Stamp</system:String>
     <system:String x:Key="ribbon.views.header.stamps">Stamps</system:String>
     <system:String x:Key="ribbon.views.header.stocks">Stocks</system:String>
     <system:String x:Key="ribbon.views.header.mangos">Mangos</system:String>
+    <system:String x:Key="ribbon.data.systemdata.header.countries">Countries</system:String>
+    <system:String x:Key="ribbon.data.systemdata.header.populatedcountries">Populated countries</system:String>
+
+    <system:String x:Key="continent.header.title">Continent Informations</system:String>
+    <system:String x:Key="continent.title.countries">Continents</system:String>
+    <system:String x:Key="continent.header.key">Key</system:String>
+    <system:String x:Key="continent.header.value">Value</system:String>
+    <system:String x:Key="continent.header.ukvalue">UK value</system:String>
+    <system:String x:Key="continent.grid.column.header.key">Key</system:String>
+    <system:String x:Key="continent.grid.column.header.value">Value</system:String>
+    <system:String x:Key="continent.grid.column.header.ukvalue">UK value</system:String>
+
+    <system:String x:Key="country.header.title">Country Informations</system:String>
+    <system:String x:Key="country.title.countries">Countries</system:String>
+    <system:String x:Key="country.header.name">Name</system:String>
+    <system:String x:Key="country.header.isocode">Isocode</system:String>
+    <system:String x:Key="country.header.number">Number</system:String>
+    <system:String x:Key="country.header.continent">Continent</system:String>
+    <system:String x:Key="country.grid.column.header.name">Name</system:String>
+    <system:String x:Key="country.grid.column.header.isocode">Iso</system:String>
+    <system:String x:Key="country.grid.column.header.number">Number</system:String>
+
+    <system:String x:Key="wanttodeletecontinent">Are you sure to delete this continent|{0}?</system:String>
+    <system:String x:Key="deletecontinent">Delete continent</system:String>
+    <system:String x:Key="closeoncreatingcontinent">´Do you want to abort the continent creation?</system:String>
+    <system:String x:Key="closecontinent">Close continent</system:String>
+
 
 </ResourceDictionary>

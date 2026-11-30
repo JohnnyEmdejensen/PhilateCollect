@@ -13,8 +13,36 @@
     <None Remove="Images\address_book2_24.png" />
     <None Remove="Images\address_book2_32.png" />
     <None Remove="Images\address_book2_48.png" />
+    <None Remove="Images\add_16.png" />
+    <None Remove="Images\add_24.png" />
+    <None Remove="Images\add_32.png" />
+    <None Remove="Images\add_48.png" />
     <None Remove="Images\close.png" />
     <None Remove="Images\close_pas.png" />
+    <None Remove="Images\delete_16.png" />
+    <None Remove="Images\delete_24.png" />
+    <None Remove="Images\delete_32.png" />
+    <None Remove="Images\delete_48.png" />
+    <None Remove="Images\disk_blue_16.png" />
+    <None Remove="Images\disk_blue_24.png" />
+    <None Remove="Images\disk_blue_32.png" />
+    <None Remove="Images\disk_blue_48.png" />
+    <None Remove="Images\disk_yellow_16.png" />
+    <None Remove="Images\disk_yellow_24.png" />
+    <None Remove="Images\disk_yellow_32.png" />
+    <None Remove="Images\disk_yellow_48.png" />
+    <None Remove="Images\earth_16.png" />
+    <None Remove="Images\earth_24.png" />
+    <None Remove="Images\earth_32.png" />
+    <None Remove="Images\earth_48.png" />
+    <None Remove="Images\earth_location_16.png" />
+    <None Remove="Images\earth_location_24.png" />
+    <None Remove="Images\earth_location_32.png" />
+    <None Remove="Images\earth_location_48.png" />
+    <None Remove="Images\environment_16.png" />
+    <None Remove="Images\environment_24.png" />
+    <None Remove="Images\environment_32.png" />
+    <None Remove="Images\environment_48.png" />
     <None Remove="Images\maximize.png" />
     <None Remove="Images\maximize_pas.png" />
     <None Remove="Images\minimize.png" />
@@ -29,6 +57,20 @@
     <None Remove="Images\photo_scenery_48.png" />
     <None Remove="Images\restore.png" />
     <None Remove="Images\restore_pas.png" />
+    <None Remove="Images\stamp_16.png" />
+    <None Remove="Images\stamp_24.png" />
+    <None Remove="Images\stamp_32.png" />
+    <None Remove="Images\stamp_48.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PhilateCollect.Entity\PhilateCollect.Entity.csproj" />
+    <ProjectReference Include="..\PhilateCollect.Repository\PhilateCollect.Repository.csproj" />
+    <ProjectReference Include="..\PhilateCollect\PhilateCollect.csproj" />
   </ItemGroup>
 
   <ItemGroup>
@@ -36,8 +78,36 @@
     <Resource Include="Images\address_book2_24.png" />
     <Resource Include="Images\address_book2_32.png" />
     <Resource Include="Images\address_book2_48.png" />
+    <Resource Include="Images\add_16.png" />
+    <Resource Include="Images\add_24.png" />
+    <Resource Include="Images\add_32.png" />
+    <Resource Include="Images\add_48.png" />
     <Resource Include="Images\close.png" />
     <Resource Include="Images\close_pas.png" />
+    <Resource Include="Images\delete_16.png" />
+    <Resource Include="Images\delete_24.png" />
+    <Resource Include="Images\delete_32.png" />
+    <Resource Include="Images\delete_48.png" />
+    <Resource Include="Images\disk_blue_16.png" />
+    <Resource Include="Images\disk_blue_24.png" />
+    <Resource Include="Images\disk_blue_32.png" />
+    <Resource Include="Images\disk_blue_48.png" />
+    <Resource Include="Images\disk_yellow_16.png" />
+    <Resource Include="Images\disk_yellow_24.png" />
+    <Resource Include="Images\disk_yellow_32.png" />
+    <Resource Include="Images\disk_yellow_48.png" />
+    <Resource Include="Images\earth_16.png" />
+    <Resource Include="Images\earth_24.png" />
+    <Resource Include="Images\earth_32.png" />
+    <Resource Include="Images\earth_48.png" />
+    <Resource Include="Images\earth_location_16.png" />
+    <Resource Include="Images\earth_location_24.png" />
+    <Resource Include="Images\earth_location_32.png" />
+    <Resource Include="Images\earth_location_48.png" />
+    <Resource Include="Images\environment_16.png" />
+    <Resource Include="Images\environment_24.png" />
+    <Resource Include="Images\environment_32.png" />
+    <Resource Include="Images\environment_48.png" />
     <Resource Include="Images\maximize.png" />
     <Resource Include="Images\maximize_pas.png" />
     <Resource Include="Images\minimize.png" />
@@ -52,6 +122,10 @@
     <Resource Include="Images\photo_scenery_48.png" />
     <Resource Include="Images\restore.png" />
     <Resource Include="Images\restore_pas.png" />
+    <Resource Include="Images\stamp_16.png" />
+    <Resource Include="Images\stamp_24.png" />
+    <Resource Include="Images\stamp_32.png" />
+    <Resource Include="Images\stamp_48.png" />
   </ItemGroup>
 
 </Project>
