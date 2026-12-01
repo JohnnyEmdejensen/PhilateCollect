@@ -29,6 +29,7 @@ namespace PhilateCollect.Client.Wpf.Dialogs
             ContentRendered += ContinentDialog_ContentRendered;
             Closing += ContinentDialog_Closing;
             KeyDown += ContinentDialog_KeyDown;
+            App.DialogHelper.FillContinentsGrid(dgContinents, App.DataShare.ContinentCollection);
             _settings.Load();
         }
 
@@ -47,7 +48,12 @@ namespace PhilateCollect.Client.Wpf.Dialogs
         }
         private void DoAdd()
         {
-
+            _continent = new();
+            DataContext = _continent;
+            SetGui();
+            ImageSource src = new BitmapImage(new Uri("/Images/add_24.png", UriKind.Relative));
+            imgDialogState.Source = src;
+            imgDialogState.Visibility = Visibility.Visible;
         }
 
         private void DoClose()
@@ -95,6 +101,7 @@ namespace PhilateCollect.Client.Wpf.Dialogs
         {
             _continent = DataContext as Entity.Continent;
             if (_continent == null || !DataValidated()) return;
+            imgDialogState.Visibility = Visibility.Collapsed;
 
             if (_continent.Id == 0)
             {
@@ -210,7 +217,7 @@ namespace PhilateCollect.Client.Wpf.Dialogs
 
         private void ContinentDialog_Closing(object? sender, System.ComponentModel.CancelEventArgs e)
         {
-
+            _settings.Save();
         }
 
         private void ContinentDialog_ContentRendered(object? sender, EventArgs e)
@@ -248,6 +255,14 @@ namespace PhilateCollect.Client.Wpf.Dialogs
             {
                 item.SelectAll();
             }
+        }
+
+        private void dgContinents_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            _continent = dgContinents.SelectedItem as Entity.Continent;
+            DataContext = _continent;
+            SetGui();
+            txtKey.Focus();
         }
     }
 }

@@ -46,9 +46,12 @@
                 <Grid Grid.Column="0">
 
                 </Grid>
-                <Grid Grid.Column="2" Margin="8">
-                    <Image Source="/Images/environment_48.png"></Image>
-                </Grid>
+                <Canvas Grid.Column="2" Margin="8">
+                    <Canvas.Left>0</Canvas.Left>
+                    <Canvas.Top>0</Canvas.Top>
+                    <Image Source="/Images/environment_48.png" Width="48" Height="48"></Image>
+                    <Image x:Name="imgDialogState" Visibility="Collapsed" Source="/Images/add_24.png" Width="24" Height="24" Stretch="Fill" Canvas.Left="0" Canvas.Top="0" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                </Canvas>
             </Grid>
             <Label Grid.Row="3" Background="{DynamicResource desktop.bordercolor}"></Label>
             <StackPanel Grid.Row="4" Orientation="Horizontal" Margin="8 0 8 0" VerticalAlignment="Center">
@@ -139,7 +142,7 @@
 
                     </StackPanel>
                     <Label Grid.Row="3" Background="{DynamicResource desktop.bordercolor}"></Label>
-                    <DataGrid Grid.Row="4" x:Name="dgContinents">
+                    <DataGrid Grid.Row="4" x:Name="dgContinents" SelectionChanged="dgContinents_SelectionChanged">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Id" Binding="{Binding Id}" Visibility="Collapsed"></DataGridTextColumn>
                             <DataGridTextColumn Width="80" Header="{DynamicResource continent.grid.column.header.key}" Binding="{Binding Key}"></DataGridTextColumn>

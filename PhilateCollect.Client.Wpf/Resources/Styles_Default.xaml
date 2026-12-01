@@ -34,6 +34,11 @@
         <Setter Property="Padding" Value="0"></Setter>
     </Style>
 
+    <Style TargetType="{x:Type TreeView}">
+        <Setter Property="Background" Value="Transparent"></Setter>
+        <Setter Property="BorderBrush" Value="Transparent"></Setter>
+    </Style>
+
     <Style TargetType="{x:Type Label}" x:Key="HeaderLabel">
         <Setter Property="FontSize" Value="10"></Setter>
         <Setter Property="FontWeight" Value="Black"></Setter>

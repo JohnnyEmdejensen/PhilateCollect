@@ -46,7 +46,7 @@
                 <Grid Grid.Column="0">
                     
                 </Grid>
-                <Canvas Grid.Column="2" Margin="8 ">
+                <Canvas Grid.Column="2" Margin="8">
                     <Canvas.Left>0</Canvas.Left>
                     <Canvas.Top>0</Canvas.Top>
                     <Image Source="/Images/earth_48.png" Width="48" Height="48"></Image>

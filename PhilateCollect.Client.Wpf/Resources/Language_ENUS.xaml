@@ -18,6 +18,7 @@
     <system:String x:Key="ribbon.views.header.stamps">Stamps</system:String>
     <system:String x:Key="ribbon.views.header.stocks">Stocks</system:String>
     <system:String x:Key="ribbon.views.header.mangos">Mangos</system:String>
+    <system:String x:Key="ribbon.data.systemdata.header.continents">Continents</system:String>
     <system:String x:Key="ribbon.data.systemdata.header.countries">Countries</system:String>
     <system:String x:Key="ribbon.data.systemdata.header.populatedcountries">Populated countries</system:String>
 
@@ -46,6 +47,11 @@
     <system:String x:Key="deletecontinent">Delete continent</system:String>
     <system:String x:Key="closeoncreatingcontinent">´Do you want to abort the continent creation?</system:String>
     <system:String x:Key="closecontinent">Close continent</system:String>
+
+    <system:String x:Key="wanttodeletecountry">Are you sure to delete this country|{0}?</system:String>
+    <system:String x:Key="deletecountry">Delete country</system:String>
+    <system:String x:Key="closeoncreatingcountry">´Do you want to abort the country creation?</system:String>
+    <system:String x:Key="closecountry">Close countryt</system:String>
 
 
 </ResourceDictionary>

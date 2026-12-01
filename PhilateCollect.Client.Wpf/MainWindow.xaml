@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PhilateCollect.Client.Wpf"
         mc:Ignorable="d"
-        Tag="Philately Collector" MinHeight="800" MinWidth="1200" ResizeMode="CanResizeWithGrip" WindowStyle="None" AllowsTransparency="True" Background="Transparent">
+        Tag="Philately Collector" MinHeight="800" MinWidth="1200" ResizeMode="CanResizeWithGrip" WindowStyle="None" AllowsTransparency="True" Background="Transparent" Icon="/Images/stamp_48.png">
     <Border BorderThickness="3" CornerRadius="16" BorderBrush="{DynamicResource desktop.bordercolor}" Background="{DynamicResource desktop.background}">
         <Grid>
             <Grid.RowDefinitions>
@@ -49,6 +49,7 @@
                 </RibbonTab>
                 <RibbonTab Header="{DynamicResource ribbon.tab.header.data}">
                     <RibbonGroup Header="{DynamicResource ribbon.group.header.systemdata}">
+                        <RibbonButton x:Name="btnContinents" Label="{DynamicResource ribbon.data.systemdata.header.continents}" Click="btnContinents_Click" LargeImageSource="/Images/environment_32.png" SmallImageSource="/Images/environment_16.png"></RibbonButton>
                         <RibbonButton x:Name="btnCountries" Label="{DynamicResource ribbon.data.systemdata.header.countries}" Click="btnCountries_Click" LargeImageSource="/Images/earth_32.png" SmallImageSource="/Images/earth_16.png"></RibbonButton>
                         <RibbonButton x:Name="btnPuplationCountries" Label="{DynamicResource ribbon.data.systemdata.header.populatedcountries}" Click="btnPuplationCountries_Click" LargeImageSource="/Images/earth_location_32.png" SmallImageSource="/Images/earth_location_16.png"></RibbonButton>
                     </RibbonGroup>
@@ -90,7 +91,13 @@
                         </Grid.RowDefinitions>
                         <Label Grid.Row="0" Content="{DynamicResource desktop.filter.title}" Style="{DynamicResource desktop.views.title}"  ></Label>
                         <Label Grid.Row="1" Background="{DynamicResource desktop.bordercolor}"></Label>
+                        <StackPanel Grid.Row="2" Orientation="Horizontal">
+                            
+                        </StackPanel>
                         <Label Grid.Row="3" Background="{DynamicResource desktop.bordercolor}"></Label>
+                        <TreeView x:Name="tvwContinents" Grid.Row="4" SelectedItemChanged="tvwContinents_SelectedItemChanged" >
+                            
+                        </TreeView>
                     </Grid>
                 </Grid>
                 <GridSplitter Grid.Column="1" Background="{DynamicResource desktop.bordercolor}"></GridSplitter>

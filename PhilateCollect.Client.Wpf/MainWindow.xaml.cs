@@ -25,10 +25,102 @@ namespace PhilateCollect.Client.Wpf
             ContentRendered += MainWindow_ContentRendered;
             Closing += MainWindow_Closing;
             KeyDown += MainWindow_KeyDown;
+            App.EventHelper.ContinentCollectionChanged += EventHelper_ContinentCollectionChanged;
+            App.EventHelper.CountryCollectionChanged += EventHelper_CountryCollectionChanged;
             _settings.Load();
         }
 
+        private void SetEnvironmentGui()
+        {
+            var c = Mouse.OverrideCursor;
+            Mouse.OverrideCursor = Cursors.Wait;
+            List<TreeViewItem>? nodes = null;
+            if(tvwContinents.Items != null)
+            {
+                foreach (var item in tvwContinents.Items)
+                {
+                    var node = item as TreeViewItem;
+                    if (node != null && node.IsExpanded)
+                    {
+                        if (nodes == null) nodes = new();
+                        nodes.Add(node);
+                    }
+                }
+                tvwContinents.Items.Clear();
+            }
+            if (App.DataShare.ContinentCollection != null && App.DataShare.CountryCollection != null)
+            {
+                foreach (var continent in App.DataShare.ContinentCollection)
+                {
+                    var countries = App.DataShare.CountryCollection.Where(x => x.ContinentId == continent.Id).ToList();
+                    ImageSource imgFolder = new BitmapImage(new Uri("Images/folder_closed_16.png", UriKind.Relative));
+                    if (countries.Count > 0)
+                        imgFolder = new BitmapImage(new Uri("Images/folder_16.png", UriKind.Relative));
+                    StackPanel panel = new();
+                    panel.Orientation = Orientation.Horizontal;
+                    Image continentImage = new();
+                    continentImage.Source = imgFolder;
+                    Label continentHeader = new();
+                    continentHeader.Padding = new Thickness(4, 0, 0, 0);
+                    continentHeader.Content = continent.Value;
+                    panel.Children.Add(continentImage);
+                    panel.Children.Add(continentHeader);
 
+                    TreeViewItem continentNode = new TreeViewItem();
+                    continentNode.Tag = continent;
+                    continentNode.Header = panel;                    
+                    tvwContinents.Items.Add(continentNode);
+
+                    foreach (var country in countries)
+                    {
+                        ImageSource imgFlag = new BitmapImage(new Uri("Images/folder_closed_16.png", UriKind.Relative));
+                        if (country.FlagImage != null)
+                            imgFlag = App.ToolsHelper.ConvertByteArrayToBitmapImage(country.FlagImage);
+                        StackPanel panel1 = new();
+                        panel1.Orientation = Orientation.Horizontal;
+                        panel1.VerticalAlignment = VerticalAlignment.Center;
+                        panel1.Height = 24;
+                        Image countryImage = new();
+                        countryImage.Width = 16;
+                        countryImage.Height = 16;
+                        countryImage.Source = imgFlag;
+                        Label countryHeader = new();
+                        countryHeader.VerticalContentAlignment = VerticalAlignment.Center;
+                        countryHeader.Padding = new Thickness(8, 0, 0, 0);
+                        countryHeader.Content = country.Name;
+                        panel1.Children.Add(countryImage);
+                        panel1.Children.Add(countryHeader);
+                        TreeViewItem countryNode = new();
+                        countryNode.Tag = country;
+                        countryNode.Header = panel1;
+                        continentNode.Items.Add(countryNode);
+                    }
+                }
+                if (nodes != null && tvwContinents.Items != null)
+                {
+                    foreach (var node in nodes)
+                    {
+                        var continentOld = node.Tag as Entity.Continent;
+                        foreach (var item in tvwContinents.Items)
+                        {
+                            var tvwItem = item as TreeViewItem;
+                            if (tvwItem != null)
+                            {
+                                var continentNew = tvwItem.Tag as Entity.Continent;
+                                if (continentNew != null && continentOld != null)
+                                {
+                                    if (continentOld.Value.Equals(continentNew.Value, StringComparison.CurrentCultureIgnoreCase))
+                                    {
+                                        tvwItem.IsExpanded = true;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            Mouse.OverrideCursor = c;
+        }
         private void SetViewsGui(RibbonToggleButton? Button)
         {
             if (Button == null) return;
@@ -71,6 +163,7 @@ namespace PhilateCollect.Client.Wpf
             Mouse.OverrideCursor = Cursors.Wait;
             App.DataShare.ResumeEvents();
             App.DataShare.GetAllData();
+            SetEnvironmentGui();
             Mouse.OverrideCursor = c;
         }
         private void imgMin_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
@@ -133,6 +226,28 @@ namespace PhilateCollect.Client.Wpf
         private void btnCreateStamp_Click(object sender, RoutedEventArgs e)
         {
 
+        }
+
+        private void tvwContinents_SelectedItemChanged(object sender, RoutedPropertyChangedEventArgs<object> e)
+        {
+            var node = tvwContinents.SelectedItem as TreeViewItem;
+            if (node == null) return;
+            App.AppShare.SelectedContinent = node.Tag as Entity.Continent;
+            App.AppShare.SelectedCountry = node.Tag as Entity.Country;
+        }
+        private void EventHelper_CountryCollectionChanged(object sender, EventArgs e)
+        {
+            SetEnvironmentGui();
+        }
+
+        private void EventHelper_ContinentCollectionChanged(object sender, EventArgs e)
+        {
+            SetEnvironmentGui();
+        }
+
+        private void btnContinents_Click(object sender, RoutedEventArgs e)
+        {
+            App.DialogHelper.ShowContinents(null);
         }
     }
 }

@@ -39,5 +39,12 @@ namespace PhilateCollect.Client.Wpf.Internals
             Ctrl.ItemsSource = Items;
             Ctrl.EndInit();
         }
+
+        public void FillContinentsGrid(DataGrid Ctrl, List<Entity.Continent>? Items)
+        {
+            Ctrl.BeginInit();
+            Ctrl.ItemsSource = App.DataShare.ContinentCollection;
+            Ctrl.EndInit();
+        }
     }
 }

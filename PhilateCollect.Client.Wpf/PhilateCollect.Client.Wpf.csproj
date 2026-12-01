@@ -6,6 +6,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
+    <ApplicationIcon>holmes.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
@@ -43,6 +44,14 @@
     <None Remove="Images\environment_24.png" />
     <None Remove="Images\environment_32.png" />
     <None Remove="Images\environment_48.png" />
+    <None Remove="Images\folder_16.png" />
+    <None Remove="Images\folder_24.png" />
+    <None Remove="Images\folder_32.png" />
+    <None Remove="Images\folder_48.png" />
+    <None Remove="Images\folder_closed_16.png" />
+    <None Remove="Images\folder_closed_24.png" />
+    <None Remove="Images\folder_closed_32.png" />
+    <None Remove="Images\folder_closed_48.png" />
     <None Remove="Images\maximize.png" />
     <None Remove="Images\maximize_pas.png" />
     <None Remove="Images\minimize.png" />
@@ -61,6 +70,10 @@
     <None Remove="Images\stamp_24.png" />
     <None Remove="Images\stamp_32.png" />
     <None Remove="Images\stamp_48.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="holmes.ico" />
   </ItemGroup>
 
   <ItemGroup>
@@ -108,6 +121,14 @@
     <Resource Include="Images\environment_24.png" />
     <Resource Include="Images\environment_32.png" />
     <Resource Include="Images\environment_48.png" />
+    <Resource Include="Images\folder_16.png" />
+    <Resource Include="Images\folder_24.png" />
+    <Resource Include="Images\folder_32.png" />
+    <Resource Include="Images\folder_48.png" />
+    <Resource Include="Images\folder_closed_16.png" />
+    <Resource Include="Images\folder_closed_24.png" />
+    <Resource Include="Images\folder_closed_32.png" />
+    <Resource Include="Images\folder_closed_48.png" />
     <Resource Include="Images\maximize.png" />
     <Resource Include="Images\maximize_pas.png" />
     <Resource Include="Images\minimize.png" />

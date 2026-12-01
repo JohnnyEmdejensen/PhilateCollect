@@ -58,22 +58,49 @@ namespace PhilateCollect.Client.Wpf.Dialogs
             DataContext = _country;
             SetGui();
             txtName.Focus();
+            ImageSource src = new BitmapImage(new Uri("/Images/add_24.png", UriKind.Relative));
+            imgDialogState.Source = src;
+            imgDialogState.Visibility = Visibility.Visible;
         }
         private void DoClose()
         {
             bool allow = true;
+            var message = App.Current.Resources["closeoncreatingcountry"].ToString();
+            var title = App.Current.Resources["closecountry"].ToString();
+            if (message != null && title != null)
+            {
+                if (MessageBox.Show(message.Replace("|", Environment.NewLine), title, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.No)
+                {
+                    allow = false;
+                }
+            }
 
             if (allow)
                 Close();
         }
         private void DoDelete()
         {
+            _country = DataContext as Entity.Country;
+            if (_country == null) return;
+            var message = App.Current.Resources["wanttodeletecountry"].ToString();
+            var title = App.Current.Resources["deletecountry"].ToString();
+            if (message != null && title != null)
+            {
+                if (MessageBox.Show(message.Replace("|", Environment.NewLine), title, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+                {
+                    _country = App.DataShare.Repositories.CountryRepository.Delete(_country.Id);
+                }
+                _country = null;
+                DataContext = _country;
+                SetGui();
+            }
 
         }
         private void DoSave(bool CloseAfter)
         {
             _country = DataContext as Entity.Country;
             if (_country == null || !DataValidated()) return;
+            imgDialogState.Visibility = Visibility.Collapsed;
             var c = Mouse.OverrideCursor;
             Mouse.OverrideCursor = Cursors.Wait;
             if (_country.Id == 0)
