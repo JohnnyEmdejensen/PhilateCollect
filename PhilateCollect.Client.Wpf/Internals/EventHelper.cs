@@ -10,7 +10,12 @@ namespace PhilateCollect.Client.Wpf.Internals
         public delegate void DefaultHandler(object sender, EventArgs e);
         public event DefaultHandler? ContinentCollectionChanged;
         public event DefaultHandler? CountryCollectionChanged;
+        public event DefaultHandler? PublicationCountryCollectionChanged;
 
+        public void RaisePublicationCountryCollectionChangedEvent()
+        {
+            PublicationCountryCollectionChanged?.Invoke(this, EventArgs.Empty);
+        }
         public void RaiseCountryCollectionChangedEvent()
         {
             CountryCollectionChanged?.Invoke(this, EventArgs.Empty);

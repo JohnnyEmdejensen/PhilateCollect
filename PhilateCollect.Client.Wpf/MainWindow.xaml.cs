@@ -30,6 +30,23 @@ namespace PhilateCollect.Client.Wpf
             _settings.Load();
         }
 
+        private void SetFilterPath()
+        {
+            string path = string.Empty;
+            if (App.AppShare.SelectedContinent != null)
+            {
+                path = App.AppShare.SelectedContinent.Value;
+            }
+            if (App.AppShare.SelectedCountry != null)
+            {
+                path += " > " + App.AppShare.SelectedCountry.Name;
+            }
+            if (App.AppShare.SelectedPublicationCountry != null)
+            {
+                path += " > " + App.AppShare.SelectedPublicationCountry.Value;
+            }
+            lblFilterPath.Content = path;
+        }
         private void SetEnvironmentGui()
         {
             var c = Mouse.OverrideCursor;
@@ -68,11 +85,15 @@ namespace PhilateCollect.Client.Wpf
 
                     TreeViewItem continentNode = new TreeViewItem();
                     continentNode.Tag = continent;
-                    continentNode.Header = panel;                    
-                    tvwContinents.Items.Add(continentNode);
-
+                    continentNode.Header = panel;
+                    if (tvwContinents.Items != null)
+                        tvwContinents.Items.Add(continentNode);
+                    continentNode.Expanded += ContinentNode_Expanded;
                     foreach (var country in countries)
                     {
+                        List<Entity.PublicationCountry>? publicationcountries = null;
+                        if (App.DataShare.PublicationCountryCollection != null)
+                            publicationcountries = App.DataShare.PublicationCountryCollection.Where(x => x.CountryId == country.Id).ToList();
                         ImageSource imgFlag = new BitmapImage(new Uri("Images/folder_closed_16.png", UriKind.Relative));
                         if (country.FlagImage != null)
                             imgFlag = App.ToolsHelper.ConvertByteArrayToBitmapImage(country.FlagImage);
@@ -94,6 +115,17 @@ namespace PhilateCollect.Client.Wpf
                         countryNode.Tag = country;
                         countryNode.Header = panel1;
                         continentNode.Items.Add(countryNode);
+                        countryNode.Expanded += CountryNode_Expanded;
+                        if (publicationcountries != null)
+                        {
+                            foreach (var publication in publicationcountries)
+                            {
+                                TreeViewItem publicationNode = new();
+                                publicationNode.Tag = publication;
+                                publicationNode.Header = publication.Value;
+                                countryNode.Items.Add(publicationNode);
+                            }
+                        }
                     }
                 }
                 if (nodes != null && tvwContinents.Items != null)
@@ -121,6 +153,21 @@ namespace PhilateCollect.Client.Wpf
             }
             Mouse.OverrideCursor = c;
         }
+
+        private void CountryNode_Expanded(object sender, RoutedEventArgs e)
+        {
+            var item = sender as TreeViewItem;
+            if ( item != null)
+                item.IsSelected = true;
+        }
+
+        private void ContinentNode_Expanded(object sender, RoutedEventArgs e)
+        {
+            var item = sender as TreeViewItem;
+            if (item != null)
+                item.IsSelected = true;
+        }
+
         private void SetViewsGui(RibbonToggleButton? Button)
         {
             if (Button == null) return;
@@ -220,7 +267,7 @@ namespace PhilateCollect.Client.Wpf
 
         private void btnPuplationCountries_Click(object sender, RoutedEventArgs e)
         {
-
+            App.DialogHelper.ShowPublicationCountries(null);
         }
 
         private void btnCreateStamp_Click(object sender, RoutedEventArgs e)
@@ -231,9 +278,25 @@ namespace PhilateCollect.Client.Wpf
         private void tvwContinents_SelectedItemChanged(object sender, RoutedPropertyChangedEventArgs<object> e)
         {
             var node = tvwContinents.SelectedItem as TreeViewItem;
-            if (node == null) return;
-            App.AppShare.SelectedContinent = node.Tag as Entity.Continent;
-            App.AppShare.SelectedCountry = node.Tag as Entity.Country;
+            if (node != null && node.Tag != null)
+            {
+                var tag = node.Tag;
+                if (tag is Entity.Continent)
+                {
+                    App.AppShare.SelectedCountry = null;
+                    App.AppShare.SelectedPublicationCountry = null;
+                    App.AppShare.SelectedContinent = tag as Entity.Continent;
+                }
+                if (tag is Entity.Country)
+                {
+                    App.AppShare.SelectedCountry = tag as Entity.Country;
+                }
+                if (tag is Entity.PublicationCountry)
+                {
+                    App.AppShare.SelectedPublicationCountry = tag as Entity.PublicationCountry;
+                }
+                SetFilterPath();
+            }
         }
         private void EventHelper_CountryCollectionChanged(object sender, EventArgs e)
         {

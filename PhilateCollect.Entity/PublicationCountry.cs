@@ -9,5 +9,6 @@ namespace PhilateCollect.Entity
     {
         [MaxLength(512)]
         public string? OnlineUrl { get; set; }
+        public long CountryId { get; set; }
     }
 }

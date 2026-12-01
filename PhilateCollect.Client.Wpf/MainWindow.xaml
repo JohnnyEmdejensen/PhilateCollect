@@ -95,8 +95,7 @@
                             
                         </StackPanel>
                         <Label Grid.Row="3" Background="{DynamicResource desktop.bordercolor}"></Label>
-                        <TreeView x:Name="tvwContinents" Grid.Row="4" SelectedItemChanged="tvwContinents_SelectedItemChanged" >
-                            
+                        <TreeView x:Name="tvwContinents" Grid.Row="4" SelectedItemChanged="tvwContinents_SelectedItemChanged">
                         </TreeView>
                     </Grid>
                 </Grid>
@@ -113,23 +112,23 @@
                             <RowDefinition Height="3"></RowDefinition>
                             <RowDefinition Height="25"></RowDefinition>
                             <RowDefinition Height="3"></RowDefinition>
-                            <RowDefinition></RowDefinition>
-                            <RowDefinition Height="3"></RowDefinition>
                             <RowDefinition Height="25"></RowDefinition>
+                            <RowDefinition Height="3"></RowDefinition>
+                            <RowDefinition></RowDefinition>
                         </Grid.RowDefinitions>
                         <Label Grid.Row="0" Content="{DynamicResource desktop.views.stamps.title}" Style="{DynamicResource desktop.views.title}"  ></Label>
                         <Label Grid.Row="1" Background="{DynamicResource desktop.bordercolor}"></Label>
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            
-                        </StackPanel>
-                        <Label Grid.Row="3" Background="{DynamicResource desktop.bordercolor}"></Label>
-                        <Grid Grid.Row="4">
-                            
+                        <Grid Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Label x:Name="lblFilterPath"></Label>
                         </Grid>
-                        <Label Grid.Row="5" Background="{DynamicResource desktop.bordercolor}"></Label>
-                        <StackPanel Grid.Row="6" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Label Grid.Row="3" Background="{DynamicResource desktop.bordercolor}"></Label>
+                        <StackPanel Grid.Row="4" Orientation="Horizontal" VerticalAlignment="Center">
                             
                         </StackPanel>
+                        <Label Grid.Row="5" Background="{DynamicResource desktop.bordercolor}"></Label>
+                        <DataGrid Grid.Row="6" x:Name="dgStamps">
+                            
+                        </DataGrid>
                     </Grid>
                     <GridSplitter Grid.Column="1" Background="{DynamicResource desktop.bordercolor}"></GridSplitter>
                     <Grid Grid.Column="2">

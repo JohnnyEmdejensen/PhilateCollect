@@ -24,7 +24,11 @@ namespace PhilateCollect.Client.Wpf.Internals
             Repositories.CountryRepository.CountryCreated += CountryRepository_CountryCreated;
             Repositories.CountryRepository.CountryDeleted += CountryRepository_CountryDeleted;
             Repositories.CountryRepository.CountryUpdated += CountryRepository_CountryUpdated;
+            Repositories.PublicationCountryRepository.PublicationCountryCreated += PublicationCountryRepository_PublicationCountryCreated;
+            Repositories.PublicationCountryRepository.PublicationCountryDeleted += PublicationCountryRepository_PublicationCountryDeleted;
+            Repositories.PublicationCountryRepository.PublicationCountryUpdated += PublicationCountryRepository_PublicationCountryUpdated;
         }
+
 
         public void GetAllData()
         {
@@ -32,6 +36,7 @@ namespace PhilateCollect.Client.Wpf.Internals
             Mouse.OverrideCursor = Cursors.Wait;
             GetContinents();
             GetCountries();
+            GetPublicationCountries();
             Mouse.OverrideCursor = c;
         }
 
@@ -55,6 +60,17 @@ namespace PhilateCollect.Client.Wpf.Internals
                 records = records.OrderBy(x => x.Name).ToList();
             CountryCollection = records;
             App.EventHelper.RaiseCountryCollectionChangedEvent();
+            Mouse.OverrideCursor = c;
+        }
+        private void GetPublicationCountries()
+        {
+            var c = Mouse.OverrideCursor;
+            Mouse.OverrideCursor = Cursors.Wait;
+            var records = Repositories.PublicationCountryRepository.GetAll();
+            if (records != null)
+                records = records.OrderBy(x => x.Key).ToList();
+            PublicationCountryCollection = records;
+            App.EventHelper.RaisePublicationCountryCollectionChangedEvent();
             Mouse.OverrideCursor = c;
         }
         private void ContinentRepository_ContinentUpdated(object sender, Repository.ContinentEventArgs e)
@@ -84,6 +100,20 @@ namespace PhilateCollect.Client.Wpf.Internals
         private void CountryRepository_CountryCreated(object sender, Repository.CountryEventArgs e)
         {
             GetCountries();
+        }
+        private void PublicationCountryRepository_PublicationCountryUpdated(object sender, Repository.PublicationCountryEventArgs e)
+        {
+            GetPublicationCountries();
+        }
+
+        private void PublicationCountryRepository_PublicationCountryDeleted(object sender, Repository.PublicationCountryEventArgs e)
+        {
+            GetPublicationCountries();
+        }
+
+        private void PublicationCountryRepository_PublicationCountryCreated(object sender, Repository.PublicationCountryEventArgs e)
+        {
+            GetPublicationCountries();
         }
     }
 }

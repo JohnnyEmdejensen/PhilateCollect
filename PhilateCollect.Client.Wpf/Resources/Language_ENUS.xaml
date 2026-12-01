@@ -43,6 +43,16 @@
     <system:String x:Key="country.grid.column.header.isocode">Iso</system:String>
     <system:String x:Key="country.grid.column.header.number">Number</system:String>
 
+    <system:String x:Key="publicationcountry.header.title">Publication Country Informations</system:String>
+    <system:String x:Key="publicationcountry.title.publicationcountry">Publicationcountries</system:String>
+    <system:String x:Key="publicationcountry.header.country">COUNTRY</system:String>
+    <system:String x:Key="publicationcountry.header.key">KEY</system:String>
+    <system:String x:Key="publicationcountry.header.value">VALUE</system:String>
+    <system:String x:Key="publicationcountry.header.ukvalue">UK VALUE</system:String>
+    <system:String x:Key="publicationcountry.grid.column.header.key">Key</system:String>
+    <system:String x:Key="publicationcountry.grid.column.header.value">Value</system:String>
+    <system:String x:Key="publicationcountry.grid.column.header.ukvalue">UK Value</system:String>
+
     <system:String x:Key="wanttodeletecontinent">Are you sure to delete this continent|{0}?</system:String>
     <system:String x:Key="deletecontinent">Delete continent</system:String>
     <system:String x:Key="closeoncreatingcontinent">´Do you want to abort the continent creation?</system:String>
@@ -52,6 +62,11 @@
     <system:String x:Key="deletecountry">Delete country</system:String>
     <system:String x:Key="closeoncreatingcountry">´Do you want to abort the country creation?</system:String>
     <system:String x:Key="closecountry">Close countryt</system:String>
+
+    <system:String x:Key="wanttodeletepublicationcountry">Are you sure to delete this publication country|{0}?</system:String>
+    <system:String x:Key="deletepublicationcountry">Delete publication country</system:String>
+    <system:String x:Key="closeoncreatingpublicationcountry">´Do you want to abort the publication country creation?</system:String>
+    <system:String x:Key="closepublicationcountry">Close publication country</system:String>
 
 
 </ResourceDictionary>
