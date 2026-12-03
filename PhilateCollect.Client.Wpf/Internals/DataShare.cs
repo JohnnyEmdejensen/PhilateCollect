@@ -1,4 +1,5 @@
-﻿using System;
+﻿using PhilateCollect.Repository;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows.Input;
@@ -12,6 +13,8 @@ namespace PhilateCollect.Client.Wpf.Internals
         public List<Entity.Country>? CountryCollection { get; private set; }
         public List<Entity.PublicationCountry>? PublicationCountryCollection { get; private set; }
         public List<Entity.Category>? CategoryCollection { get; private set; }
+        public List<Entity.PublicationCountryCategoryLink>? PublicationCountryCategoryLinkCollection { get; private set; }
+        public List<Models.PublicationCountryCategoryLinkView>? PublicationCountryCategoryLinkViewCollection { get; private set; }
         public DataShare()
         {
             Repositories = new();
@@ -19,6 +22,7 @@ namespace PhilateCollect.Client.Wpf.Internals
 
         public void ResumeEvents()
         {
+            App.EventHelper.PublicationCountryCategoryLinkCollectionChanged += EventHelper_PublicationCountryCategoryLinkCollectionChanged;
             Repositories.ContinentRepository.ContinentCreated += ContinentRepository_ContinentCreated;
             Repositories.ContinentRepository.ContinentDeleted += ContinentRepository_ContinentDeleted;
             Repositories.ContinentRepository.ContinentUpdated += ContinentRepository_ContinentUpdated;
@@ -31,6 +35,9 @@ namespace PhilateCollect.Client.Wpf.Internals
             Repositories.CategoryRepository.CategoryCreated += CategoryRepository_CategoryCreated;
             Repositories.CategoryRepository.CategoryDeleted += CategoryRepository_CategoryDeleted;
             Repositories.CategoryRepository.CategoryUpdated += CategoryRepository_CategoryUpdated;
+            Repositories.PublicationCountryCategoryLinkRepository.PublicationCountryCategoryLinkCreated += PublicationCountryCategoryLinkRepository_PublicationCountryCategoryLinkCreated;
+            Repositories.PublicationCountryCategoryLinkRepository.PublicationCountryCategoryLinkDeleted += PublicationCountryCategoryLinkRepository_PublicationCountryCategoryLinkDeleted;
+            Repositories.PublicationCountryCategoryLinkRepository.PublicationCountryCategoryLinkUpdated += PublicationCountryCategoryLinkRepository_PublicationCountryCategoryLinkUpdated;
         }
 
         public void GetAllData()
@@ -41,6 +48,7 @@ namespace PhilateCollect.Client.Wpf.Internals
             GetCountries();
             GetPublicationCountries();
             GetCategories();
+            GetPublicationCountryCategoryLinks();
             Mouse.OverrideCursor = c;
         }
 
@@ -87,6 +95,38 @@ namespace PhilateCollect.Client.Wpf.Internals
             CategoryCollection = records;
             App.EventHelper.RaiseCategoryCollectionChangedEvent();
             Mouse.OverrideCursor = c;
+        }
+        public void GetPublicationCountryCategoryLinks()
+        {
+            var c = Mouse.OverrideCursor;
+            Mouse.OverrideCursor = Cursors.Wait;
+            PublicationCountryCategoryLinkCollection = Repositories.PublicationCountryCategoryLinkRepository.GetAll();
+            App.EventHelper.RaisePublicationCountryCategoryLinkCollectionChangedEvent();
+            Mouse.OverrideCursor = c;
+        }
+
+        private void ModelPublicationCountryCategoryLinkCollection()
+        {
+            if (PublicationCountryCategoryLinkCollection == null) return;
+            PublicationCountryCategoryLinkViewCollection = new List<Models.PublicationCountryCategoryLinkView>();
+            foreach (var link in PublicationCountryCategoryLinkCollection)
+            {
+                var country = PublicationCountryCollection?.FirstOrDefault(x => x.Id == link.PublicationCountryId);
+                var category = CategoryCollection?.FirstOrDefault(x => x.Id == link.CategoryId);
+                var view = new Models.PublicationCountryCategoryLinkView()
+                {
+                    Id = link.Id,
+                    PublicationCountryId = link.PublicationCountryId,
+                    CategoryId = link.CategoryId,
+                    PublicationCountry = country?.Value ?? string.Empty,
+                    Category = category?.Value ?? string.Empty
+                };
+                PublicationCountryCategoryLinkViewCollection.Add(view);
+            }
+            if (PublicationCountryCategoryLinkViewCollection != null)
+                PublicationCountryCategoryLinkViewCollection = PublicationCountryCategoryLinkViewCollection.OrderBy(x => x.PublicationCountry).ThenBy(x => x.Category).ToList();
+
+            App.EventHelper.RaisePublicationCountryCategoryLinkViewCollectionChangedEvent();
         }
         private void ContinentRepository_ContinentUpdated(object sender, Repository.ContinentEventArgs e)
         {
@@ -144,5 +184,24 @@ namespace PhilateCollect.Client.Wpf.Internals
         {
             GetCategories();
         }
+        private void EventHelper_PublicationCountryCategoryLinkCollectionChanged(object sender, EventArgs e)
+        {
+            ModelPublicationCountryCategoryLinkCollection();
+        }
+        private void PublicationCountryCategoryLinkRepository_PublicationCountryCategoryLinkUpdated(object sender, PublicationCountryCategoryLinkEventArgs e)
+        {
+            GetPublicationCountryCategoryLinks();
+        }
+
+        private void PublicationCountryCategoryLinkRepository_PublicationCountryCategoryLinkDeleted(object sender, PublicationCountryCategoryLinkEventArgs e)
+        {
+            GetPublicationCountryCategoryLinks();
+        }
+
+        private void PublicationCountryCategoryLinkRepository_PublicationCountryCategoryLinkCreated(object sender, PublicationCountryCategoryLinkEventArgs e)
+        {
+            GetPublicationCountryCategoryLinks();
+        }
+
     }
 }

@@ -284,5 +284,10 @@ namespace PhilateCollect.Client.Wpf
         {
             App.DialogHelper.ShowCategories(null);
         }
+
+        private void btnPublicationCountryCategoryLink_Click(object sender, RoutedEventArgs e)
+        {
+            App.DialogHelper.ShowPublicationCountryCategoryLink(null);
+        }
     }
 }

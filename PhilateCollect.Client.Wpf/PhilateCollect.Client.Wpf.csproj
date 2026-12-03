@@ -56,6 +56,10 @@
     <None Remove="Images\graduation_hat2_24.png" />
     <None Remove="Images\graduation_hat2_32.png" />
     <None Remove="Images\graduation_hat2_48.png" />
+    <None Remove="Images\link_16.png" />
+    <None Remove="Images\link_24.png" />
+    <None Remove="Images\link_32.png" />
+    <None Remove="Images\link_48.png" />
     <None Remove="Images\maximize.png" />
     <None Remove="Images\maximize_pas.png" />
     <None Remove="Images\minimize.png" />
@@ -137,6 +141,10 @@
     <Resource Include="Images\graduation_hat2_24.png" />
     <Resource Include="Images\graduation_hat2_32.png" />
     <Resource Include="Images\graduation_hat2_48.png" />
+    <Resource Include="Images\link_16.png" />
+    <Resource Include="Images\link_24.png" />
+    <Resource Include="Images\link_32.png" />
+    <Resource Include="Images\link_48.png" />
     <Resource Include="Images\maximize.png" />
     <Resource Include="Images\maximize_pas.png" />
     <Resource Include="Images\minimize.png" />

@@ -22,6 +22,7 @@
     <system:String x:Key="ribbon.data.systemdata.header.countries">Countries</system:String>
     <system:String x:Key="ribbon.data.systemdata.header.populatedcountries">Populated countries</system:String>
     <system:String x:Key="ribbon.data.systemdata.header.categories">Categories</system:String>
+    <system:String x:Key="ribbon.data.systemdata.header.publicationcountrycategorylink">Publicationcountry Categorylink</system:String>
 
     <system:String x:Key="continent.header.title">Continent Informations</system:String>
     <system:String x:Key="continent.title.countries">Continents</system:String>
@@ -63,6 +64,13 @@
     <system:String x:Key="category.grid.column.header.key">Key</system:String>
     <system:String x:Key="category.grid.column.header.value">Value</system:String>
     <system:String x:Key="category.grid.column.header.ukvalue">UK Value</system:String>
+
+    <system:String x:Key="countrycategory.header.title">Publication Country Category link informations</system:String>
+    <system:String x:Key="countrycategory.title.links">Publication Country Category links</system:String>
+    <system:String x:Key="countrycategory.grid.column.header.publicationcountry">Publicationcountry</system:String>
+    <system:String x:Key="countrycategory.grid.column.header.category">Category</system:String>
+    <system:String x:Key="countrycategory.header.publicationcountry">PUBLICATION COUNTRY</system:String>
+    <system:String x:Key="countrycategory.header.category">CATEGORY</system:String>
 
     <system:String x:Key="wanttodeletecontinent">Are you sure to delete this continent|{0}?</system:String>
     <system:String x:Key="deletecontinent">Delete continent</system:String>
