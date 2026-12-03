@@ -9,6 +9,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Xml.Schema;
 
 namespace PhilateCollect.Client.Wpf
 {
@@ -45,7 +46,12 @@ namespace PhilateCollect.Client.Wpf
             {
                 path += " > " + App.AppShare.SelectedPublicationCountry.Value;
             }
+            if (App.AppShare.SelectedCategory != null)
+            {
+                path += " > " + App.AppShare.SelectedCategory.Value;
+            }
             lblFilterPath.Content = path;
+            ViewStamps();
         }
         private void SetEnvironmentGui()
         {
@@ -73,6 +79,22 @@ namespace PhilateCollect.Client.Wpf
                     TreeViewItem continentNode = new TreeViewItem();
                     continentNode.Tag = continent;
                     continentNode.Header = panel;
+                    ContextMenu continentMenu = new();
+                    MenuItem continentMenuItem = new();
+                    StackPanel continentMenuHeader = new();
+                    Label continentMenuLabel = new();
+                    continentMenuLabel.Content = "Add country to continent...";
+                    Image continentMenuImage = new();
+                    ImageSource continentMenuItemSource = new BitmapImage(new Uri("Images/add_16.png", UriKind.Relative));
+                    continentMenuImage.Source = continentMenuItemSource;
+                    continentMenuHeader.Orientation = Orientation.Horizontal;
+                    continentMenuHeader.Children.Add(continentMenuImage);
+                    continentMenuHeader.Children.Add(continentMenuLabel);
+                    continentMenuItem.Header = continentMenuHeader;
+                    continentMenuItem.Tag = continent;
+                    continentMenu.Items.Add(continentMenuItem);
+                    continentNode.ContextMenu = continentMenu;
+                    continentMenuItem.Click += ContinentMenuItem_Click;
                     if (tvwContinents.Items != null)
                         tvwContinents.Items.Add(continentNode);
                     continentNode.PreviewMouseLeftButtonDown += ContinentNode_PreviewMouseLeftButtonDown;
@@ -101,6 +123,23 @@ namespace PhilateCollect.Client.Wpf
                         TreeViewItem countryNode = new();
                         countryNode.Tag = country;
                         countryNode.Header = panel1;
+
+                        ContextMenu countryMenu = new();
+                        MenuItem countryMenuItem = new();
+                        StackPanel countryMenuItemHeader = new();
+                        Label countryMenuItemLabel = new();
+                        countryMenuItemLabel.Content = "Add publication country to country...";
+                        Image countryMenuItemImage = new();
+                        ImageSource countryMenuItemSource = new BitmapImage(new Uri("Images/add_16.png", UriKind.Relative));
+                        countryMenuItemImage.Source = countryMenuItemSource;
+                        countryMenuItemHeader.Children.Add(countryMenuItemImage);
+                        countryMenuItemHeader.Children.Add(countryMenuItemLabel);
+                        countryMenuItem.Header = countryMenuItemHeader;
+                        countryMenuItem.Tag = country;
+                        countryMenu.Items.Add(countryMenuItem);
+                        countryNode.ContextMenu = countryMenu;
+                        countryMenuItem.Click += CountryMenuItem_Click;
+
                         continentNode.Items.Add(countryNode);
                         countryNode.PreviewMouseLeftButtonDown += CountryNode_PreviewMouseLeftButtonDown;
                         if (publicationcountries != null)
@@ -112,12 +151,67 @@ namespace PhilateCollect.Client.Wpf
                                 publicationNode.Header = publication.Value;
                                 countryNode.Items.Add(publicationNode);
                                 publicationNode.PreviewMouseLeftButtonDown += PublicationNode_PreviewMouseLeftButtonDown;
+                                if (App.DataShare.PublicationCountryCategoryLinkCollection != null && App.DataShare.CategoryCollection != null)
+                                {
+                                    var links = App.DataShare.PublicationCountryCategoryLinkCollection.Where(x => x.PublicationCountryId == publication.Id).ToList();
+                                    foreach (var link in links)
+                                    {
+                                        var category = App.DataShare.CategoryCollection.FirstOrDefault(x => x.Id == link.CategoryId);
+                                        if (category != null)
+                                        {
+                                            TreeViewItem categoryNode = new();
+                                            categoryNode.Tag = category;
+                                            categoryNode.Header = category.Value;
+                                            publicationNode.Items.Add(categoryNode);
+                                            categoryNode.PreviewMouseLeftButtonDown += CategoryNode_PreviewMouseLeftButtonDown;
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
                 }
             }
             Mouse.OverrideCursor = c;
+        }
+
+        private void CountryMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            var node = sender as MenuItem;
+            if (node == null) return;
+            var country = node.Tag as Entity.Country;
+            if (country == null) return;
+            Entity.PublicationCountry publicationCountry = new();
+            publicationCountry.CountryId = country.Id;
+            App.DialogHelper.ShowPublicationCountries(publicationCountry);
+        }
+
+        private void ContinentMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            var node = sender as MenuItem;
+            if (node == null) return;
+            var continent = node.Tag as Entity.Continent;
+            if (continent == null) return;
+            Entity.Country country = new();
+            country.ContinentId = continent.Id;
+            App.DialogHelper.ShowCountries(country);
+        }
+
+        private void ViewStamps()
+        {
+
+        }
+
+        private void CategoryNode_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            var node = sender as TreeViewItem;
+            if (node != null)
+            {
+                node.IsSelected = true;
+                node.IsExpanded = true;
+                App.AppShare.SelectedCategory = node.Tag as Entity.Category;
+                SetFilterPath();
+            }
         }
 
         private void PublicationNode_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
