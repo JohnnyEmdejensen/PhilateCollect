@@ -11,6 +11,7 @@ namespace PhilateCollect.Client.Wpf.Internals
         public List<Entity.Continent>? ContinentCollection { get; private set; }
         public List<Entity.Country>? CountryCollection { get; private set; }
         public List<Entity.PublicationCountry>? PublicationCountryCollection { get; private set; }
+        public List<Entity.Category>? CategoryCollection { get; private set; }
         public DataShare()
         {
             Repositories = new();
@@ -27,8 +28,10 @@ namespace PhilateCollect.Client.Wpf.Internals
             Repositories.PublicationCountryRepository.PublicationCountryCreated += PublicationCountryRepository_PublicationCountryCreated;
             Repositories.PublicationCountryRepository.PublicationCountryDeleted += PublicationCountryRepository_PublicationCountryDeleted;
             Repositories.PublicationCountryRepository.PublicationCountryUpdated += PublicationCountryRepository_PublicationCountryUpdated;
+            Repositories.CategoryRepository.CategoryCreated += CategoryRepository_CategoryCreated;
+            Repositories.CategoryRepository.CategoryDeleted += CategoryRepository_CategoryDeleted;
+            Repositories.CategoryRepository.CategoryUpdated += CategoryRepository_CategoryUpdated;
         }
-
 
         public void GetAllData()
         {
@@ -37,6 +40,7 @@ namespace PhilateCollect.Client.Wpf.Internals
             GetContinents();
             GetCountries();
             GetPublicationCountries();
+            GetCategories();
             Mouse.OverrideCursor = c;
         }
 
@@ -71,6 +75,17 @@ namespace PhilateCollect.Client.Wpf.Internals
                 records = records.OrderBy(x => x.Key).ToList();
             PublicationCountryCollection = records;
             App.EventHelper.RaisePublicationCountryCollectionChangedEvent();
+            Mouse.OverrideCursor = c;
+        }
+        private void GetCategories()
+        {
+            var c = Mouse.OverrideCursor;
+            Mouse.OverrideCursor = Cursors.Wait;
+            var records = Repositories.CategoryRepository.GetAll();
+            if (records != null)
+                records = records.OrderBy(x => x.Value).ToList();
+            CategoryCollection = records;
+            App.EventHelper.RaiseCategoryCollectionChangedEvent();
             Mouse.OverrideCursor = c;
         }
         private void ContinentRepository_ContinentUpdated(object sender, Repository.ContinentEventArgs e)
@@ -114,6 +129,20 @@ namespace PhilateCollect.Client.Wpf.Internals
         private void PublicationCountryRepository_PublicationCountryCreated(object sender, Repository.PublicationCountryEventArgs e)
         {
             GetPublicationCountries();
+        }
+        private void CategoryRepository_CategoryUpdated(object sender, Repository.CategoryEventArgs e)
+        {
+            GetCategories();
+        }
+
+        private void CategoryRepository_CategoryDeleted(object sender, Repository.CategoryEventArgs e)
+        {
+            GetCategories();
+        }
+
+        private void CategoryRepository_CategoryCreated(object sender, Repository.CategoryEventArgs e)
+        {
+            GetCategories();
         }
     }
 }

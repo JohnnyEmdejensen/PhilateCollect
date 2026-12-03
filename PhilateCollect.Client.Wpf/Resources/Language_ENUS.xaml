@@ -21,6 +21,7 @@
     <system:String x:Key="ribbon.data.systemdata.header.continents">Continents</system:String>
     <system:String x:Key="ribbon.data.systemdata.header.countries">Countries</system:String>
     <system:String x:Key="ribbon.data.systemdata.header.populatedcountries">Populated countries</system:String>
+    <system:String x:Key="ribbon.data.systemdata.header.categories">Categories</system:String>
 
     <system:String x:Key="continent.header.title">Continent Informations</system:String>
     <system:String x:Key="continent.title.countries">Continents</system:String>
@@ -53,6 +54,16 @@
     <system:String x:Key="publicationcountry.grid.column.header.value">Value</system:String>
     <system:String x:Key="publicationcountry.grid.column.header.ukvalue">UK Value</system:String>
 
+    <system:String x:Key="category.header.title">Category Informations</system:String>
+    <system:String x:Key="category.title.categories">Categories</system:String>
+    <system:String x:Key="category.header.key">KEY</system:String>
+    <system:String x:Key="category.header.value">VALUE</system:String>
+    <system:String x:Key="category.header.ukvalue">UK VALUE</system:String>
+    <system:String x:Key="category.header.publicationcountry">PUBLICATION COUNTRY</system:String>
+    <system:String x:Key="category.grid.column.header.key">Key</system:String>
+    <system:String x:Key="category.grid.column.header.value">Value</system:String>
+    <system:String x:Key="category.grid.column.header.ukvalue">UK Value</system:String>
+
     <system:String x:Key="wanttodeletecontinent">Are you sure to delete this continent|{0}?</system:String>
     <system:String x:Key="deletecontinent">Delete continent</system:String>
     <system:String x:Key="closeoncreatingcontinent">´Do you want to abort the continent creation?</system:String>
@@ -67,6 +78,11 @@
     <system:String x:Key="deletepublicationcountry">Delete publication country</system:String>
     <system:String x:Key="closeoncreatingpublicationcountry">´Do you want to abort the publication country creation?</system:String>
     <system:String x:Key="closepublicationcountry">Close publication country</system:String>
+
+    <system:String x:Key="wanttodeletecategor">Are you sure to delete this category|{0}?</system:String>
+    <system:String x:Key="deletecategory">Delete category</system:String>
+    <system:String x:Key="closeoncreatingcategory">´Do you want to abort the category creation?</system:String>
+    <system:String x:Key="closecategory">Close category</system:String>
 
 
 </ResourceDictionary>

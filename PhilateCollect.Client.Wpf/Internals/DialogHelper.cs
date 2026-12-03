@@ -7,6 +7,14 @@ namespace PhilateCollect.Client.Wpf.Internals
 {
     public class DialogHelper
     {
+        public void ShowCategories(Entity.Category? Category)
+        {
+            Dialogs.CategoryDialog frm = new Dialogs.CategoryDialog
+            {
+                DataContext = Category,
+            };
+            frm.Show();
+        }
         public void ShowPublicationCountries(Entity.PublicationCountry? PublicationCountry)
         {
             Dialogs.PublicationCountryDialog frm = new Dialogs.PublicationCountryDialog
@@ -48,6 +56,14 @@ namespace PhilateCollect.Client.Wpf.Internals
             Ctrl.SelectedValuePath = "Id";
             Ctrl.EndInit();
         }
+        public void FillPublicationCountryCombobox(ComboBox Ctrl, List<Entity.PublicationCountry>? Items)
+        {
+            Ctrl.BeginInit();
+            Ctrl.ItemsSource = Items;
+            Ctrl.DisplayMemberPath = "Value";
+            Ctrl.SelectedValuePath = "Id";
+            Ctrl.EndInit();
+        }   
         public void FillCountryGrid(DataGrid Ctrl, List<Entity.Country>? Items)
         {
             Ctrl.BeginInit();
@@ -62,6 +78,12 @@ namespace PhilateCollect.Client.Wpf.Internals
             Ctrl.EndInit();
         }
         public void FillPublicationCountryGrid(DataGrid Ctrl, List<Entity.PublicationCountry>? Items)
+        {
+            Ctrl.BeginInit();
+            Ctrl.ItemsSource = Items;
+            Ctrl.EndInit();
+        }
+        public void FillCategoryGrid(DataGrid Ctrl, List<Entity.Category>? Items)
         {
             Ctrl.BeginInit();
             Ctrl.ItemsSource = Items;

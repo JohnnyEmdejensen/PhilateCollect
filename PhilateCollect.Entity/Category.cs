@@ -6,5 +6,6 @@ namespace PhilateCollect.Entity
 {
     public class Category : BaseKeyValue
     {
+        
     }
 }

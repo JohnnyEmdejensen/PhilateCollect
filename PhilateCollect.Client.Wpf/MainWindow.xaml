@@ -52,6 +52,7 @@
                         <RibbonButton x:Name="btnContinents" Label="{DynamicResource ribbon.data.systemdata.header.continents}" Click="btnContinents_Click" LargeImageSource="/Images/environment_32.png" SmallImageSource="/Images/environment_16.png"></RibbonButton>
                         <RibbonButton x:Name="btnCountries" Label="{DynamicResource ribbon.data.systemdata.header.countries}" Click="btnCountries_Click" LargeImageSource="/Images/earth_32.png" SmallImageSource="/Images/earth_16.png"></RibbonButton>
                         <RibbonButton x:Name="btnPuplationCountries" Label="{DynamicResource ribbon.data.systemdata.header.populatedcountries}" Click="btnPuplationCountries_Click" LargeImageSource="/Images/earth_location_32.png" SmallImageSource="/Images/earth_location_16.png"></RibbonButton>
+                        <RibbonButton x:Name="btnCategories" Label="{DynamicResource ribbon.data.systemdata.header.categories}" Click="btnCategories_Click" LargeImageSource="/Images/graduation_hat2_32.png" SmallImageSource="/Images/graduation_hat2_16.png"></RibbonButton>
                     </RibbonGroup>
                 </RibbonTab>
             </Ribbon>
@@ -95,7 +96,7 @@
                             
                         </StackPanel>
                         <Label Grid.Row="3" Background="{DynamicResource desktop.bordercolor}"></Label>
-                        <TreeView x:Name="tvwContinents" Grid.Row="4" SelectedItemChanged="tvwContinents_SelectedItemChanged">
+                        <TreeView x:Name="tvwContinents" Grid.Row="4">
                         </TreeView>
                     </Grid>
                 </Grid>

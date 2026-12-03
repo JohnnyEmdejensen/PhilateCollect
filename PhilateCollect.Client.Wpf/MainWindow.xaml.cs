@@ -51,20 +51,7 @@ namespace PhilateCollect.Client.Wpf
         {
             var c = Mouse.OverrideCursor;
             Mouse.OverrideCursor = Cursors.Wait;
-            List<TreeViewItem>? nodes = null;
-            if(tvwContinents.Items != null)
-            {
-                foreach (var item in tvwContinents.Items)
-                {
-                    var node = item as TreeViewItem;
-                    if (node != null && node.IsExpanded)
-                    {
-                        if (nodes == null) nodes = new();
-                        nodes.Add(node);
-                    }
-                }
-                tvwContinents.Items.Clear();
-            }
+            tvwContinents.Items.Clear();
             if (App.DataShare.ContinentCollection != null && App.DataShare.CountryCollection != null)
             {
                 foreach (var continent in App.DataShare.ContinentCollection)
@@ -88,7 +75,7 @@ namespace PhilateCollect.Client.Wpf
                     continentNode.Header = panel;
                     if (tvwContinents.Items != null)
                         tvwContinents.Items.Add(continentNode);
-                    continentNode.Expanded += ContinentNode_Expanded;
+                    continentNode.PreviewMouseLeftButtonDown += ContinentNode_PreviewMouseLeftButtonDown;
                     foreach (var country in countries)
                     {
                         List<Entity.PublicationCountry>? publicationcountries = null;
@@ -115,7 +102,7 @@ namespace PhilateCollect.Client.Wpf
                         countryNode.Tag = country;
                         countryNode.Header = panel1;
                         continentNode.Items.Add(countryNode);
-                        countryNode.Expanded += CountryNode_Expanded;
+                        countryNode.PreviewMouseLeftButtonDown += CountryNode_PreviewMouseLeftButtonDown;
                         if (publicationcountries != null)
                         {
                             foreach (var publication in publicationcountries)
@@ -124,28 +111,7 @@ namespace PhilateCollect.Client.Wpf
                                 publicationNode.Tag = publication;
                                 publicationNode.Header = publication.Value;
                                 countryNode.Items.Add(publicationNode);
-                            }
-                        }
-                    }
-                }
-                if (nodes != null && tvwContinents.Items != null)
-                {
-                    foreach (var node in nodes)
-                    {
-                        var continentOld = node.Tag as Entity.Continent;
-                        foreach (var item in tvwContinents.Items)
-                        {
-                            var tvwItem = item as TreeViewItem;
-                            if (tvwItem != null)
-                            {
-                                var continentNew = tvwItem.Tag as Entity.Continent;
-                                if (continentNew != null && continentOld != null)
-                                {
-                                    if (continentOld.Value.Equals(continentNew.Value, StringComparison.CurrentCultureIgnoreCase))
-                                    {
-                                        tvwItem.IsExpanded = true;
-                                    }
-                                }
+                                publicationNode.PreviewMouseLeftButtonDown += PublicationNode_PreviewMouseLeftButtonDown;
                             }
                         }
                     }
@@ -154,18 +120,42 @@ namespace PhilateCollect.Client.Wpf
             Mouse.OverrideCursor = c;
         }
 
-        private void CountryNode_Expanded(object sender, RoutedEventArgs e)
+        private void PublicationNode_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-            var item = sender as TreeViewItem;
-            if ( item != null)
-                item.IsSelected = true;
+            var node = sender as TreeViewItem;
+            if (node != null)
+            {
+                node.IsSelected = true;
+                node.IsExpanded = true;
+                App.AppShare.SelectedPublicationCountry = node.Tag as Entity.PublicationCountry;
+                SetFilterPath();
+            }
         }
 
-        private void ContinentNode_Expanded(object sender, RoutedEventArgs e)
+        private void CountryNode_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-            var item = sender as TreeViewItem;
-            if (item != null)
-                item.IsSelected = true;
+            var node = sender as TreeViewItem;
+            if (node != null)
+            {
+                node.IsSelected = true;
+                node.IsExpanded = true;
+                App.AppShare.SelectedCountry = node.Tag as Entity.Country;
+                SetFilterPath();
+            }
+        }
+
+        private void ContinentNode_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            var node = sender as TreeViewItem;
+            if (node != null)
+            {
+                node.IsSelected = true;
+                node.IsExpanded = true;
+                App.AppShare.SelectedContinent = node.Tag as Entity.Continent;
+                App.AppShare.SelectedCountry = null;
+                App.AppShare.SelectedPublicationCountry = null;
+                SetFilterPath();
+            }
         }
 
         private void SetViewsGui(RibbonToggleButton? Button)
@@ -275,29 +265,6 @@ namespace PhilateCollect.Client.Wpf
 
         }
 
-        private void tvwContinents_SelectedItemChanged(object sender, RoutedPropertyChangedEventArgs<object> e)
-        {
-            var node = tvwContinents.SelectedItem as TreeViewItem;
-            if (node != null && node.Tag != null)
-            {
-                var tag = node.Tag;
-                if (tag is Entity.Continent)
-                {
-                    App.AppShare.SelectedCountry = null;
-                    App.AppShare.SelectedPublicationCountry = null;
-                    App.AppShare.SelectedContinent = tag as Entity.Continent;
-                }
-                if (tag is Entity.Country)
-                {
-                    App.AppShare.SelectedCountry = tag as Entity.Country;
-                }
-                if (tag is Entity.PublicationCountry)
-                {
-                    App.AppShare.SelectedPublicationCountry = tag as Entity.PublicationCountry;
-                }
-                SetFilterPath();
-            }
-        }
         private void EventHelper_CountryCollectionChanged(object sender, EventArgs e)
         {
             SetEnvironmentGui();
@@ -311,6 +278,11 @@ namespace PhilateCollect.Client.Wpf
         private void btnContinents_Click(object sender, RoutedEventArgs e)
         {
             App.DialogHelper.ShowContinents(null);
+        }
+
+        private void btnCategories_Click(object sender, RoutedEventArgs e)
+        {
+            App.DialogHelper.ShowCategories(null);
         }
     }
 }
