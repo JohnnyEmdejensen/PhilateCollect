@@ -402,5 +402,10 @@ namespace PhilateCollect.Client.Wpf
         {
             App.DialogHelper.ShowCatalogs(null);
         }
+
+        private void btnCoins_Click(object sender, RoutedEventArgs e)
+        {
+            App.DialogHelper.ShowCoins(null);
+        }
     }
 }

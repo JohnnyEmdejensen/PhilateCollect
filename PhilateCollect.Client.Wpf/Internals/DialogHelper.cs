@@ -2,11 +2,20 @@
 using System.Collections.Generic;
 using System.Text;
 using System.Windows.Controls;
+using System.Windows.Documents;
 
 namespace PhilateCollect.Client.Wpf.Internals
 {
     public class DialogHelper
     {
+        public void ShowCoins(Entity.Coin? Coin)
+        {
+            Dialogs.CoinDialog frm = new()
+            {
+                DataContext = Coin,
+            };
+            frm.Show();
+        }
         public void ShowCatalogs(Entity.Catalog? Catalog)
         {
             Dialogs.CatalogDialog frm = new()
@@ -142,6 +151,12 @@ namespace PhilateCollect.Client.Wpf.Internals
             Ctrl.EndInit();
         }
         public void FillCatalogGrid(DataGrid Ctrl, List<Entity.Catalog>? Items)
+        {
+            Ctrl.BeginInit();
+            Ctrl.ItemsSource = Items;
+            Ctrl.EndInit();
+        }
+        public void FillCoinGrid(DataGrid Ctrl, List<Entity.Coin>? Items)
         {
             Ctrl.BeginInit();
             Ctrl.ItemsSource = Items;

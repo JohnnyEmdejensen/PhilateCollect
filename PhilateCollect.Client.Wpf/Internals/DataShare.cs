@@ -17,6 +17,7 @@ namespace PhilateCollect.Client.Wpf.Internals
         public List<Models.PublicationCountryCategoryLinkView>? PublicationCountryCategoryLinkViewCollection { get; private set; }       
         public List<Entity.Color>? ColorCollection { get; private set; }
         public List<Entity.Catalog>? CatalogCollection { get; private set; }
+        public List<Entity.Coin>? CoinCollection { get; private set; }
         public DataShare()
         {
             Repositories = new();
@@ -46,7 +47,11 @@ namespace PhilateCollect.Client.Wpf.Internals
             Repositories.CatalogRepository.CatalogCreated += CatalogRepository_CatalogCreated;
             Repositories.CatalogRepository.CatalogDeleted += CatalogRepository_CatalogDeleted;
             Repositories.CatalogRepository.CatalogUpdated += CatalogRepository_CatalogUpdated;
+            Repositories.CoinRepository.CoinCreated += CoinRepository_CoinCreated;
+            Repositories.CoinRepository.CoinDeleted += CoinRepository_CoinDeleted;
+            Repositories.CoinRepository.CoinUpdated += CoinRepository_CoinUpdated;
         }
+
 
         public void GetAllData()
         {
@@ -59,6 +64,7 @@ namespace PhilateCollect.Client.Wpf.Internals
             GetPublicationCountryCategoryLinks();
             GetColors();
             GetCatalogs();
+            GetCoins();
             Mouse.OverrideCursor = c;
         }
 
@@ -134,6 +140,17 @@ namespace PhilateCollect.Client.Wpf.Internals
                 records = records.OrderBy(x => x.Value).ToList();
             CatalogCollection = records;
             App.EventHelper.RaiseCatalogCollectionChangedEvent();
+            Mouse.OverrideCursor = c;
+        }
+        public void GetCoins()
+        {
+            var c = Mouse.OverrideCursor;
+            Mouse.OverrideCursor = Cursors.Wait;
+            var records = App.DataShare.Repositories.CoinRepository.GetAll();
+            if (records != null)
+                records = records.OrderBy(x => x.Value).ToList();
+            CoinCollection = records;
+            App.EventHelper.RaiseCoinCollectionChangedEvent();
             Mouse.OverrideCursor = c;
         }
         private void ModelPublicationCountryCategoryLinkCollection()
@@ -261,6 +278,20 @@ namespace PhilateCollect.Client.Wpf.Internals
         private void CatalogRepository_CatalogCreated(object sender, CatalogEventArgs e)
         {
             GetCatalogs();
+        }
+        private void CoinRepository_CoinUpdated(object sender, CoinEventArgs e)
+        {
+            GetCoins();
+        }
+
+        private void CoinRepository_CoinDeleted(object sender, CoinEventArgs e)
+        {
+            GetCoins();
+        }
+
+        private void CoinRepository_CoinCreated(object sender, CoinEventArgs e)
+        {
+            GetCoins();
         }
 
     }
