@@ -24,6 +24,7 @@
     <system:String x:Key="ribbon.data.systemdata.header.categories">Categories</system:String>
     <system:String x:Key="ribbon.data.systemdata.header.publicationcountrycategorylink">Publicationcountry Categorylink</system:String>
     <system:String x:Key="ribbon.data.systemdata.header.colors">Colors</system:String>
+    <system:String x:Key="ribbon.data.systemdata.header.catalogs">Catalogs</system:String>
 
     <system:String x:Key="continent.header.title">Continent Informations</system:String>
     <system:String x:Key="continent.title.countries">Continents</system:String>
@@ -82,6 +83,9 @@
     <system:String x:Key="color.grid.column.header.value">Value</system:String>
     <system:String x:Key="color.grid.column.header.ukvalue">UK Value</system:String>
 
+    <system:String x:Key="catalog.header.title">Catalog Informations</system:String>
+    <system:String x:Key="catalog.title.catalogs">Catalogs</system:String>
+
 
     <system:String x:Key="wanttodeletecontinent">Are you sure to delete this continent|{0}?</system:String>
     <system:String x:Key="deletecontinent">Delete continent</system:String>
@@ -107,6 +111,11 @@
     <system:String x:Key="deletecolor">Delete color</system:String>
     <system:String x:Key="closeoncreatingcolor">´Do you want to abort the color creation?</system:String>
     <system:String x:Key="closecolor">Close color</system:String>
+
+    <system:String x:Key="wanttodeletecatalog">Are you sure to delete this catalog|{0}?</system:String>
+    <system:String x:Key="deletecatalog">Delete catalog</system:String>
+    <system:String x:Key="closeoncreatingcatalog">´Do you want to abort the catalog creation?</system:String>
+    <system:String x:Key="closecatalog">Close catalog</system:String>
 
 
 </ResourceDictionary>

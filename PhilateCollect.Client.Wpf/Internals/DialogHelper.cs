@@ -7,6 +7,14 @@ namespace PhilateCollect.Client.Wpf.Internals
 {
     public class DialogHelper
     {
+        public void ShowCatalogs(Entity.Catalog? Catalog)
+        {
+            Dialogs.CatalogDialog frm = new()
+            {
+                DataContext = Catalog,
+            };
+            frm.Show();
+        }
         public void ShowColors(Entity.Color? Color)
         {
             Dialogs.ColorDialog frm = new()
@@ -128,6 +136,12 @@ namespace PhilateCollect.Client.Wpf.Internals
             Ctrl.EndInit();
         }
         public void FillColorGrid(DataGrid Ctrl, List<Entity.Color>? Items)
+        {
+            Ctrl.BeginInit();
+            Ctrl.ItemsSource = Items;
+            Ctrl.EndInit();
+        }
+        public void FillCatalogGrid(DataGrid Ctrl, List<Entity.Catalog>? Items)
         {
             Ctrl.BeginInit();
             Ctrl.ItemsSource = Items;

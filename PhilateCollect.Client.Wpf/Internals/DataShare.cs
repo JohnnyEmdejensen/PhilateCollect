@@ -14,8 +14,9 @@ namespace PhilateCollect.Client.Wpf.Internals
         public List<Entity.PublicationCountry>? PublicationCountryCollection { get; private set; }
         public List<Entity.Category>? CategoryCollection { get; private set; }
         public List<Entity.PublicationCountryCategoryLink>? PublicationCountryCategoryLinkCollection { get; private set; }
-        public List<Models.PublicationCountryCategoryLinkView>? PublicationCountryCategoryLinkViewCollection { get; private set; }
-        public List<Entity.Color>? ColorCollection { get; set; }
+        public List<Models.PublicationCountryCategoryLinkView>? PublicationCountryCategoryLinkViewCollection { get; private set; }       
+        public List<Entity.Color>? ColorCollection { get; private set; }
+        public List<Entity.Catalog>? CatalogCollection { get; private set; }
         public DataShare()
         {
             Repositories = new();
@@ -42,6 +43,9 @@ namespace PhilateCollect.Client.Wpf.Internals
             Repositories.ColorRepository.ColorCreated += ColorRepository_ColorCreated;
             Repositories.ColorRepository.ColorDeleted += ColorRepository_ColorDeleted;
             Repositories.ColorRepository.ColorUpdated += ColorRepository_ColorUpdated;
+            Repositories.CatalogRepository.CatalogCreated += CatalogRepository_CatalogCreated;
+            Repositories.CatalogRepository.CatalogDeleted += CatalogRepository_CatalogDeleted;
+            Repositories.CatalogRepository.CatalogUpdated += CatalogRepository_CatalogUpdated;
         }
 
         public void GetAllData()
@@ -54,6 +58,7 @@ namespace PhilateCollect.Client.Wpf.Internals
             GetCategories();
             GetPublicationCountryCategoryLinks();
             GetColors();
+            GetCatalogs();
             Mouse.OverrideCursor = c;
         }
 
@@ -118,6 +123,17 @@ namespace PhilateCollect.Client.Wpf.Internals
                 records = records.OrderBy(x => x.Value).ToList();
             ColorCollection = records;
             App.EventHelper.RaiseColorCollectionChangedEvent();
+            Mouse.OverrideCursor = c;
+        }
+        public void GetCatalogs()
+        {
+            var c = Mouse.OverrideCursor;
+            Mouse.OverrideCursor = Cursors.Wait;
+            var records = App.DataShare.Repositories.CatalogRepository.GetAll();
+            if (records != null)
+                records = records.OrderBy(x => x.Value).ToList();
+            CatalogCollection = records;
+            App.EventHelper.RaiseCatalogCollectionChangedEvent();
             Mouse.OverrideCursor = c;
         }
         private void ModelPublicationCountryCategoryLinkCollection()
@@ -230,6 +246,21 @@ namespace PhilateCollect.Client.Wpf.Internals
         private void ColorRepository_ColorCreated(object sender, ColorEventArgs e)
         {
             GetColors();
+        }
+
+        private void CatalogRepository_CatalogUpdated(object sender, CatalogEventArgs e)
+        {
+            GetCatalogs();
+        }
+
+        private void CatalogRepository_CatalogDeleted(object sender, CatalogEventArgs e)
+        {
+            GetCatalogs();
+        }
+
+        private void CatalogRepository_CatalogCreated(object sender, CatalogEventArgs e)
+        {
+            GetCatalogs();
         }
 
     }

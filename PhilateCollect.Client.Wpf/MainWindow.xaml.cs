@@ -397,5 +397,10 @@ namespace PhilateCollect.Client.Wpf
         {
             App.DialogHelper.ShowColors(null);
         }
+
+        private void btnCatalogs_Click(object sender, RoutedEventArgs e)
+        {
+            App.DialogHelper.ShowCatalogs(null);
+        }
     }
 }

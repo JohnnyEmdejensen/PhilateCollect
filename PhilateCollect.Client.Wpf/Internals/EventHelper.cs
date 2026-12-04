@@ -15,7 +15,12 @@ namespace PhilateCollect.Client.Wpf.Internals
         public event DefaultHandler? PublicationCountryCategoryLinkCollectionChanged;
         public event DefaultHandler? PublicationCountryCategoryLinkViewCollectionChanged;
         public event DefaultHandler? ColorCollectionChanged;
+        public event DefaultHandler? CatalogCollectionChanged;
 
+        public void RaiseCatalogCollectionChangedEvent()
+        {
+            CatalogCollectionChanged?.Invoke(this, EventArgs.Empty);
+        }
         public void RaiseColorCollectionChangedEvent()
         {
             ColorCollectionChanged?.Invoke(this, EventArgs.Empty);
