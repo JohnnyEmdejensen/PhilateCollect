@@ -199,6 +199,15 @@ namespace PhilateCollect.Client.Wpf
 
         private void ViewStamps()
         {
+            var node = tvwContinents.SelectedItem as TreeViewItem;
+            if (node == null) return;
+            var info = node.Tag;
+            if (info is Entity.Continent || info is Entity.Country) return;
+            var publicationCountry = info as Entity.PublicationCountry;
+            if (publicationCountry != null)
+            {
+
+            }
 
         }
 
@@ -382,6 +391,11 @@ namespace PhilateCollect.Client.Wpf
         private void btnPublicationCountryCategoryLink_Click(object sender, RoutedEventArgs e)
         {
             App.DialogHelper.ShowPublicationCountryCategoryLink(null);
+        }
+
+        private void btnColors_Click(object sender, RoutedEventArgs e)
+        {
+            App.DialogHelper.ShowColors(null);
         }
     }
 }

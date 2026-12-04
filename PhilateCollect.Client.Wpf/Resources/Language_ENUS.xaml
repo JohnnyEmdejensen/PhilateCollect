@@ -23,6 +23,7 @@
     <system:String x:Key="ribbon.data.systemdata.header.populatedcountries">Populated countries</system:String>
     <system:String x:Key="ribbon.data.systemdata.header.categories">Categories</system:String>
     <system:String x:Key="ribbon.data.systemdata.header.publicationcountrycategorylink">Publicationcountry Categorylink</system:String>
+    <system:String x:Key="ribbon.data.systemdata.header.colors">Colors</system:String>
 
     <system:String x:Key="continent.header.title">Continent Informations</system:String>
     <system:String x:Key="continent.title.countries">Continents</system:String>
@@ -72,6 +73,16 @@
     <system:String x:Key="countrycategory.header.publicationcountry">PUBLICATION COUNTRY</system:String>
     <system:String x:Key="countrycategory.header.category">CATEGORY</system:String>
 
+    <system:String x:Key="color.header.title">Color Informations</system:String>
+    <system:String x:Key="color.title.colors">Colors</system:String>
+    <system:String x:Key="color.header.key">KEY</system:String>
+    <system:String x:Key="color.header.value">VALUE</system:String>
+    <system:String x:Key="color.header.ukvalue">UK VALUE</system:String>
+    <system:String x:Key="color.grid.column.header.key">Key</system:String>
+    <system:String x:Key="color.grid.column.header.value">Value</system:String>
+    <system:String x:Key="color.grid.column.header.ukvalue">UK Value</system:String>
+
+
     <system:String x:Key="wanttodeletecontinent">Are you sure to delete this continent|{0}?</system:String>
     <system:String x:Key="deletecontinent">Delete continent</system:String>
     <system:String x:Key="closeoncreatingcontinent">´Do you want to abort the continent creation?</system:String>
@@ -91,6 +102,11 @@
     <system:String x:Key="deletecategory">Delete category</system:String>
     <system:String x:Key="closeoncreatingcategory">´Do you want to abort the category creation?</system:String>
     <system:String x:Key="closecategory">Close category</system:String>
+
+    <system:String x:Key="wanttodeletecolor">Are you sure to delete this color|{0}?</system:String>
+    <system:String x:Key="deletecolor">Delete color</system:String>
+    <system:String x:Key="closeoncreatingcolor">´Do you want to abort the color creation?</system:String>
+    <system:String x:Key="closecolor">Close color</system:String>
 
 
 </ResourceDictionary>

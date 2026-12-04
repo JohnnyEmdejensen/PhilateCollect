@@ -7,6 +7,14 @@ namespace PhilateCollect.Client.Wpf.Internals
 {
     public class DialogHelper
     {
+        public void ShowColors(Entity.Color? Color)
+        {
+            Dialogs.ColorDialog frm = new()
+            {
+                DataContext = Color,
+            };
+            frm.Show();
+        }
         public void ShowPublicationCountryCategoryLink(Entity.PublicationCountryCategoryLink? Link)
         {
             Dialogs.PublicatedCountryCategoryDialog frm = new Dialogs.PublicatedCountryCategoryDialog
@@ -114,6 +122,12 @@ namespace PhilateCollect.Client.Wpf.Internals
             Ctrl.EndInit();
         }
         public void FillPublicationCountryLinkGrid(DataGrid Ctrl, List<Models.PublicationCountryCategoryLinkView>? Items)
+        {
+            Ctrl.BeginInit();
+            Ctrl.ItemsSource = Items;
+            Ctrl.EndInit();
+        }
+        public void FillColorGrid(DataGrid Ctrl, List<Entity.Color>? Items)
         {
             Ctrl.BeginInit();
             Ctrl.ItemsSource = Items;

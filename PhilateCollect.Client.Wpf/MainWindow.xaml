@@ -54,6 +54,7 @@
                         <RibbonButton x:Name="btnPuplationCountries" Label="{DynamicResource ribbon.data.systemdata.header.populatedcountries}" Click="btnPuplationCountries_Click" LargeImageSource="/Images/earth_location_32.png" SmallImageSource="/Images/earth_location_16.png"></RibbonButton>
                         <RibbonButton x:Name="btnCategories" Label="{DynamicResource ribbon.data.systemdata.header.categories}" Click="btnCategories_Click" LargeImageSource="/Images/graduation_hat2_32.png" SmallImageSource="/Images/graduation_hat2_16.png"></RibbonButton>
                         <RibbonButton x:Name="btnPublicationCountryCategoryLink" Label="{DynamicResource ribbon.data.systemdata.header.publicationcountrycategorylink}" Click="btnPublicationCountryCategoryLink_Click" LargeImageSource="/Images/link_32.png" SmallImageSource="/Images/link_16.png"></RibbonButton>
+                        <RibbonButton x:Name="btnColors" Label="{DynamicResource ribbon.data.systemdata.header.colors}" Click="btnColors_Click" LargeImageSource="/Images/palette_32.png" SmallImageSource="/Images/palette_16.png"></RibbonButton>
                     </RibbonGroup>
                 </RibbonTab>
             </Ribbon>
