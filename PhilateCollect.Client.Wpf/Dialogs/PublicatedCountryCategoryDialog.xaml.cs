@@ -224,7 +224,9 @@ namespace PhilateCollect.Client.Wpf.Dialogs
 
         private void dgLinks_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            _link = dgLinks.SelectedItem as Entity.PublicationCountryCategoryLink;
+            var item = dgLinks.SelectedItem as Models.PublicationCountryCategoryLinkView;
+            if (item == null || App.DataShare.PublicationCountryCategoryLinkCollection == null) return;
+            _link = App.DataShare.PublicationCountryCategoryLinkCollection.FirstOrDefault(x => x.Id == item.PublicationCountryId);
             DataContext = _link;
             SetGui();
         }

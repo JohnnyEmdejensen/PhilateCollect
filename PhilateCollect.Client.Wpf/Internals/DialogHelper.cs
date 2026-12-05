@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore.Metadata;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows.Controls;
@@ -8,6 +9,14 @@ namespace PhilateCollect.Client.Wpf.Internals
 {
     public class DialogHelper
     {
+        public void ShowPublicationCountryCoinLinks(Entity.PublicationCountryCoinLink? Link)
+        {
+            Dialogs.PublicatedCountryCoinDialog frm = new()
+            {
+                DataContext = Link
+            };
+            frm.Show();
+        }
         public void ShowCoins(Entity.Coin? Coin)
         {
             Dialogs.CoinDialog frm = new()
@@ -160,6 +169,20 @@ namespace PhilateCollect.Client.Wpf.Internals
         {
             Ctrl.BeginInit();
             Ctrl.ItemsSource = Items;
+            Ctrl.EndInit();
+        }
+        public void FillPublicationCountryCoinLinkGrid(DataGrid Ctrl, List<Models.PublicationCountryCoinLinkView>? Items)
+        {
+            Ctrl.BeginInit();
+            Ctrl.ItemsSource = Items;
+            Ctrl.EndInit();
+        }
+        public void FillCoinCombobox(ComboBox Ctrl, List<Entity.Coin>? Items)
+        {
+            Ctrl.BeginInit();
+            Ctrl.ItemsSource = Items;
+            Ctrl.DisplayMemberPath = "Value";
+            Ctrl.SelectedValuePath = "Id";
             Ctrl.EndInit();
         }
     }

@@ -407,5 +407,10 @@ namespace PhilateCollect.Client.Wpf
         {
             App.DialogHelper.ShowCoins(null);
         }
+
+        private void btnPublicationCountryCoinLink_Click(object sender, RoutedEventArgs e)
+        {
+            App.DialogHelper.ShowPublicationCountryCoinLinks(null);
+        }
     }
 }

@@ -51,6 +51,8 @@ namespace PhilateCollect.Data
         public DbSet<Entity.Supplier> Suppliers { get; set; }
         public DbSet<Entity.SupplierDeals> Supplierdeals { get; set; }
         public DbSet<Entity.PublicationCountryCategoryLink> PublicationCountryCategoryLinks { get; set; }
+        public DbSet<Entity.PublicationCountryCoinLink> PublicationCountryCoinLinks { get; set; }
+
 
     }
 }

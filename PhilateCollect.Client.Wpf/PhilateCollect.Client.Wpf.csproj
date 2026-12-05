@@ -48,6 +48,10 @@
     <None Remove="Images\earth_location_24.png" />
     <None Remove="Images\earth_location_32.png" />
     <None Remove="Images\earth_location_48.png" />
+    <None Remove="Images\earth_location_link_16.png" />
+    <None Remove="Images\earth_location_link_24.png" />
+    <None Remove="Images\earth_location_link_32.png" />
+    <None Remove="Images\earth_location_link_48.png" />
     <None Remove="Images\environment_16.png" />
     <None Remove="Images\environment_24.png" />
     <None Remove="Images\environment_32.png" />
@@ -145,6 +149,10 @@
     <Resource Include="Images\earth_location_24.png" />
     <Resource Include="Images\earth_location_32.png" />
     <Resource Include="Images\earth_location_48.png" />
+    <Resource Include="Images\earth_location_link_16.png" />
+    <Resource Include="Images\earth_location_link_24.png" />
+    <Resource Include="Images\earth_location_link_32.png" />
+    <Resource Include="Images\earth_location_link_48.png" />
     <Resource Include="Images\environment_16.png" />
     <Resource Include="Images\environment_24.png" />
     <Resource Include="Images\environment_32.png" />

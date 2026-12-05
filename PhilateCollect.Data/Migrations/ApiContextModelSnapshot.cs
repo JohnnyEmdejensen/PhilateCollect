@@ -440,6 +440,32 @@ namespace PhilateCollect.Data.Migrations
                     b.ToTable("PublicationCountryCategoryLinks");
                 });
 
+            modelBuilder.Entity("PhilateCollect.Entity.PublicationCountryCoinLink", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("CoinId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("Created")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("PublicationCountryId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long?>("Updated")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("PublicationCountryCoinLinks");
+                });
+
             modelBuilder.Entity("PhilateCollect.Entity.Stamp", b =>
                 {
                     b.Property<long>("Id")

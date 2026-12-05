@@ -27,6 +27,7 @@ namespace PhilateCollect.Repository
             TopicRepository = new();
             TypeRepository = new();
             PublicationCountryCategoryLinkRepository = new();
+            PublicationCountryCoinLinkRepository = new();
         }
 
         public ContinentRepository ContinentRepository { get; private set; }
@@ -48,5 +49,6 @@ namespace PhilateCollect.Repository
         public TopicRepository TopicRepository { get; private set; }
         public TypeRepository TypeRepository { get; private set; }
         public PublicationCountryCategoryLinkRepository PublicationCountryCategoryLinkRepository { get; private set; }
+        public PublicationCountryCoinLinkRepository PublicationCountryCoinLinkRepository { get; private set; }
     }
 }

@@ -26,6 +26,7 @@
     <system:String x:Key="ribbon.data.systemdata.header.colors">Colors</system:String>
     <system:String x:Key="ribbon.data.systemdata.header.catalogs">Catalogs</system:String>
     <system:String x:Key="ribbon.data.systemdata.header.coins">Coins</system:String>
+    <system:String x:Key="ribbon.data.systemdata.header.publicationcountrycoinlink">Publicationcountry Coinlink</system:String>
 
     <system:String x:Key="continent.header.title">Continent Informations</system:String>
     <system:String x:Key="continent.title.countries">Continents</system:String>
@@ -89,6 +90,12 @@
 
     <system:String x:Key="coin.header.title">Coin Informations</system:String>
     <system:String x:Key="coin.header.coins">Coins</system:String>
+
+    <system:String x:Key="publicationcountrycoinlink.header.title">Publication Country Coinlink Informations</system:String>
+    <system:String x:Key="publicationcountrycoinlink.grid.column.header.publicationcountry">Publication Country</system:String>
+    <system:String x:Key="publicationcountrycoinlink.grid.column.header.coin">Coin</system:String>
+    <system:String x:Key="publicationcountrycoinlink.header.publicationcountry">PUBLICATION COUNTRY</system:String>
+    <system:String x:Key="publicationcountrycoinlink.header.coin">COIN</system:String>
 
     <system:String x:Key="wanttodeletecontinent">Are you sure to delete this continent|{0}?</system:String>
     <system:String x:Key="deletecontinent">Delete continent</system:String>

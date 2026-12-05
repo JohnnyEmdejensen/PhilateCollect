@@ -18,6 +18,8 @@ namespace PhilateCollect.Client.Wpf.Internals
         public List<Entity.Color>? ColorCollection { get; private set; }
         public List<Entity.Catalog>? CatalogCollection { get; private set; }
         public List<Entity.Coin>? CoinCollection { get; private set; }
+        public List<Entity.PublicationCountryCoinLink>? PublicationCountryCoinLinkCollection { get; private set; }
+        public List<Models.PublicationCountryCoinLinkView>? PublicationCountryCoinLinkViewCollection { get; private set; }
         public DataShare()
         {
             Repositories = new();
@@ -26,6 +28,7 @@ namespace PhilateCollect.Client.Wpf.Internals
         public void ResumeEvents()
         {
             App.EventHelper.PublicationCountryCategoryLinkCollectionChanged += EventHelper_PublicationCountryCategoryLinkCollectionChanged;
+            App.EventHelper.PublicationCountryCoinLinkCollectionChanged += EventHelper_PublicationCountryCoinLinkCollectionChanged;
             Repositories.ContinentRepository.ContinentCreated += ContinentRepository_ContinentCreated;
             Repositories.ContinentRepository.ContinentDeleted += ContinentRepository_ContinentDeleted;
             Repositories.ContinentRepository.ContinentUpdated += ContinentRepository_ContinentUpdated;
@@ -50,6 +53,9 @@ namespace PhilateCollect.Client.Wpf.Internals
             Repositories.CoinRepository.CoinCreated += CoinRepository_CoinCreated;
             Repositories.CoinRepository.CoinDeleted += CoinRepository_CoinDeleted;
             Repositories.CoinRepository.CoinUpdated += CoinRepository_CoinUpdated;
+            Repositories.PublicationCountryCoinLinkRepository.PublicationCountryCoinLinkCreated += PublicationCountryCoinLinkRepository_PublicationCountryCoinLinkCreated;
+            Repositories.PublicationCountryCoinLinkRepository.PublicationCountryCoinLinkDeleted += PublicationCountryCoinLinkRepository_PublicationCountryCoinLinkDeleted;
+            Repositories.PublicationCountryCoinLinkRepository.PublicationCountryCoinLinkUpdated += PublicationCountryCoinLinkRepository_PublicationCountryCoinLinkUpdated;
         }
 
 
@@ -65,6 +71,7 @@ namespace PhilateCollect.Client.Wpf.Internals
             GetColors();
             GetCatalogs();
             GetCoins();
+            GetPublicationCountryCoinLinks();
             Mouse.OverrideCursor = c;
         }
 
@@ -153,6 +160,14 @@ namespace PhilateCollect.Client.Wpf.Internals
             App.EventHelper.RaiseCoinCollectionChangedEvent();
             Mouse.OverrideCursor = c;
         }
+        public void GetPublicationCountryCoinLinks()
+        {
+            var c = Mouse.OverrideCursor;
+            Mouse.OverrideCursor = Cursors.Wait;
+            PublicationCountryCoinLinkCollection = Repositories.PublicationCountryCoinLinkRepository.GetAll();
+            App.EventHelper.RaisePublicationCountryCoinLinkCollectionChangedEvent();
+            Mouse.OverrideCursor = c;
+        }
         private void ModelPublicationCountryCategoryLinkCollection()
         {
             if (PublicationCountryCategoryLinkCollection == null) return;
@@ -175,6 +190,29 @@ namespace PhilateCollect.Client.Wpf.Internals
                 PublicationCountryCategoryLinkViewCollection = PublicationCountryCategoryLinkViewCollection.OrderBy(x => x.PublicationCountry).ThenBy(x => x.Category).ToList();
 
             App.EventHelper.RaisePublicationCountryCategoryLinkViewCollectionChangedEvent();
+        }
+        private void ModelPublicationCountryCoinLinkCollection()
+        {
+            if (PublicationCountryCoinLinkCollection == null) return;
+            PublicationCountryCoinLinkViewCollection = new List<Models.PublicationCountryCoinLinkView>();
+            foreach (var link in PublicationCountryCoinLinkCollection)
+            {
+                var country = PublicationCountryCollection?.FirstOrDefault(x => x.Id == link.PublicationCountryId);
+                var coin = CoinCollection?.FirstOrDefault(x => x.Id == link.CoinId);
+                var view = new Models.PublicationCountryCoinLinkView()
+                {
+                    Id = link.Id,
+                    PublicationCountryId = link.PublicationCountryId,
+                    CoinId = link.CoinId,
+                    PublicationCountry = country?.Value ?? string.Empty,
+                    Coin = coin?.Value ?? string.Empty
+                };
+                PublicationCountryCoinLinkViewCollection.Add(view);
+            }
+            if (PublicationCountryCoinLinkViewCollection != null)
+                PublicationCountryCoinLinkViewCollection = PublicationCountryCoinLinkViewCollection.OrderBy(x => x.PublicationCountry).ThenBy(x => x.Coin).ToList();
+
+            App.EventHelper.RaisePublicationCountryCoinLinkViewCollectionChangedEvent();
         }
         private void ContinentRepository_ContinentUpdated(object sender, Repository.ContinentEventArgs e)
         {
@@ -236,6 +274,10 @@ namespace PhilateCollect.Client.Wpf.Internals
         {
             ModelPublicationCountryCategoryLinkCollection();
         }
+        private void EventHelper_PublicationCountryCoinLinkCollectionChanged(object sender, EventArgs e)
+        {
+            ModelPublicationCountryCoinLinkCollection();
+        }
         private void PublicationCountryCategoryLinkRepository_PublicationCountryCategoryLinkUpdated(object sender, PublicationCountryCategoryLinkEventArgs e)
         {
             GetPublicationCountryCategoryLinks();
@@ -292,6 +334,21 @@ namespace PhilateCollect.Client.Wpf.Internals
         private void CoinRepository_CoinCreated(object sender, CoinEventArgs e)
         {
             GetCoins();
+        }
+
+        private void PublicationCountryCoinLinkRepository_PublicationCountryCoinLinkUpdated(object sender, PublicationCountryCoinLinkEventArgs e)
+        {
+            GetPublicationCountryCoinLinks();
+        }
+
+        private void PublicationCountryCoinLinkRepository_PublicationCountryCoinLinkDeleted(object sender, PublicationCountryCoinLinkEventArgs e)
+        {
+            GetPublicationCountryCoinLinks();
+        }
+
+        private void PublicationCountryCoinLinkRepository_PublicationCountryCoinLinkCreated(object sender, PublicationCountryCoinLinkEventArgs e)
+        {
+            GetPublicationCountryCoinLinks();
         }
 
     }

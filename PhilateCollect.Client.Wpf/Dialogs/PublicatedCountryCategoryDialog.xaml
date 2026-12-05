@@ -49,7 +49,7 @@
                 <Canvas Grid.Column="2" Margin="8">
                     <Canvas.Left>0</Canvas.Left>
                     <Canvas.Top>0</Canvas.Top>
-                    <Image Source="/Images/link_48.png" Width="48" Height="48"></Image>
+                    <Image Source="/Images/earth_location_link_48.png" Width="48" Height="48"></Image>
                     <Image x:Name="imgDialogState" Visibility="Collapsed" Source="/Images/add_24.png" Width="24" Height="24" Stretch="Fill" Canvas.Left="0" Canvas.Top="0" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
                     <Image x:Name="imgDialogFlag" Visibility="Collapsed"  Source="/Images/add_24.png" Width="24" Height="24" Stretch="Fill" Canvas.Left="32" Canvas.Top="32" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
                 </Canvas>
