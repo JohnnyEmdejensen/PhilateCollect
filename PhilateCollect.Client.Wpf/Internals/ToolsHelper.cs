@@ -11,6 +11,96 @@ namespace PhilateCollect.Client.Wpf.Internals
 {
     public class ToolsHelper
     {
+        public List<Entity.Category>? CategoryCountryFilter(Entity.PublicationCountry? Country)
+        {
+            List<Entity.Category>? result = null;
+            if (App.DataShare.CategoryCollection != null)
+            {
+                result = App.DataShare.CategoryCollection;
+                if (App.DataShare.PublicationCountryCategoryLinkCollection != null && App.AppShare.SelectedPublicationCountry != null)
+                {
+                    var links = App.DataShare.PublicationCountryCategoryLinkCollection.Where(x => x.PublicationCountryId == App.AppShare.SelectedPublicationCountry.Id).ToList();
+                    if (links != null && links.Count > 0)
+                    {
+                        result = new();
+                        foreach (var link in links)
+                        {
+                            var category = App.DataShare.CategoryCollection.FirstOrDefault(x => x.Id == link.CategoryId);
+                            if (category != null)
+                            {
+                                result.Add(category);
+                            }
+                        }
+                    }
+                }
+                if (App.DataShare.PublicationCountryCategoryLinkCollection != null && Country != null)
+                {
+                    var links = App.DataShare.PublicationCountryCategoryLinkCollection.Where(x => x.PublicationCountryId == Country.Id).ToList();
+                    if (links != null && links.Count > 0)
+                    {
+                        result = new();
+                        foreach (var link in links)
+                        {
+                            var category = App.DataShare.CategoryCollection.FirstOrDefault(x => x.Id == link.CategoryId);
+                            if (category != null)
+                            {
+                                result.Add(category);
+                            }
+                        }
+                    }
+                }
+            }
+            if (result != null && result.Count > 0)
+            {
+                result = result.OrderBy(x => x.Value).ToList();
+            }
+            return result;
+        }
+        public List<Entity.Coin>? CoinCountryFilter(Entity.PublicationCountry? Country)
+        {
+            List<Entity.Coin>? result = null;
+            if (App.DataShare.CoinCollection != null)
+            {
+                result = App.DataShare.CoinCollection;
+                if (App.DataShare.PublicationCountryCoinLinkCollection != null && App.AppShare.SelectedPublicationCountry != null)
+                {
+                    var links = App.DataShare.PublicationCountryCoinLinkCollection.Where(x => x.PublicationCountryId == App.AppShare.SelectedPublicationCountry.Id).ToList();
+                    if (links != null && links.Count > 0)
+                    {
+                        result = new();
+                        foreach (var link in links)
+                        {
+                            var coin = App.DataShare.CoinCollection.FirstOrDefault(x => x.Id == link.CoinId);
+                            if (coin != null)
+                            {
+                                result.Add(coin);
+                            }
+                        }
+                    }
+                }
+                if (App.DataShare.PublicationCountryCoinLinkCollection != null && Country != null)
+                {
+                    var links = App.DataShare.PublicationCountryCoinLinkCollection.Where(x => x.PublicationCountryId == Country.Id).ToList();
+                    if (links != null && links.Count > 0)
+                    {
+                        result = new();
+                        foreach (var link in links)
+                        {
+                            var coin = App.DataShare.CoinCollection.FirstOrDefault(x => x.Id == link.CoinId);
+                            if (coin != null)
+                            {
+                                result.Add(coin);
+                            }
+                        }
+                    }
+                }
+            }
+            if (result != null && result.Count > 0)
+            {
+                result = result.OrderBy(x => x.Value).ToList();
+            }
+            return result;
+        }
         public byte[]? ConvertImageToByteArray(BitmapImage Image)
         {
             MemoryStream memoryStream = new MemoryStream();

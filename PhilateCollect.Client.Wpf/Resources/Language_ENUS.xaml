@@ -97,6 +97,30 @@
     <system:String x:Key="publicationcountrycoinlink.header.publicationcountry">PUBLICATION COUNTRY</system:String>
     <system:String x:Key="publicationcountrycoinlink.header.coin">COIN</system:String>
 
+    <system:String x:Key="stamp.header.title">Stamp Informations</system:String>
+    <system:String x:Key="stamp.tab.header.stocks">Stocks</system:String>
+    <system:String x:Key="stamp.tab.header.images">Images</system:String>
+    <system:String x:Key="stamp.header.country">COUNTRY</system:String>
+    <system:String x:Key="stamp.header.catalog">CATALOG</system:String>
+    <system:String x:Key="stamp.header.category">CATEGORY</system:String>
+    <system:String x:Key="stamp.header.issued">ISSUED</system:String>
+    <system:String x:Key="stamp.header.prefix">PREFIX</system:String>
+    <system:String x:Key="stamp.header.number">NUMBER</system:String>
+    <system:String x:Key="stamp.header.suffix">SUFFIX</system:String>
+    <system:String x:Key="stamp.header.design">DESIGN</system:String>
+    <system:String x:Key="stamp.header.facevalue">FACE VALUE</system:String>
+    <system:String x:Key="stamp.header.coin">COIN</system:String>
+    <system:String x:Key="stamp.header.color">COLOR</system:String>
+    <system:String x:Key="stamp.header.tackh">IMPERFOR. H.</system:String>
+    <system:String x:Key="stamp.header.tackv">IMPERFOR. V.</system:String>
+    <system:String x:Key="stamp.header.height">HEIGHT</system:String>
+    <system:String x:Key="stamp.header.width">WIDTH</system:String>
+    <system:String x:Key="stamp.header.topic">TOPIC</system:String>
+    <system:String x:Key="stamp.header.class">CLASS</system:String>
+    <system:String x:Key="stamp.header.type">TYPE</system:String>
+    <system:String x:Key="stamp.header.description">DESCRIPTION</system:String>
+    <system:String x:Key="stamp.header.motive">MOTIVE</system:String>
+
     <system:String x:Key="wanttodeletecontinent">Are you sure to delete this continent|{0}?</system:String>
     <system:String x:Key="deletecontinent">Delete continent</system:String>
     <system:String x:Key="closeoncreatingcontinent">´Do you want to abort the continent creation?</system:String>

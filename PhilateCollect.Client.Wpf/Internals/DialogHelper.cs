@@ -9,6 +9,14 @@ namespace PhilateCollect.Client.Wpf.Internals
 {
     public class DialogHelper
     {
+        public void ShowStamp(Entity.Stamp? Stamp)
+        {
+            Dialogs.StampDialog frm = new()
+            {
+                DataContext = Stamp
+            };
+            frm.Show();
+        }
         public void ShowPublicationCountryCoinLinks(Entity.PublicationCountryCoinLink? Link)
         {
             Dialogs.PublicatedCountryCoinDialog frm = new()
@@ -98,6 +106,14 @@ namespace PhilateCollect.Client.Wpf.Internals
             Ctrl.SelectedValuePath = "Id";
             Ctrl.EndInit();
         }
+        public void FillCatalogCombobox(ComboBox Ctrl, List<Entity.Catalog>? Items)
+        {
+            Ctrl.BeginInit();
+            Ctrl.ItemsSource = Items;
+            Ctrl.DisplayMemberPath = "Value";
+            Ctrl.SelectedValuePath = "Id";
+            Ctrl.EndInit();
+        }
         public void FillPublicationCountryCombobox(ComboBox Ctrl, List<Entity.PublicationCountry>? Items)
         {
             Ctrl.BeginInit();
@@ -178,6 +194,14 @@ namespace PhilateCollect.Client.Wpf.Internals
             Ctrl.EndInit();
         }
         public void FillCoinCombobox(ComboBox Ctrl, List<Entity.Coin>? Items)
+        {
+            Ctrl.BeginInit();
+            Ctrl.ItemsSource = Items;
+            Ctrl.DisplayMemberPath = "Value";
+            Ctrl.SelectedValuePath = "Id";
+            Ctrl.EndInit();
+        }
+        public void FillColorCombobox(ComboBox Ctrl, List<Entity.Color>? Items)
         {
             Ctrl.BeginInit();
             Ctrl.ItemsSource = Items;

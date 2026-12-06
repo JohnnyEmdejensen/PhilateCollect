@@ -103,7 +103,7 @@ namespace PhilateCollect.Client.Wpf.Internals
             Mouse.OverrideCursor = Cursors.Wait;
             var records = Repositories.PublicationCountryRepository.GetAll();
             if (records != null)
-                records = records.OrderBy(x => x.Key).ToList();
+                records = records.OrderBy(x => x.Value).ToList();
             PublicationCountryCollection = records;
             App.EventHelper.RaisePublicationCountryCollectionChangedEvent();
             Mouse.OverrideCursor = c;

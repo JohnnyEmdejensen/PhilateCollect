@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.DirectoryServices.ActiveDirectory;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Ribbon;
@@ -365,7 +366,10 @@ namespace PhilateCollect.Client.Wpf
 
         private void btnCreateStamp_Click(object sender, RoutedEventArgs e)
         {
-
+            var stamp = new Entity.Stamp();
+            if (App.AppShare.SelectedPublicationCountry != null)
+                stamp.PublicationCountryId = App.AppShare.SelectedPublicationCountry.Id;
+            App.DialogHelper.ShowStamp(new());
         }
 
         private void EventHelper_CountryCollectionChanged(object sender, EventArgs e)

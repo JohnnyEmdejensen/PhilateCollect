@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Text;
 
 namespace PhilateCollect.Entity
@@ -35,5 +36,7 @@ namespace PhilateCollect.Entity
         [MaxLength(1024)]
         public string? Motive { get; set; }
 
+        [NotMapped]
+        public string FormattetIssued { get; set; } = "";
     }
 }

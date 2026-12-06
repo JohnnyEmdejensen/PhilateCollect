@@ -28,6 +28,10 @@
     <None Remove="Images\currency_dollar_24.png" />
     <None Remove="Images\currency_dollar_32.png" />
     <None Remove="Images\currency_dollar_48.png" />
+    <None Remove="Images\currency_dollar_link_16.png" />
+    <None Remove="Images\currency_dollar_link_24.png" />
+    <None Remove="Images\currency_dollar_link_32.png" />
+    <None Remove="Images\currency_dollar_link_48.png" />
     <None Remove="Images\delete_16.png" />
     <None Remove="Images\delete_24.png" />
     <None Remove="Images\delete_32.png" />
@@ -56,6 +60,10 @@
     <None Remove="Images\environment_24.png" />
     <None Remove="Images\environment_32.png" />
     <None Remove="Images\environment_48.png" />
+    <None Remove="Images\find_16.png" />
+    <None Remove="Images\find_24.png" />
+    <None Remove="Images\find_32.png" />
+    <None Remove="Images\find_48.png" />
     <None Remove="Images\folder_16.png" />
     <None Remove="Images\folder_24.png" />
     <None Remove="Images\folder_32.png" />
@@ -129,6 +137,10 @@
     <Resource Include="Images\currency_dollar_24.png" />
     <Resource Include="Images\currency_dollar_32.png" />
     <Resource Include="Images\currency_dollar_48.png" />
+    <Resource Include="Images\currency_dollar_link_16.png" />
+    <Resource Include="Images\currency_dollar_link_24.png" />
+    <Resource Include="Images\currency_dollar_link_32.png" />
+    <Resource Include="Images\currency_dollar_link_48.png" />
     <Resource Include="Images\delete_16.png" />
     <Resource Include="Images\delete_24.png" />
     <Resource Include="Images\delete_32.png" />
@@ -157,6 +169,10 @@
     <Resource Include="Images\environment_24.png" />
     <Resource Include="Images\environment_32.png" />
     <Resource Include="Images\environment_48.png" />
+    <Resource Include="Images\find_16.png" />
+    <Resource Include="Images\find_24.png" />
+    <Resource Include="Images\find_32.png" />
+    <Resource Include="Images\find_48.png" />
     <Resource Include="Images\folder_16.png" />
     <Resource Include="Images\folder_24.png" />
     <Resource Include="Images\folder_32.png" />
