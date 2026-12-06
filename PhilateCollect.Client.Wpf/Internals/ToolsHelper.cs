@@ -11,6 +11,25 @@ namespace PhilateCollect.Client.Wpf.Internals
 {
     public class ToolsHelper
     {
+        private string[] months = new string[] { "", "Jan", "Feb", "Mar", "Apr", "Maj", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dec" };
+        public string ConvertIssuedToString(long Issued)
+        {
+            string result = "";
+            var v = Issued.ToString();
+            string year = v.Substring(0, 4);
+            string month = "";
+            string day = "";
+            if (v.Length >= 6)
+            {
+                month = months[Convert.ToInt32( v.Substring(4, 2))];
+            }
+            if (v.Length >= 8)
+            {
+                day = Convert.ToInt32(v.Substring(6, 2)).ToString();
+            }
+            result = year + " " + month + " " + day;
+            return result.Trim();
+        }
         public List<Entity.Category>? CategoryCountryFilter(Entity.PublicationCountry? Country)
         {
             List<Entity.Category>? result = null;

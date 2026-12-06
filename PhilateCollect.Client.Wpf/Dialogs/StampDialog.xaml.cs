@@ -29,8 +29,16 @@ namespace PhilateCollect.Client.Wpf.Dialogs
             Closing += StampDialog_Closing;
             KeyDown += StampDialog_KeyDown;
             FillControls();
+            App.EventHelper.CatalogCollectionChanged += EventHelper_CatalogCollectionChanged;
+            App.EventHelper.CategoryCollectionChanged += EventHelper_CategoryCollectionChanged;
+            App.EventHelper.CoinCollectionChanged += EventHelper_CoinCollectionChanged;
+            App.EventHelper.ColorCollectionChanged += EventHelper_ColorCollectionChanged;
+            App.EventHelper.PublicationCountryCollectionChanged += EventHelper_PublicationCountryCollectionChanged;
+
             _settings.Load();
         }
+
+
         private void DoAdd()
         {
             _stamp = new();
@@ -52,6 +60,11 @@ namespace PhilateCollect.Client.Wpf.Dialogs
         {
             _stamp = DataContext as Entity.Stamp;
             if (_stamp == null) return;
+            long issued = 0;
+            if ( long.TryParse(txtIssued.Text, out issued))
+            {
+                _stamp.Issued = issued;
+            }
             if (_stamp.Id == 0)
             {
                 _stamp = App.DataShare.Repositories.StampRepository.Create(_stamp);
@@ -283,5 +296,44 @@ namespace PhilateCollect.Client.Wpf.Dialogs
         {
 
         }
+        private void EventHelper_ColorCollectionChanged(object sender, EventArgs e)
+        {
+            var c = Mouse.OverrideCursor;
+            Mouse.OverrideCursor = Cursors.Wait;
+            App.DialogHelper.FillColorCombobox(cboColor, App.DataShare.ColorCollection);
+            Mouse.OverrideCursor = c;
+        }
+
+        private void EventHelper_CoinCollectionChanged(object sender, EventArgs e)
+        {
+            var c = Mouse.OverrideCursor;
+            Mouse.OverrideCursor = Cursors.Wait;
+            App.DialogHelper.FillCoinCombobox(cboCoin, App.ToolsHelper.CoinCountryFilter(cboCountry.SelectedItem as Entity.PublicationCountry));
+            Mouse.OverrideCursor = c;
+        }
+
+        private void EventHelper_CategoryCollectionChanged(object sender, EventArgs e)
+        {
+            var c = Mouse.OverrideCursor;
+            Mouse.OverrideCursor = Cursors.Wait;
+            App.DialogHelper.FillCategoryComboBox(cboCategory, App.ToolsHelper.CategoryCountryFilter(cboCountry.SelectedItem as Entity.PublicationCountry));
+            Mouse.OverrideCursor = c;
+        }
+
+        private void EventHelper_CatalogCollectionChanged(object sender, EventArgs e)
+        {
+            var c = Mouse.OverrideCursor;
+            Mouse.OverrideCursor = Cursors.Wait;
+            App.DialogHelper.FillCatalogCombobox(cboCatalog, App.DataShare.CatalogCollection);
+            Mouse.OverrideCursor = c;
+        }
+        private void EventHelper_PublicationCountryCollectionChanged(object sender, EventArgs e)
+        {
+            var c = Mouse.OverrideCursor;
+            Mouse.OverrideCursor = Cursors.Wait;
+            App.DialogHelper.FillPublicationCountryComboBox(cboCountry, App.DataShare.PublicationCountryCollection);
+            Mouse.OverrideCursor = c;
+        }
+
     }
 }

@@ -1,4 +1,5 @@
-﻿using PhilateCollect.Repository;
+﻿using PhilateCollect.Entity;
+using PhilateCollect.Repository;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -8,6 +9,8 @@ namespace PhilateCollect.Client.Wpf.Internals
 {
     public class DataShare
     {
+        private List<Stamp>? stampCollection;
+
         public Repository.Repositories Repositories { get; private set; }
         public List<Entity.Continent>? ContinentCollection { get; private set; }
         public List<Entity.Country>? CountryCollection { get; private set; }
@@ -20,6 +23,16 @@ namespace PhilateCollect.Client.Wpf.Internals
         public List<Entity.Coin>? CoinCollection { get; private set; }
         public List<Entity.PublicationCountryCoinLink>? PublicationCountryCoinLinkCollection { get; private set; }
         public List<Models.PublicationCountryCoinLinkView>? PublicationCountryCoinLinkViewCollection { get; private set; }
+        public List<Entity.Stamp>? StampCollection 
+        { 
+            get => stampCollection;
+            set
+            {
+                stampCollection = value;
+                App.EventHelper.RaiseStampCollectionChangedEvent();
+            }
+        }
+        public List<Models.StampView>? StampViewCollection { get; private set; }
         public DataShare()
         {
             Repositories = new();
@@ -29,6 +42,7 @@ namespace PhilateCollect.Client.Wpf.Internals
         {
             App.EventHelper.PublicationCountryCategoryLinkCollectionChanged += EventHelper_PublicationCountryCategoryLinkCollectionChanged;
             App.EventHelper.PublicationCountryCoinLinkCollectionChanged += EventHelper_PublicationCountryCoinLinkCollectionChanged;
+            App.EventHelper.StampCollectionChanged += EventHelper_StampCollectionChanged;
             Repositories.ContinentRepository.ContinentCreated += ContinentRepository_ContinentCreated;
             Repositories.ContinentRepository.ContinentDeleted += ContinentRepository_ContinentDeleted;
             Repositories.ContinentRepository.ContinentUpdated += ContinentRepository_ContinentUpdated;
@@ -214,6 +228,65 @@ namespace PhilateCollect.Client.Wpf.Internals
 
             App.EventHelper.RaisePublicationCountryCoinLinkViewCollectionChangedEvent();
         }
+        private void ModelStampCollection()
+        {
+            if (stampCollection == null || stampCollection.Count == 0) return;
+            StampViewCollection = new();
+            foreach (var stamp in stampCollection)
+            {
+                Models.StampView view = new()
+                {
+                    CatalogId = stamp.CatalogId,
+                    CategoryId = stamp.CategoryId,
+                    ClassId = stamp.ClassId,
+                    CoinId = stamp.CoinId,
+                    ColorId = stamp.ColorId,
+                    Description = stamp.Description,
+                    Design = stamp.Design,
+                    FaceValue = stamp.FaceValue,
+                    FormattetIssued = App.ToolsHelper.ConvertIssuedToString(stamp.Issued),
+                    Height = stamp.Height,
+                    Id = stamp.Id,
+                    ImperforationHId = stamp.ImperforationHId,
+                    ImperforationVId = stamp.ImperforationVId,
+                    Issued = stamp.Issued,
+                    Motive = stamp.Motive,
+                    Number = stamp.Number,
+                    NumberPrefix = stamp.NumberPrefix,
+                    NumberSuffix = stamp.NumberSuffix,
+                    PublicationCountryId = stamp.PublicationCountryId,
+                    TopicId = stamp.TopicId,
+                    TypeId = stamp.TypeId,
+                    Width = stamp.Width
+                };
+                if (PublicationCountryCollection != null)
+                {
+                    var item = PublicationCountryCollection.FirstOrDefault(x => x.Id == stamp.PublicationCountryId);
+                    if (item != null)
+                        view.PublicationCountry = item.Value;
+                }
+                if (CatalogCollection != null)
+                {
+                    var item = CatalogCollection.FirstOrDefault(x => x.Id == stamp.CatalogId);
+                    if (item != null)
+                        view.Catalog = item.Value;
+                }
+                if (CategoryCollection != null)
+                {
+                    var item = CategoryCollection.FirstOrDefault(x => x.Id == stamp.CategoryId);
+                    if (item != null)
+                        view.Category = item.Value;
+                }
+                if (ColorCollection != null)
+                {
+                    var item = ColorCollection.FirstOrDefault(x => x.Id == stamp.ColorId);
+                    if (item != null)
+                        view.Color = item.Value;
+                }
+                StampViewCollection.Add(view);
+                App.EventHelper.RaiseStampViewCollectionChangedEvent();
+            }
+        }
         private void ContinentRepository_ContinentUpdated(object sender, Repository.ContinentEventArgs e)
         {
             GetContinents();
@@ -349,6 +422,10 @@ namespace PhilateCollect.Client.Wpf.Internals
         private void PublicationCountryCoinLinkRepository_PublicationCountryCoinLinkCreated(object sender, PublicationCountryCoinLinkEventArgs e)
         {
             GetPublicationCountryCoinLinks();
+        }
+        private void EventHelper_StampCollectionChanged(object sender, EventArgs e)
+        {
+            ModelStampCollection();
         }
 
     }

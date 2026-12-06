@@ -129,7 +129,7 @@
                                 <RowDefinition></RowDefinition>
                             </Grid.RowDefinitions>
                             <Label x:Name="lblCountry" PreviewMouseLeftButtonDown="lblCountry_PreviewMouseLeftButtonDown" Content="{DynamicResource stamp.header.country}" Style="{StaticResource HeaderLabelClickAble}"></Label>
-                            <ComboBox x:Name="cboCountry" SelectionChanged="cboCountry_SelectionChanged" Grid.Row="1" SelectedValue="{Binding CountryId}"></ComboBox>
+                            <ComboBox x:Name="cboCountry" SelectionChanged="cboCountry_SelectionChanged" Grid.Row="1" SelectedValue="{Binding PublicationCountryId}"></ComboBox>
                         </Grid>
                         <Grid Grid.Column="2">
                             <Grid.RowDefinitions>
@@ -170,7 +170,7 @@
                                 <RowDefinition></RowDefinition>
                             </Grid.RowDefinitions>
                             <Label  Content="{DynamicResource stamp.header.issued}" Style="{StaticResource HeaderLabel}"></Label>
-                            <TextBox Grid.Row="1" Text="{Binding FormattetIssued}"></TextBox>
+                            <TextBox x:Name="txtIssued" Grid.Row="1" Text="{Binding FormattetIssued}"></TextBox>
                         </Grid>
                         <Grid Grid.Column="2">
                             <Grid.ColumnDefinitions>

@@ -29,8 +29,11 @@ namespace PhilateCollect.Client.Wpf
             KeyDown += MainWindow_KeyDown;
             App.EventHelper.ContinentCollectionChanged += EventHelper_ContinentCollectionChanged;
             App.EventHelper.CountryCollectionChanged += EventHelper_CountryCollectionChanged;
+            App.EventHelper.StampViewCollectionChanged += EventHelper_StampViewCollectionChanged;
+            dgStamps.SizeChanged += DgStamps_SizeChanged;
             _settings.Load();
         }
+
 
         private void SetFilterPath()
         {
@@ -204,10 +207,26 @@ namespace PhilateCollect.Client.Wpf
             if (node == null) return;
             var info = node.Tag;
             if (info is Entity.Continent || info is Entity.Country) return;
-            var publicationCountry = info as Entity.PublicationCountry;
-            if (publicationCountry != null)
+            var category = info as Entity.Category;
+            if (category != null)
             {
-
+                var parent = node.Parent as TreeViewItem;
+                if (parent != null)
+                {
+                    var publicationCountry = parent.Tag as Entity.PublicationCountry;
+                    if (publicationCountry != null)
+                    {
+                        App.DataShare.StampCollection = App.DataShare.Repositories.StampRepository.GetStampsByCountryCategory(publicationCountry.Id, category.Id);
+                    }
+                }
+            }
+            else
+            {
+                var publicationCountry = info as Entity.PublicationCountry;
+                if (publicationCountry != null)
+                {
+                    App.DataShare.StampCollection = App.DataShare.Repositories.StampRepository.GetStampsByCountry(publicationCountry.Id);
+                }
             }
 
         }
@@ -258,6 +277,9 @@ namespace PhilateCollect.Client.Wpf
                 App.AppShare.SelectedContinent = node.Tag as Entity.Continent;
                 App.AppShare.SelectedCountry = null;
                 App.AppShare.SelectedPublicationCountry = null;
+                dgStamps.BeginInit();
+                dgStamps.ItemsSource = null;
+                dgStamps.EndInit();
                 SetFilterPath();
             }
         }
@@ -415,6 +437,34 @@ namespace PhilateCollect.Client.Wpf
         private void btnPublicationCountryCoinLink_Click(object sender, RoutedEventArgs e)
         {
             App.DialogHelper.ShowPublicationCountryCoinLinks(null);
+        }
+        private void EventHelper_StampViewCollectionChanged(object sender, EventArgs e)
+        {
+            dgStamps.BeginInit();
+            dgStamps.ItemsSource = App.DataShare.StampViewCollection;
+            dgStamps.EndInit();
+        }
+        private void DgStamps_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            var width = dgStamps.ActualWidth;
+            dgStamps.Columns[5].Width = width - 100 - 100 - 80 - 48 - 100 - 2;
+        }
+
+        private void dgStamps_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+
+        }
+
+        private void dgStamps_PreviewMouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            var item = dgStamps.SelectedItem as Models.StampView;
+            if (item != null && App.DataShare.StampCollection != null)
+            {
+                var stamp = App.DataShare.StampCollection.FirstOrDefault(x => x.Id == item.Id);
+                if (stamp != null)
+                    stamp.FormattetIssued = App.ToolsHelper.ConvertIssuedToString(stamp.Issued);
+                App.DialogHelper.ShowStamp(stamp);
+            }
         }
     }
 }

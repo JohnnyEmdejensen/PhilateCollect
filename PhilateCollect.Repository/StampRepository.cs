@@ -24,6 +24,14 @@ namespace PhilateCollect.Repository
         {
             return _context.Stamps.Where(x => !x.IsDeleted).ToList();
         }
+        public List<Entity.Stamp>? GetStampsByCountryCategory(long PublicationCountryId, long CategoryId)
+        {
+            return _context.Stamps.Where(x => !x.IsDeleted && x.PublicationCountryId == PublicationCountryId && x.CategoryId == CategoryId).ToList();
+        }
+        public List<Entity.Stamp>? GetStampsByCountry(long PublicationCountryId)
+        {
+            return _context.Stamps.Where(x => !x.IsDeleted && x.PublicationCountryId == PublicationCountryId).ToList();
+        }
         public Entity.Stamp? Create(Entity.Stamp? Source)
         {
             if (Source == null) return null;

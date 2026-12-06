@@ -19,7 +19,17 @@ namespace PhilateCollect.Client.Wpf.Internals
         public event DefaultHandler? CoinCollectionChanged;
         public event DefaultHandler? PublicationCountryCoinLinkViewCollectionChanged;
         public event DefaultHandler? PublicationCountryCoinLinkCollectionChanged;
+        public event DefaultHandler? StampCollectionChanged;
+        public event DefaultHandler? StampViewCollectionChanged;
 
+        public void RaiseStampViewCollectionChangedEvent()
+        {
+            StampViewCollectionChanged?.Invoke(this, EventArgs.Empty);
+        }
+        public void RaiseStampCollectionChangedEvent()
+        {
+            StampCollectionChanged?.Invoke(this, EventArgs.Empty);
+        }
         public void RaisePublicationCountryCoinLinkViewCollectionChangedEvent()
         {
             PublicationCountryCoinLinkViewCollectionChanged?.Invoke(this, EventArgs.Empty);
