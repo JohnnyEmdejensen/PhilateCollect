@@ -45,7 +45,7 @@ namespace PhilateCollect.Repository
             if (Source == null) return null;
             var record = Get(Source.Id);
             if (record == null) return null;
-            record.CatalogId = Source.CategoryId;
+            record.CatalogId = Source.CatalogId;
             record.CategoryId = Source.CategoryId;
             record.ClassId = Source.ClassId;
             record.CoinId = Source.CoinId;

@@ -45,7 +45,9 @@
                         <RibbonToggleButton x:Name="tglViewStocks" IsChecked="False" Click="tglViewStocks_Click" Label="{DynamicResource ribbon.views.header.stocks}" LargeImageSource="/Images/address_book2_32.png" SmallImageSource="/Images/address_book2_16.png"></RibbonToggleButton>
                         <RibbonToggleButton x:Name="tglViewMango" IsChecked="False" Click="tglViewMango_Click" Label="{DynamicResource ribbon.views.header.mangos}" LargeImageSource="/Images/photo_portrait_32.png" SmallImageSource="/Images/photo_portrait_16.png"></RibbonToggleButton>
                     </RibbonGroup>
-                    <RibbonGroup Header="{DynamicResource ribbon.group.header.stamp}"></RibbonGroup>
+                    <RibbonGroup Header="{DynamicResource ribbon.group.header.stamp}">
+                        <RibbonButton Label="{DynamicResource ribbon.stamps.header.clone}" IsEnabled="False" x:Name="btnStampClone" Click="btnStampClone_Click" LargeImageSource="/Images/stamp_clone_32.png" SmallImageSource="/Images/stamp_clone_16.png"></RibbonButton>
+                    </RibbonGroup>
                 </RibbonTab>
                 <RibbonTab Header="{DynamicResource ribbon.tab.header.data}">
                     <RibbonGroup Header="{DynamicResource ribbon.group.header.systemdata}">
@@ -138,7 +140,7 @@
                                 <DataGridTextColumn Width="100" Header="{DynamicResource desktop.grid.stamps.header.catalog}" Binding="{Binding Catalog}"></DataGridTextColumn>
                                 <DataGridTextColumn Width="100" Header="{DynamicResource desktop.grid.stamps.header.category}" Binding="{Binding Category}"></DataGridTextColumn>
                                 <DataGridTextColumn Width="80" Header="{DynamicResource desktop.grid.stamps.header.issued}" Binding="{Binding Issued}"></DataGridTextColumn>
-                                <DataGridTextColumn Width="48" Header="{DynamicResource desktop.grid.stamps.header.number}" Binding="{Binding Number}"></DataGridTextColumn>
+                                <DataGridTextColumn Width="48" Header="{DynamicResource desktop.grid.stamps.header.number}" Binding="{Binding FormattetNumber}"></DataGridTextColumn>
                                 <DataGridTextColumn Header="{DynamicResource desktop.grid.stamps.header.design}" Binding="{Binding Design}"></DataGridTextColumn>
                                 <DataGridTextColumn Width="100" Header="{DynamicResource desktop.grid.stamps.header.color}" Binding="{Binding Color}"></DataGridTextColumn>
                             </DataGrid.Columns>

@@ -12,6 +12,25 @@ namespace PhilateCollect.Client.Wpf.Internals
     public class ToolsHelper
     {
         private string[] months = new string[] { "", "Jan", "Feb", "Mar", "Apr", "Maj", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dec" };
+        public string FormatStampNumber(string Number, string? Suffix)
+        {
+            string result = "";
+            if (Number.Length == 1)
+                result = "    " + Number;
+            if (Number.Length == 2)
+                result = "   " + Number;
+            if (Number.Length == 3)
+                result = "  " + Number;
+            if (Number.Length == 4)
+                result = " " + Number;
+            if (Number.Length == 5)
+                result = Number;
+            if (Suffix != null)
+                result += Suffix;
+            else
+                result += " ";
+            return result;
+        }
         public string ConvertIssuedToString(long Issued)
         {
             string result = "";

@@ -102,6 +102,10 @@
     <None Remove="Images\stamp_24.png" />
     <None Remove="Images\stamp_32.png" />
     <None Remove="Images\stamp_48.png" />
+    <None Remove="Images\stamp_clone_16.png" />
+    <None Remove="Images\stamp_clone_24.png" />
+    <None Remove="Images\stamp_clone_32.png" />
+    <None Remove="Images\stamp_clone_48.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -211,6 +215,10 @@
     <Resource Include="Images\stamp_24.png" />
     <Resource Include="Images\stamp_32.png" />
     <Resource Include="Images\stamp_48.png" />
+    <Resource Include="Images\stamp_clone_16.png" />
+    <Resource Include="Images\stamp_clone_24.png" />
+    <Resource Include="Images\stamp_clone_32.png" />
+    <Resource Include="Images\stamp_clone_48.png" />
   </ItemGroup>
 
 </Project>

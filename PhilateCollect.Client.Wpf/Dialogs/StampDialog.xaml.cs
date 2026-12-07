@@ -75,6 +75,7 @@ namespace PhilateCollect.Client.Wpf.Dialogs
             }
             DataContext = _stamp;
             SetGui();
+            App.EventHelper.RaiseStampInfoChangedEvent(_stamp);
             if (CloseAfter)
                 DoClose();
         }
@@ -177,6 +178,8 @@ namespace PhilateCollect.Client.Wpf.Dialogs
             _stamp = DataContext as Entity.Stamp;
             SetGui();
             SetEnvironments();
+            if (_stamp != null && _stamp.Id == 0)
+                txtNumber.Focus();
         }
 
         private void TextBlock_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
@@ -264,7 +267,8 @@ namespace PhilateCollect.Client.Wpf.Dialogs
 
         private void lblColor_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-
+            Entity.Color color = new();
+            App.DialogHelper.ShowColors(color);
         }
 
         private void lblTackH_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)

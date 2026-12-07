@@ -39,6 +39,7 @@ namespace PhilateCollect.Client.Wpf.Models
         public string? Motive { get; set; }
 
         public string FormattetIssued { get; set; } = "";
+        public string FormattetNumber { get; set; } = "";
         public string? PublicationCountry { get; set; }
         public string? Catalog { get; set; }
         public string? Category { get; set; }

@@ -8,6 +8,7 @@ namespace PhilateCollect.Client.Wpf.Internals
     {
 
         public delegate void DefaultHandler(object sender, EventArgs e);
+        public delegate void StampHandler(object sender, StampEventArgs e);
         public event DefaultHandler? ContinentCollectionChanged;
         public event DefaultHandler? CountryCollectionChanged;
         public event DefaultHandler? PublicationCountryCollectionChanged;
@@ -21,7 +22,17 @@ namespace PhilateCollect.Client.Wpf.Internals
         public event DefaultHandler? PublicationCountryCoinLinkCollectionChanged;
         public event DefaultHandler? StampCollectionChanged;
         public event DefaultHandler? StampViewCollectionChanged;
+        public event StampHandler? SelectedStampChanged;
+        public event StampHandler? StampInfoChanged;
 
+        public void RaiseStampInfoChangedEvent(Entity.Stamp Stamp)
+        {
+            StampInfoChanged?.Invoke(this, new StampEventArgs(Stamp));
+        }
+        public void RaiseSelectedStampChangedEvent(Entity.Stamp Stamp)
+        {
+            SelectedStampChanged?.Invoke(this, new StampEventArgs(Stamp));
+        }
         public void RaiseStampViewCollectionChangedEvent()
         {
             StampViewCollectionChanged?.Invoke(this, EventArgs.Empty);
@@ -73,6 +84,14 @@ namespace PhilateCollect.Client.Wpf.Internals
         public void RaiseContinentCollectionChangedEvent()
         {
             ContinentCollectionChanged?.Invoke(this, EventArgs.Empty);
+        }
+    }
+    public class StampEventArgs
+    {
+        public Entity.Stamp Stamp { get; set; }
+        public StampEventArgs(Entity.Stamp stamp)
+        {
+            Stamp = stamp;
         }
     }
 }

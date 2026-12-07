@@ -257,7 +257,8 @@ namespace PhilateCollect.Client.Wpf.Internals
                     PublicationCountryId = stamp.PublicationCountryId,
                     TopicId = stamp.TopicId,
                     TypeId = stamp.TypeId,
-                    Width = stamp.Width
+                    Width = stamp.Width,
+                    FormattetNumber = App.ToolsHelper.FormatStampNumber(stamp.Number, stamp.NumberSuffix),
                 };
                 if (PublicationCountryCollection != null)
                 {

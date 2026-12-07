@@ -25,6 +25,8 @@
     <system:String x:Key="ribbon.views.header.stamps">Stamps</system:String>
     <system:String x:Key="ribbon.views.header.stocks">Stocks</system:String>
     <system:String x:Key="ribbon.views.header.mangos">Mangos</system:String>
+    <system:String x:Key="ribbon.stamps.header.clone">Clone</system:String>
+
     <system:String x:Key="ribbon.data.systemdata.header.continents">Continents</system:String>
     <system:String x:Key="ribbon.data.systemdata.header.countries">Countries</system:String>
     <system:String x:Key="ribbon.data.systemdata.header.populatedcountries">Populated countries</system:String>

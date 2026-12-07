@@ -194,7 +194,7 @@
                                     <RowDefinition></RowDefinition>
                                 </Grid.RowDefinitions>
                                 <Label  Content="{DynamicResource stamp.header.number}" Style="{StaticResource HeaderLabel}"></Label>
-                                <TextBox Grid.Row="1" MaxLength="16" Text="{Binding Number}" HorizontalContentAlignment="Center"></TextBox>
+                                <TextBox x:Name="txtNumber" Grid.Row="1" MaxLength="16" Text="{Binding Number}" HorizontalContentAlignment="Center"></TextBox>
                             </Grid>
                             <Grid Grid.Column="4">
                                 <Grid.RowDefinitions>

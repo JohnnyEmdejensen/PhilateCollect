@@ -30,10 +30,11 @@ namespace PhilateCollect.Client.Wpf
             App.EventHelper.ContinentCollectionChanged += EventHelper_ContinentCollectionChanged;
             App.EventHelper.CountryCollectionChanged += EventHelper_CountryCollectionChanged;
             App.EventHelper.StampViewCollectionChanged += EventHelper_StampViewCollectionChanged;
+            App.EventHelper.SelectedStampChanged += EventHelper_SelectedStampChanged;
+            App.EventHelper.StampInfoChanged += EventHelper_StampInfoChanged;
             dgStamps.SizeChanged += DgStamps_SizeChanged;
             _settings.Load();
         }
-
 
         private void SetFilterPath()
         {
@@ -452,7 +453,15 @@ namespace PhilateCollect.Client.Wpf
 
         private void dgStamps_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-
+            var item = dgStamps.SelectedItem as Models.StampView;
+            if (item != null && App.DataShare.StampCollection != null)
+            {
+                var stamp = App.DataShare.StampCollection.FirstOrDefault(x => x.Id == item.Id);
+                if (stamp != null)
+                {
+                    App.EventHelper.RaiseSelectedStampChangedEvent(stamp);
+                }
+            }
         }
 
         private void dgStamps_PreviewMouseDoubleClick(object sender, MouseButtonEventArgs e)
@@ -465,6 +474,49 @@ namespace PhilateCollect.Client.Wpf
                     stamp.FormattetIssued = App.ToolsHelper.ConvertIssuedToString(stamp.Issued);
                 App.DialogHelper.ShowStamp(stamp);
             }
+        }
+
+        private void btnStampClone_Click(object sender, RoutedEventArgs e)
+        {
+            var stamp = btnStampClone.Tag as Entity.Stamp;
+            if (stamp != null)
+            {
+                Entity.Stamp newStamp = new()
+                {
+                    CatalogId = stamp.CatalogId,
+                    CategoryId = stamp.CategoryId,
+                    ClassId = stamp.ClassId,
+                    CoinId = stamp.CoinId,
+                    ColorId = stamp.ColorId,
+                    Description = stamp.Description,
+                    Design = stamp.Design,
+                    FaceValue = stamp.FaceValue,
+                    FormattetIssued = stamp.FormattetIssued,
+                    Height = stamp.Height,
+                    Id = 0,
+                    ImperforationHId = stamp.ImperforationHId,
+                    ImperforationVId = stamp.ImperforationVId,
+                    Issued = stamp.Issued,
+                    Motive = stamp.Motive,
+                    Number = stamp.Number,
+                    NumberPrefix = stamp.NumberPrefix,
+                    NumberSuffix = stamp.NumberSuffix,
+                    PublicationCountryId = stamp.PublicationCountryId,
+                    TopicId = stamp.TopicId,
+                    TypeId = stamp.TypeId,
+                    Width = stamp.Width
+                };
+                App.DialogHelper.ShowStamp(newStamp);
+            }
+        }
+        private void EventHelper_SelectedStampChanged(object sender, Internals.StampEventArgs e)
+        {
+            btnStampClone.Tag = e.Stamp;
+            btnStampClone.IsEnabled = true;
+        }
+        private void EventHelper_StampInfoChanged(object sender, Internals.StampEventArgs e)
+        {
+            ViewStamps();
         }
     }
 }
