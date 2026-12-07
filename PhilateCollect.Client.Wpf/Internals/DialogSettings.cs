@@ -11,9 +11,11 @@ namespace PhilateCollect.Client.Wpf.Internals
         private Window _parent;
         private DirectoryInfo _dir;
         private FileInfo _file;
+        public List<string> Lines { get; set; }
         public DialogSettings(Window Parent)
         {
             _parent = Parent;
+            Lines = new();
             _dir = new DirectoryInfo(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData) + "\\Emdesoft Developments\\PhilateCollect");
             if (!_dir.Exists)
                 _dir.Create();
@@ -33,6 +35,7 @@ namespace PhilateCollect.Client.Wpf.Internals
                 var info = Newtonsoft.Json.JsonConvert.DeserializeObject<DialogInfo>(content);
                 if (info != null)
                 {
+                    Lines = info.Lines;
                     if (info.IsMaxed)
                     {
                         _parent.WindowState = WindowState.Maximized;
@@ -51,6 +54,7 @@ namespace PhilateCollect.Client.Wpf.Internals
         public void Save()
         {
             var info = new DialogInfo();
+            info.Lines = Lines;
             info.Top = _parent.Top;
             info.Left = _parent.Left;
             info.Width = _parent.Width;
@@ -68,10 +72,15 @@ namespace PhilateCollect.Client.Wpf.Internals
 
     public class DialogInfo 
     {
+        public List<string> Lines { get; set; }
         public double Top { get; set; }
         public double Left { get; set; }
         public double Width { get; set; }
         public double Height { get; set; }
         public bool IsMaxed { get; set; }
+        public DialogInfo()
+        {
+            Lines = new();
+        }
     }
 }

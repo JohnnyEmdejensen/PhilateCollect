@@ -12,6 +12,27 @@ namespace PhilateCollect.Client.Wpf.Internals
     public class ToolsHelper
     {
         private string[] months = new string[] { "", "Jan", "Feb", "Mar", "Apr", "Maj", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dec" };
+
+        public void SafeAddingLine(List<string> Lines, string Line)
+        {
+            var param = Line.Split(':');
+            if (param.Length == 0) return;
+            string parameter = param[0];
+            string? lineToRemove = null;
+            foreach (var item in Lines)
+            {
+                if (item.StartsWith(parameter))
+                {
+                    lineToRemove = item;
+                    break;
+                }
+            }
+            if (lineToRemove != null)
+            {
+                Lines.Remove(lineToRemove);
+            }
+            Lines.Add(Line);
+        }
         public string FormatStampNumber(string Number, string? Suffix)
         {
             string result = "";

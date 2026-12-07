@@ -229,7 +229,6 @@ namespace PhilateCollect.Client.Wpf
                     App.DataShare.StampCollection = App.DataShare.Repositories.StampRepository.GetStampsByCountry(publicationCountry.Id);
                 }
             }
-
         }
 
         private void CategoryNode_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
@@ -318,6 +317,22 @@ namespace PhilateCollect.Client.Wpf
 
         private void MainWindow_Closing(object? sender, System.ComponentModel.CancelEventArgs e)
         {
+            if (App.AppShare.SelectedContinent != null)
+            {
+                App.ToolsHelper.SafeAddingLine(_settings.Lines, "SelectedContinent:" + App.AppShare.SelectedContinent.Value);
+            }
+            if (App.AppShare.SelectedPublicationCountry != null)
+            {
+                App.ToolsHelper.SafeAddingLine(_settings.Lines, "SelectedPublicationCountry:" + App.AppShare.SelectedPublicationCountry.Value);
+            }
+            if (App.AppShare.SelectedCountry != null)
+            {
+                App.ToolsHelper.SafeAddingLine(_settings.Lines, "SelectedCountry:" + App.AppShare.SelectedCountry.Name);
+            }
+            if (App.AppShare.SelectedCategory != null)
+            {
+                App.ToolsHelper.SafeAddingLine(_settings.Lines, "SelectedCategory:" + App.AppShare.SelectedCategory.Value);
+            }
             _settings.Save();
         }
 
@@ -328,6 +343,87 @@ namespace PhilateCollect.Client.Wpf
             App.DataShare.ResumeEvents();
             App.DataShare.GetAllData();
             SetEnvironmentGui();
+            if (_settings.Lines.Count > 0)
+            {
+                foreach (var line in _settings.Lines)
+                {
+                    var arr = line.Split(Convert.ToChar(":"));
+                    if (arr.Length >= 2)
+                    {
+                        if (arr[0].ToLower() == "selectedcontinent" && App.DataShare.ContinentCollection != null)
+                        {
+                            var continent = App.DataShare.ContinentCollection.FirstOrDefault(x => x.Value == arr[1]);
+                            App.AppShare.SelectedContinent = continent;
+                        }
+                        if (arr[0].ToLower() == "selectedcountry" && App.DataShare.CountryCollection != null)
+                        {
+                            var country = App.DataShare.CountryCollection.FirstOrDefault(x => x.Name == arr[1]);
+                            App.AppShare.SelectedCountry = country;
+                        }
+                        if (arr[0].ToLower() == "selectedpublicationcountry" && App.DataShare.PublicationCountryCollection != null)
+                        {
+                            var pubCountry = App.DataShare.PublicationCountryCollection.FirstOrDefault(x => x.Value == arr[1]);
+                            App.AppShare.SelectedPublicationCountry = pubCountry;
+                        }
+                        if (arr[0].ToLower() == "selectedcategory" && App.DataShare.CategoryCollection != null)
+                        {
+                            var category = App.DataShare.CategoryCollection.FirstOrDefault(x => x.Value == arr[1]);
+                            App.AppShare.SelectedCategory = category;
+                        }
+                    }
+                }
+                if (App.AppShare.SelectedContinent != null)
+                {
+                    foreach (var item in tvwContinents.Items)
+                    {
+                        var node = item as TreeViewItem;
+                        if (node != null)
+                        {
+                            var contiennt = node.Tag as Entity.Continent;
+                            if (contiennt != null && contiennt.Value == App.AppShare.SelectedContinent.Value)
+                            {
+                                node.IsExpanded = true;
+                                node.IsSelected = true;
+                                if (App.AppShare.SelectedCountry != null)
+                                {
+                                    foreach (var item2 in node.Items)
+                                    {
+                                        var node2 = item2 as TreeViewItem;
+                                        if (node2 != null)
+                                        {
+                                            var country = node2.Tag as Entity.Country;
+                                            if (country != null && App.AppShare.SelectedCountry.Name == country.Name)
+                                            {
+                                                node.IsSelected = false;
+                                                node2.IsExpanded = true;
+                                                node2.IsSelected = true;
+                                                if (App.AppShare.SelectedPublicationCountry != null)
+                                                {
+                                                    foreach (var item3 in node2.Items)
+                                                    {
+                                                        var node3 = item3 as TreeViewItem;
+                                                        if (node3 != null)
+                                                        {
+                                                            var publicatedCountry = node3.Tag as Entity.PublicationCountry;
+                                                            if (publicatedCountry != null && App.AppShare.SelectedPublicationCountry.Value == publicatedCountry.Value)
+                                                            {
+                                                                node2.IsSelected = false;
+                                                                node3.IsExpanded = true;
+                                                                node3.IsSelected = true;
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                SetFilterPath();
+            }
             Mouse.OverrideCursor = c;
         }
         private void imgMin_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
