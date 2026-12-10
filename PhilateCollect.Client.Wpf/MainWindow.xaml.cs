@@ -614,5 +614,10 @@ namespace PhilateCollect.Client.Wpf
         {
             ViewStamps();
         }
+
+        private void btnTopics_Click(object sender, RoutedEventArgs e)
+        {
+            App.DialogHelper.ShowTopics(null);
+        }
     }
 }

@@ -34,7 +34,7 @@ namespace PhilateCollect.Client.Wpf.Dialogs
             App.EventHelper.CoinCollectionChanged += EventHelper_CoinCollectionChanged;
             App.EventHelper.ColorCollectionChanged += EventHelper_ColorCollectionChanged;
             App.EventHelper.PublicationCountryCollectionChanged += EventHelper_PublicationCountryCollectionChanged;
-
+            App.EventHelper.TopicCollectionChanged += EventHelper_TopicCollectionChanged;
             _settings.Load();
         }
 
@@ -88,6 +88,7 @@ namespace PhilateCollect.Client.Wpf.Dialogs
             App.DialogHelper.FillCoinCombobox(cboCoin, App.ToolsHelper.CoinCountryFilter(cboCountry.SelectedItem as Entity.PublicationCountry));
             App.DialogHelper.FillColorCombobox(cboColor, App.DataShare.ColorCollection);
             App.DialogHelper.FillCategoryComboBox(cboCategory, App.ToolsHelper.CategoryCountryFilter( cboCountry.SelectedItem as Entity.PublicationCountry));
+            App.DialogHelper.FillTopicCombobox(cboTopic, App.DataShare.TopicCollection);
             Mouse.OverrideCursor = c;
         }
         private void SetEnvironments()
@@ -283,7 +284,7 @@ namespace PhilateCollect.Client.Wpf.Dialogs
 
         private void lblTopic_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-
+            App.DialogHelper.ShowTopics(new());
         }
 
         private void lblClass_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
@@ -339,5 +340,12 @@ namespace PhilateCollect.Client.Wpf.Dialogs
             Mouse.OverrideCursor = c;
         }
 
+        private void EventHelper_TopicCollectionChanged(object sender, EventArgs e)
+        {
+            var c = Mouse.OverrideCursor;
+            Mouse.OverrideCursor = Cursors.Wait;
+            App.DialogHelper.FillTopicCombobox(cboTopic, App.DataShare.TopicCollection);
+            Mouse.OverrideCursor = c;
+        }
     }
 }

@@ -24,7 +24,12 @@ namespace PhilateCollect.Client.Wpf.Internals
         public event DefaultHandler? StampViewCollectionChanged;
         public event StampHandler? SelectedStampChanged;
         public event StampHandler? StampInfoChanged;
+        public event DefaultHandler? TopicCollectionChanged;
 
+        public void RaiseTopicCollectionChangedEvent()
+        {
+            TopicCollectionChanged?.Invoke(this, EventArgs.Empty);
+        }
         public void RaiseStampInfoChangedEvent(Entity.Stamp Stamp)
         {
             StampInfoChanged?.Invoke(this, new StampEventArgs(Stamp));

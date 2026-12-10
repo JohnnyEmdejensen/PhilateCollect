@@ -9,6 +9,14 @@ namespace PhilateCollect.Client.Wpf.Internals
 {
     public class DialogHelper
     {
+        public void ShowTopics(Entity.Topic? Topic)
+        {
+            Dialogs.TopicDialog frm = new()
+            {
+                DataContext = Topic,
+            };
+            frm.Show();
+        }
         public void ShowStamp(Entity.Stamp? Stamp)
         {
             Dialogs.StampDialog frm = new()
@@ -202,6 +210,20 @@ namespace PhilateCollect.Client.Wpf.Internals
             Ctrl.EndInit();
         }
         public void FillColorCombobox(ComboBox Ctrl, List<Entity.Color>? Items)
+        {
+            Ctrl.BeginInit();
+            Ctrl.ItemsSource = Items;
+            Ctrl.DisplayMemberPath = "Value";
+            Ctrl.SelectedValuePath = "Id";
+            Ctrl.EndInit();
+        }
+        public void FillTopicGrid(DataGrid Ctrl, List<Entity.Topic>? Items)
+        {
+            Ctrl.BeginInit();
+            Ctrl.ItemsSource = Items;
+            Ctrl.EndInit();
+        }
+        public void FillTopicCombobox(ComboBox Ctrl, List<Entity.Topic>? Items)
         {
             Ctrl.BeginInit();
             Ctrl.ItemsSource = Items;

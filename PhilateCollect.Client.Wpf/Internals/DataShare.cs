@@ -23,6 +23,7 @@ namespace PhilateCollect.Client.Wpf.Internals
         public List<Entity.Coin>? CoinCollection { get; private set; }
         public List<Entity.PublicationCountryCoinLink>? PublicationCountryCoinLinkCollection { get; private set; }
         public List<Models.PublicationCountryCoinLinkView>? PublicationCountryCoinLinkViewCollection { get; private set; }
+        public List<Entity.Topic>? TopicCollection { get; private set; }
         public List<Entity.Stamp>? StampCollection 
         { 
             get => stampCollection;
@@ -70,6 +71,9 @@ namespace PhilateCollect.Client.Wpf.Internals
             Repositories.PublicationCountryCoinLinkRepository.PublicationCountryCoinLinkCreated += PublicationCountryCoinLinkRepository_PublicationCountryCoinLinkCreated;
             Repositories.PublicationCountryCoinLinkRepository.PublicationCountryCoinLinkDeleted += PublicationCountryCoinLinkRepository_PublicationCountryCoinLinkDeleted;
             Repositories.PublicationCountryCoinLinkRepository.PublicationCountryCoinLinkUpdated += PublicationCountryCoinLinkRepository_PublicationCountryCoinLinkUpdated;
+            Repositories.TopicRepository.TopicCreated += TopicRepository_TopicCreated;
+            Repositories.TopicRepository.TopicDeleted += TopicRepository_TopicDeleted;
+            Repositories.TopicRepository.TopicUpdated += TopicRepository_TopicUpdated;
         }
 
 
@@ -86,6 +90,7 @@ namespace PhilateCollect.Client.Wpf.Internals
             GetCatalogs();
             GetCoins();
             GetPublicationCountryCoinLinks();
+            GetTopics();
             Mouse.OverrideCursor = c;
         }
 
@@ -180,6 +185,17 @@ namespace PhilateCollect.Client.Wpf.Internals
             Mouse.OverrideCursor = Cursors.Wait;
             PublicationCountryCoinLinkCollection = Repositories.PublicationCountryCoinLinkRepository.GetAll();
             App.EventHelper.RaisePublicationCountryCoinLinkCollectionChangedEvent();
+            Mouse.OverrideCursor = c;
+        }
+        private void GetTopics()
+        {
+            var c = Mouse.OverrideCursor;
+            Mouse.OverrideCursor = Cursors.Wait;
+            var records = Repositories.TopicRepository.GetAll();
+            if (records != null && records.Count > 0)
+                records = records.OrderBy(x => x.Value).ToList();
+            TopicCollection = records;
+            App.EventHelper.RaiseTopicCollectionChangedEvent();
             Mouse.OverrideCursor = c;
         }
         private void ModelPublicationCountryCategoryLinkCollection()
@@ -429,5 +445,19 @@ namespace PhilateCollect.Client.Wpf.Internals
             ModelStampCollection();
         }
 
+        private void TopicRepository_TopicUpdated(object sender, TopicEventArgs e)
+        {
+            GetTopics();
+        }
+
+        private void TopicRepository_TopicDeleted(object sender, TopicEventArgs e)
+        {
+            GetTopics();
+        }
+
+        private void TopicRepository_TopicCreated(object sender, TopicEventArgs e)
+        {
+            GetTopics();
+        }
     }
 }

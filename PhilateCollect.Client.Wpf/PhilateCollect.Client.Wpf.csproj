@@ -18,6 +18,10 @@
     <None Remove="Images\add_24.png" />
     <None Remove="Images\add_32.png" />
     <None Remove="Images\add_48.png" />
+    <None Remove="Images\bottle_16.png" />
+    <None Remove="Images\bottle_24.png" />
+    <None Remove="Images\bottle_32.png" />
+    <None Remove="Images\bottle_48.png" />
     <None Remove="Images\briefcase_16.png" />
     <None Remove="Images\briefcase_24.png" />
     <None Remove="Images\briefcase_32.png" />
@@ -131,6 +135,10 @@
     <Resource Include="Images\add_24.png" />
     <Resource Include="Images\add_32.png" />
     <Resource Include="Images\add_48.png" />
+    <Resource Include="Images\bottle_16.png" />
+    <Resource Include="Images\bottle_24.png" />
+    <Resource Include="Images\bottle_32.png" />
+    <Resource Include="Images\bottle_48.png" />
     <Resource Include="Images\briefcase_16.png" />
     <Resource Include="Images\briefcase_24.png" />
     <Resource Include="Images\briefcase_32.png" />
