@@ -544,7 +544,7 @@ namespace PhilateCollect.Client.Wpf
         private void DgStamps_SizeChanged(object sender, SizeChangedEventArgs e)
         {
             var width = dgStamps.ActualWidth;
-            dgStamps.Columns[5].Width = width - 100 - 100 - 80 - 48 - 100 - 2;
+            dgStamps.Columns[5].Width = width - 100 - 100 - 80 - 48 - 100 - 100 - 2;
         }
 
         private void dgStamps_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -606,9 +606,31 @@ namespace PhilateCollect.Client.Wpf
             }
         }
         private void EventHelper_SelectedStampChanged(object sender, Internals.StampEventArgs e)
-        {
+        {            
             btnStampClone.Tag = e.Stamp;
             btnStampClone.IsEnabled = true;
+            var c = Mouse.OverrideCursor;
+            Mouse.OverrideCursor = Cursors.Wait;
+            imgStamp.BeginInit();
+            imgStamp.Source = null;
+            imgStamp.EndInit();
+            var image = App.DataShare.Repositories.StampImageRepository.GetByStamp(e.Stamp.Id);
+            if (image != null)
+            {
+                if (image.SearchingImage != null)
+                {
+                    imgStamp.BeginInit();
+                    imgStamp.Source = App.ToolsHelper.ConvertByteArrayToBitmapImage(image.SearchingImage);
+                    imgStamp.EndInit();
+                }
+                if (image.DisplayImage != null)
+                {
+                    imgStamp.BeginInit();
+                    imgStamp.Source = App.ToolsHelper.ConvertByteArrayToBitmapImage(image.DisplayImage);
+                    imgStamp.EndInit();
+                }
+            }
+            Mouse.OverrideCursor = c;
         }
         private void EventHelper_StampInfoChanged(object sender, Internals.StampEventArgs e)
         {
@@ -618,6 +640,19 @@ namespace PhilateCollect.Client.Wpf
         private void btnTopics_Click(object sender, RoutedEventArgs e)
         {
             App.DialogHelper.ShowTopics(null);
+        }
+
+        private void dgStamps_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            var item = dgStamps.SelectedItem as Models.StampView;
+            if (item == null || App.DataShare.StampCollection == null) return;
+            var stamp = App.DataShare.StampCollection.FirstOrDefault(x => x.Id == item.Id);
+            if (stamp == null) return;
+            if (e.Key == Key.Return || e.Key == Key.Enter)
+            {
+                e.Handled = true;
+                App.DialogHelper.ShowStamp(stamp);
+            }
         }
     }
 }

@@ -300,6 +300,12 @@ namespace PhilateCollect.Client.Wpf.Internals
                     if (item != null)
                         view.Color = item.Value;
                 }
+                if (TopicCollection != null)
+                {
+                    var item = TopicCollection.FirstOrDefault(x => x.Id == stamp.TopicId);
+                    if (item != null)
+                        view.Topic = item.Value;
+                }
                 StampViewCollection.Add(view);
                 App.EventHelper.RaiseStampViewCollectionChangedEvent();
             }

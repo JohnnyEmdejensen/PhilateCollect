@@ -1,5 +1,8 @@
-﻿using System;
+﻿using PhilateCollect.Entity;
+using System;
 using System.Collections.Generic;
+using System.Data.Common;
+using System.IO;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -35,6 +38,7 @@ namespace PhilateCollect.Client.Wpf.Dialogs
             App.EventHelper.ColorCollectionChanged += EventHelper_ColorCollectionChanged;
             App.EventHelper.PublicationCountryCollectionChanged += EventHelper_PublicationCountryCollectionChanged;
             App.EventHelper.TopicCollectionChanged += EventHelper_TopicCollectionChanged;
+            SetImages();
             _settings.Load();
         }
 
@@ -97,6 +101,33 @@ namespace PhilateCollect.Client.Wpf.Dialogs
             foreach (var ctrl in _textboxes)
             {
                 ctrl.GotFocus += Ctrl_GotFocus;
+            }
+        }
+        private void SetImages()
+        {
+            spImages.Children.Clear();
+            if (_image == null) return;
+            if (_image.SearchingImage != null)
+            {
+                var src = App.ToolsHelper.ConvertByteArrayToBitmapImage(_image.SearchingImage);
+                imgLarge.Source = src;
+                Image thumb = new();
+                thumb.Source = src;
+                spImages.Children.Add(thumb);
+            }
+            if (_image.DisplayImage != null)
+            {
+                var src = App.ToolsHelper.ConvertByteArrayToBitmapImage(_image.DisplayImage);
+                imgLarge.Source = src;
+                if (_image.SearchingImage != null)
+                {
+                    Label lbl = new();
+                    lbl.Width = 8;
+                    spImages.Children.Add(lbl);
+                }
+                Image thumb = new();
+                thumb.Source = src;
+                spImages.Children.Add(thumb);
             }
         }
         private void SetGui()
@@ -177,8 +208,11 @@ namespace PhilateCollect.Client.Wpf.Dialogs
         private void StampDialog_ContentRendered(object? sender, EventArgs e)
         {
             _stamp = DataContext as Entity.Stamp;
+            if (_stamp != null)
+                _image = App.DataShare.Repositories.StampImageRepository.GetByStamp(_stamp.Id);
             SetGui();
             SetEnvironments();
+            SetImages();
             if (_stamp != null && _stamp.Id == 0)
                 txtNumber.Focus();
         }
@@ -346,6 +380,89 @@ namespace PhilateCollect.Client.Wpf.Dialogs
             Mouse.OverrideCursor = Cursors.Wait;
             App.DialogHelper.FillTopicCombobox(cboTopic, App.DataShare.TopicCollection);
             Mouse.OverrideCursor = c;
+        }
+
+        private void btnImageLoad_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void btnImagePaste_Click(object sender, RoutedEventArgs e)
+        {
+            _stamp = DataContext as Entity.Stamp;
+            if (!Clipboard.ContainsImage() || _stamp == null) return;
+            var c = Mouse.OverrideCursor;
+            Mouse.OverrideCursor = Cursors.Wait;
+
+            BitmapSource? bitmapSource = Clipboard.GetImage();
+            if (bitmapSource == null) return;
+            imgLarge.Source = bitmapSource;
+
+            PngBitmapEncoder encoder = new PngBitmapEncoder();
+            MemoryStream memoryStream = new MemoryStream();
+            BitmapImage bImg = new BitmapImage();
+            encoder.Frames.Add(BitmapFrame.Create(bitmapSource));
+            encoder.Save(memoryStream);
+            memoryStream.Position = 0;
+            bImg.BeginInit();
+            bImg.StreamSource = memoryStream;
+            bImg.EndInit();
+            var data = App.ToolsHelper.ConvertImageToByteArray(bImg);
+            if (data != null)
+            {
+                Entity.StampImage si = new StampImage()
+                {
+                    StampId = _stamp.Id,
+                    SearchingImage = data,
+                };
+                App.DataShare.Repositories.StampImageRepository.Create(si);
+            }
+            memoryStream.Close();
+            SetImages();
+            Mouse.OverrideCursor = c;
+        }
+
+        private void btnImageDelete_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void btnImagePasteDisplay_Click(object sender, RoutedEventArgs e)
+        {
+            _stamp = DataContext as Entity.Stamp;
+            if (_stamp == null || !Clipboard.ContainsImage()) return;
+            if (_image == null)
+            {
+                _image = App.DataShare.Repositories.StampImageRepository.GetByStamp(_stamp.Id);
+            }
+            if (_image == null)
+            {
+                _image = new();
+                _image.StampId = _stamp.Id;
+            }
+            BitmapSource? bitmapSource = Clipboard.GetImage();
+            if (bitmapSource == null) return;
+            imgLarge.Source = bitmapSource;
+
+            PngBitmapEncoder encoder = new PngBitmapEncoder();
+            MemoryStream memoryStream = new MemoryStream();
+            BitmapImage bImg = new BitmapImage();
+            encoder.Frames.Add(BitmapFrame.Create(bitmapSource));
+            encoder.Save(memoryStream);
+            memoryStream.Position = 0;
+            bImg.BeginInit();
+            bImg.StreamSource = memoryStream;
+            bImg.EndInit();
+            var data = App.ToolsHelper.ConvertImageToByteArray(bImg);
+            _image.DisplayImage = data;
+            if (_image.Id == 0)
+            {
+                _image = App.DataShare.Repositories.StampImageRepository.Create(_image);
+            }
+            else
+            {
+                _image = App.DataShare.Repositories.StampImageRepository.Update(_image);
+            }
         }
     }
 }

@@ -14,6 +14,7 @@
     <system:String x:Key="desktop.grid.stamps.header.number">Number</system:String>
     <system:String x:Key="desktop.grid.stamps.header.design">Design</system:String>
     <system:String x:Key="desktop.grid.stamps.header.color">Color</system:String>
+    <system:String x:Key="desktop.grid.stamps.header.topic">Topic</system:String>
     
     <system:String x:Key="ribbon.tab.header.home">HOME</system:String>
     <system:String x:Key="ribbon.tab.header.data">Data</system:String>

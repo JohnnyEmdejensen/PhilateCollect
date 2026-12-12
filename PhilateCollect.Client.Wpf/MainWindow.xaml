@@ -135,7 +135,7 @@
                             
                         </StackPanel>
                         <Label Grid.Row="5" Background="{DynamicResource desktop.bordercolor}"></Label>
-                        <DataGrid Grid.Row="6" x:Name="dgStamps" SelectionChanged="dgStamps_SelectionChanged" PreviewMouseDoubleClick="dgStamps_PreviewMouseDoubleClick">
+                        <DataGrid Grid.Row="6" x:Name="dgStamps" PreviewKeyDown="dgStamps_PreviewKeyDown" SelectionChanged="dgStamps_SelectionChanged" MouseDoubleClick="dgStamps_PreviewMouseDoubleClick">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="Id" Binding="{Binding Id}" Visibility="Collapsed"></DataGridTextColumn>
                                 <DataGridTextColumn Width="100" Header="{DynamicResource desktop.grid.stamps.header.catalog}" Binding="{Binding Catalog}"></DataGridTextColumn>
@@ -144,12 +144,26 @@
                                 <DataGridTextColumn Width="48" Header="{DynamicResource desktop.grid.stamps.header.number}" Binding="{Binding FormattetNumber}"></DataGridTextColumn>
                                 <DataGridTextColumn Header="{DynamicResource desktop.grid.stamps.header.design}" Binding="{Binding Design}"></DataGridTextColumn>
                                 <DataGridTextColumn Width="100" Header="{DynamicResource desktop.grid.stamps.header.color}" Binding="{Binding Color}"></DataGridTextColumn>
+                                <DataGridTextColumn Width="100" Header="{DynamicResource desktop.grid.stamps.header.topic}" Binding="{Binding Topic}"></DataGridTextColumn>
                             </DataGrid.Columns>
                         </DataGrid>
                     </Grid>
                     <GridSplitter Grid.Column="1" Background="{DynamicResource desktop.bordercolor}"></GridSplitter>
                     <Grid Grid.Column="2">
-                        
+                        <Grid.RowDefinitions>
+                            <RowDefinition></RowDefinition>
+                            <RowDefinition Height="3"></RowDefinition>
+                            <RowDefinition Height="240"></RowDefinition>
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="0">
+                            
+                        </Grid>
+                        <GridSplitter Grid.Row="1"></GridSplitter>
+                        <Grid Grid.Row="2" Margin="8">
+                            <Border BorderThickness="1" BorderBrush="{DynamicResource desktop.bordercolor}" Margin="8">
+                                <Image x:Name="imgStamp"></Image>
+                            </Border>
+                        </Grid>
                     </Grid>
                 </Grid>
                 <Grid x:Name="grdViewStocks" Grid.Column="2"  Visibility="Collapsed">

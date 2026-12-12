@@ -20,6 +20,10 @@ namespace PhilateCollect.Repository
         {
             return _context.Stampimages.FirstOrDefault(x => x.Id == Id && !x.IsDeleted);
         }
+        public Entity.StampImage? GetByStamp(long StampId)
+        {
+            return _context.Stampimages.FirstOrDefault(x => x.StampId == StampId && !x.IsDeleted);
+        }
         public List<Entity.StampImage>? GetAll()
         {
             return _context.Stampimages.Where(x => !x.IsDeleted).ToList();
