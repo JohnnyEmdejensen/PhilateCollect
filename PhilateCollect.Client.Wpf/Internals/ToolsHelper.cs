@@ -13,6 +13,16 @@ namespace PhilateCollect.Client.Wpf.Internals
     {
         private string[] months = new string[] { "", "Jan", "Feb", "Mar", "Apr", "Maj", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dec" };
 
+        public long YearPart(long Issued)
+        {
+            long result = 0;
+            var s = Issued.ToString();
+            if (s.Length >= 4)
+            {
+                result = Convert.ToInt64(s.Substring(0, 4));
+            }
+            return result;
+        }
         public void SafeAddingLine(List<string> Lines, string Line)
         {
             var param = Line.Split(':');

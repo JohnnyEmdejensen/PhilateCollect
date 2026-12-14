@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:PhilateCollect.Client.Wpf"
         mc:Ignorable="d"
         Tag="Desktop" MinHeight="800" MinWidth="1200" ResizeMode="CanResizeWithGrip" WindowStyle="None" AllowsTransparency="True" Background="Transparent" Icon="/Images/stamp_48.png">
-    <Border BorderThickness="3" CornerRadius="16" BorderBrush="{DynamicResource desktop.bordercolor}" Background="{DynamicResource desktop.background}">
+    <Border BorderThickness="3" CornerRadius="16 16 0 0" BorderBrush="{DynamicResource desktop.bordercolor}" Background="{DynamicResource desktop.background}">
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="25"></RowDefinition>
@@ -87,7 +87,91 @@
                         </Grid.RowDefinitions>
                         <Label Grid.Row="0" Content="{DynamicResource desktop.quicksearch.title}" Style="{DynamicResource desktop.views.title}"  ></Label>
                         <Label Grid.Row="1" Background="{DynamicResource desktop.bordercolor}"></Label>
+                        <StackPanel Margin="8 0" Grid.Row="2" Orientation="Horizontal">
+                            <Button x:Name="btnClearFiler" ToolTip="{DynamicResource desktop.quickfilter.tooltip.header.clearfilter}" Click="btnClearFiler_Click" Height="24" Width="24" Style="{DynamicResource ToolbarButton}">
+                                <Image Source="/Images/funnel_delete_16.png" Height="16" Width="16"></Image>
+                            </Button>
+                        </StackPanel>
                         <Label Grid.Row="3" Background="{DynamicResource desktop.bordercolor}"></Label>
+                        <Grid Grid.Row="4">
+                            <Grid.RowDefinitions>
+                                <RowDefinition></RowDefinition>
+                                <RowDefinition Height="8"></RowDefinition>
+                                <RowDefinition Height="23"></RowDefinition>
+                                <RowDefinition Height="8"></RowDefinition>
+                            </Grid.RowDefinitions>
+                            <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+                                <StackPanel Margin="8 4 8 0" Orientation="Vertical">
+                                    <Border CornerRadius="8 8 0 0" BorderThickness="1" BorderBrush="{DynamicResource desktop.bordercolor}">
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="16"></RowDefinition>
+                                                <RowDefinition Height="20"></RowDefinition>
+                                            </Grid.RowDefinitions>
+                                            <Label Margin="4 0" Grid.Row="0" Content="{DynamicResource desktop.quickfilter.header.color}" Style="{StaticResource HeaderLabel}"></Label>
+                                            <TextBox x:Name="txtFilterColor" Grid.Row="1"></TextBox>
+                                        </Grid>
+                                    </Border>
+                                    <Label Height="8"></Label>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition></ColumnDefinition>
+                                            <ColumnDefinition Width="8"></ColumnDefinition>
+                                            <ColumnDefinition></ColumnDefinition>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Grid.Column="0" CornerRadius="8 8 0 0" BorderThickness="1" BorderBrush="{DynamicResource desktop.bordercolor}">
+                                            <Grid>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="16"></RowDefinition>
+                                                    <RowDefinition Height="20"></RowDefinition>
+                                                </Grid.RowDefinitions>
+                                                <Label Margin="4 0" Grid.Row="0" Content="{DynamicResource desktop.quickfilter.header.yearfrom}" Style="{StaticResource HeaderLabel}"></Label>
+                                                <TextBox x:Name="txtFilterYearFrom" Grid.Row="1"></TextBox>
+                                            </Grid>
+                                        </Border>
+                                        <Border Grid.Column="2" CornerRadius="8 8 0 0" BorderThickness="1" BorderBrush="{DynamicResource desktop.bordercolor}">
+                                            <Grid>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="16"></RowDefinition>
+                                                    <RowDefinition Height="20"></RowDefinition>
+                                                </Grid.RowDefinitions>
+                                                <Label Margin="4 0" Grid.Row="0" Content="{DynamicResource desktop.quickfilter.header.yearto}" Style="{StaticResource HeaderLabel}"></Label>
+                                                <TextBox x:Name="txtFilterYearTo" Grid.Row="1"></TextBox>
+                                            </Grid>
+                                        </Border>
+                                    </Grid>
+                                    <Label Height="8"></Label>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition></ColumnDefinition>
+                                            <ColumnDefinition Width="8"></ColumnDefinition>
+                                            <ColumnDefinition></ColumnDefinition>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Grid.Column="0" CornerRadius="8 8 0 0" BorderThickness="1" BorderBrush="{DynamicResource desktop.bordercolor}">
+                                            <Grid>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="16"></RowDefinition>
+                                                    <RowDefinition Height="20"></RowDefinition>
+                                                </Grid.RowDefinitions>
+                                                <Label Margin="4 0" Grid.Row="0" Content="{DynamicResource desktop.quickfilter.header.numberfrom}" Style="{StaticResource HeaderLabel}"></Label>
+                                                <TextBox x:Name="txtFilterNumberFrom" Grid.Row="1"></TextBox>
+                                            </Grid>
+                                        </Border>
+                                        <Border Grid.Column="2" CornerRadius="8 8 0 0" BorderThickness="1" BorderBrush="{DynamicResource desktop.bordercolor}">
+                                            <Grid>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="16"></RowDefinition>
+                                                    <RowDefinition Height="20"></RowDefinition>
+                                                </Grid.RowDefinitions>
+                                                <Label Margin="4 0" Grid.Row="0" Content="{DynamicResource desktop.quickfilter.header.numberto}" Style="{StaticResource HeaderLabel}"></Label>
+                                                <TextBox x:Name="txtFilterNumberTo" Grid.Row="1"></TextBox>
+                                            </Grid>
+                                        </Border>
+                                    </Grid>
+                                </StackPanel>
+                            </ScrollViewer>
+                            <Button x:Name="btnSearch" Click="btnSearch_Click" Margin="8 0 8 0" Grid.Row="2" Content="{DynamicResource desktop.quickfilter.header.find}"></Button>
+                        </Grid>
                     </Grid>
                     <GridSplitter Grid.Row="1" Background="{DynamicResource desktop.bordercolor}"></GridSplitter>
                     <Grid Grid.Row="2">

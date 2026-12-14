@@ -654,5 +654,52 @@ namespace PhilateCollect.Client.Wpf
                 App.DialogHelper.ShowStamp(stamp);
             }
         }
+
+        private void btnSearch_Click(object sender, RoutedEventArgs e)
+        {
+            if (txtFilterColor.Text == "" && txtFilterNumberFrom.Text == "" && txtFilterNumberTo.Text == "" && txtFilterYearFrom.Text == "" && txtFilterYearTo.Text == "") return;
+            var items = App.DataShare.StampViewCollection;
+            if (items == null || items.Count == 0) return;
+            if (txtFilterColor.Text != "")
+            {
+                items = items.Where(x => x.Color != null && x.Color.ToLower().Contains(txtFilterColor.Text.ToLower())).ToList();
+            }
+            if (txtFilterYearFrom.Text != "" || txtFilterYearTo.Text != "")
+            {
+                long yearFrom = 0;
+                long yearTo = 0;
+                long.TryParse(txtFilterYearFrom.Text, out yearFrom);
+                long.TryParse(txtFilterYearTo.Text, out yearTo);
+
+                if (txtFilterYearFrom.Text != "" && txtFilterYearTo.Text != "")
+                {
+                    items = items.Where(x => App.ToolsHelper.YearPart(x.Issued) >= yearFrom && App.ToolsHelper.YearPart(x.Issued) <= yearTo).ToList();
+                }
+                else
+                {
+                    if (txtFilterYearFrom.Text != "" && txtFilterYearTo.Text == "")
+                    {
+                        items = items.Where(x => App.ToolsHelper.YearPart(x.Issued) >= yearFrom).ToList();
+                    }
+                    else
+                    {
+                        if (txtFilterYearFrom.Text == "" && txtFilterYearTo.Text != "")
+                        {
+                            items = items.Where(x => App.ToolsHelper.YearPart(x.Issued) <= yearTo).ToList();
+                        }
+                    }
+                }
+            }
+            dgStamps.BeginInit();
+            dgStamps.ItemsSource = items;
+            dgStamps.EndInit();
+        }
+
+        private void btnClearFiler_Click(object sender, RoutedEventArgs e)
+        {
+            dgStamps.BeginInit();
+            dgStamps.ItemsSource = App.DataShare.StampViewCollection;
+            dgStamps.EndInit();
+        }
     }
 }
