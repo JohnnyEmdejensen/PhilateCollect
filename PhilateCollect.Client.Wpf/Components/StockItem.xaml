@@ -1,0 +1,47 @@
+﻿<UserControl x:Class="PhilateCollect.Client.Wpf.Components.StockItem"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:PhilateCollect.Client.Wpf.Components"
+             mc:Ignorable="d" 
+             d:DesignHeight="28" d:DesignWidth="400">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="16"></ColumnDefinition> <!-- UP/Down images-->
+            <ColumnDefinition Width="8"></ColumnDefinition>
+            <ColumnDefinition Width="auto"></ColumnDefinition>
+            <ColumnDefinition Width="8"></ColumnDefinition>
+            <ColumnDefinition></ColumnDefinition>
+            <ColumnDefinition Width="8"></ColumnDefinition>
+            <ColumnDefinition></ColumnDefinition>
+            <ColumnDefinition Width="8"></ColumnDefinition>
+            <ColumnDefinition></ColumnDefinition>
+            <ColumnDefinition Width="8"></ColumnDefinition>
+            <ColumnDefinition Width="16"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+            </Grid.RowDefinitions>
+            <Button Grid.Row="0" x:Name="btnQuantityUp" Click="btnQuantityUp_Click" Style="{DynamicResource ToolbarButton}">
+                <Image Width="8" Height="8" Source="/Images/navigate_open_16.png"></Image>
+            </Button>
+            <Button Grid.Row="1" x:Name="btnQuantityDown" Click="btnQuantityDown_Click" Style="{DynamicResource ToolbarButton}">
+                <Image Width="8" Height="8" Source="/Images/navigate_close_16.png"></Image>
+            </Button>
+        </Grid>
+        <TextBox x:Name="txtQuantity" Text="{Binding Path=Quantity}" Grid.Column="2" Height="20" Width="40" HorizontalContentAlignment="Right" VerticalAlignment="Center"></TextBox>
+        <GridSplitter Grid.Column="3"></GridSplitter>
+        <ComboBox Grid.Column="4" x:Name="cboCondition" SelectedValue="{Binding Path=ConditionId}" Height="20"></ComboBox>
+        <GridSplitter Grid.Column="5"></GridSplitter>
+        <ComboBox Grid.Column="6" x:Name="cboLocation" SelectedValue="{Binding Path=LocationId}" Height="20"></ComboBox>
+        <GridSplitter Grid.Column="7"></GridSplitter>
+        <ComboBox Grid.Column="8" x:Name="cboSupplierdeal" SelectedValue="{Binding Path=SupplierDealId}" Height="20"></ComboBox>
+        <GridSplitter Grid.Column="9"></GridSplitter>
+        <Button Grid.Column="10" x:Name="btnDeleteStock" Click="btnDeleteStock_Click" Style="{DynamicResource ToolbarButton}">
+            <Image Width="16" Height="16" Source="/Images/delete_16.png"></Image>
+        </Button>
+    </Grid>
+</UserControl>

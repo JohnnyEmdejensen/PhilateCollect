@@ -1,5 +1,4 @@
-﻿using PhilateCollect.Entity;
-using PhilateCollect.Repository;
+﻿using PhilateCollect.Repository;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -9,7 +8,7 @@ namespace PhilateCollect.Client.Wpf.Internals
 {
     public class DataShare
     {
-        private List<Stamp>? stampCollection;
+        private List<Entity.Stamp>? stampCollection;
 
         public Repository.Repositories Repositories { get; private set; }
         public List<Entity.Continent>? ContinentCollection { get; private set; }
@@ -24,6 +23,10 @@ namespace PhilateCollect.Client.Wpf.Internals
         public List<Entity.PublicationCountryCoinLink>? PublicationCountryCoinLinkCollection { get; private set; }
         public List<Models.PublicationCountryCoinLinkView>? PublicationCountryCoinLinkViewCollection { get; private set; }
         public List<Entity.Topic>? TopicCollection { get; private set; }
+        public List<Entity.Condition>? ConditionCollection { get; private set; }
+        public List<Entity.Location>? LocationCollection { get; private set; }
+        public List<Entity.Supplier>? SupplierCollection { get; private set; }
+        public List<Entity.SupplierDeals>? SupplierDealCollection { get; private set; }
         public List<Entity.Stamp>? StampCollection 
         { 
             get => stampCollection;
@@ -74,6 +77,18 @@ namespace PhilateCollect.Client.Wpf.Internals
             Repositories.TopicRepository.TopicCreated += TopicRepository_TopicCreated;
             Repositories.TopicRepository.TopicDeleted += TopicRepository_TopicDeleted;
             Repositories.TopicRepository.TopicUpdated += TopicRepository_TopicUpdated;
+            Repositories.ConditionRepository.ConditionCreated += ConditionRepository_ConditionCreated;
+            Repositories.ConditionRepository.ConditionDeleted += ConditionRepository_ConditionDeleted;
+            Repositories.ConditionRepository.ConditionUpdated += ConditionRepository_ConditionUpdated;
+            Repositories.LocationRepository.LocationCreated += LocationRepository_LocationCreated;
+            Repositories.LocationRepository.LocationDeleted += LocationRepository_LocationDeleted;
+            Repositories.LocationRepository.LocationUpdated += LocationRepository_LocationUpdated;
+            Repositories.SupplierDealRepository.SupplierDealCreated += SupplierDealRepository_SupplierDealCreated;
+            Repositories.SupplierDealRepository.SupplierDealDeleted += SupplierDealRepository_SupplierDealDeleted;
+            Repositories.SupplierDealRepository.SupplierDealUpdated += SupplierDealRepository_SupplierDealUpdated;
+            Repositories.SupplierRepository.SupplierCreated += SupplierRepository_SupplierCreated;
+            Repositories.SupplierRepository.SupplierDeleted += SupplierRepository_SupplierDeleted;
+            Repositories.SupplierRepository.SupplierUpdated += SupplierRepository_SupplierUpdated;
         }
 
 
@@ -91,6 +106,10 @@ namespace PhilateCollect.Client.Wpf.Internals
             GetCoins();
             GetPublicationCountryCoinLinks();
             GetTopics();
+            GetConditions();
+            GetLocations();
+            GetSuppliers();
+            GetSupplierDeals();
             Mouse.OverrideCursor = c;
         }
 
@@ -196,6 +215,50 @@ namespace PhilateCollect.Client.Wpf.Internals
                 records = records.OrderBy(x => x.Value).ToList();
             TopicCollection = records;
             App.EventHelper.RaiseTopicCollectionChangedEvent();
+            Mouse.OverrideCursor = c;
+        }
+        private void GetConditions()
+        {
+            var c = Mouse.OverrideCursor;
+            Mouse.OverrideCursor = Cursors.Wait;
+            var records = Repositories.ConditionRepository.GetAll();
+            if (records != null && records.Count > 0)
+                records = records.OrderBy(x => x.Value).ToList();
+            ConditionCollection = records;
+            App.EventHelper.RaiseConditionCollectionChangedEvent();
+            Mouse.OverrideCursor = c;
+        }
+        private void GetLocations()
+        {
+            var c = Mouse.OverrideCursor;
+            Mouse.OverrideCursor = Cursors.Wait;
+            var records = Repositories.LocationRepository.GetAll();
+            if (records != null && records.Count > 0)
+                records = records.OrderBy(x => x.Value).ToList();
+            LocationCollection = records;
+            App.EventHelper.RaiseLocationCollectionChangedEvent();
+            Mouse.OverrideCursor = c;
+        }
+        private void GetSuppliers()
+        {
+            var c = Mouse.OverrideCursor;
+            Mouse.OverrideCursor = Cursors.Wait;
+            var records = Repositories.SupplierRepository.GetAll();
+            if (records != null && records.Count > 0)
+                records = records.OrderByDescending(x => x.Name).ToList();
+            SupplierCollection = records;
+            App.EventHelper.RaiseSupplierCollectionChangedEvent();
+            Mouse.OverrideCursor = c;
+        }
+        private void GetSupplierDeals()
+        {
+            var c = Mouse.OverrideCursor;
+            Mouse.OverrideCursor = Cursors.Wait;
+            var records = Repositories.SupplierDealRepository.GetAll();
+            if (records != null && records.Count > 0)
+                records = records.OrderByDescending(x => x.Purchased).ToList();
+            SupplierDealCollection = records;
+            App.EventHelper.RaiseLocationCollectionChangedEvent();
             Mouse.OverrideCursor = c;
         }
         private void ModelPublicationCountryCategoryLinkCollection()
@@ -464,6 +527,62 @@ namespace PhilateCollect.Client.Wpf.Internals
         private void TopicRepository_TopicCreated(object sender, TopicEventArgs e)
         {
             GetTopics();
+        }
+        private void ConditionRepository_ConditionUpdated(object sender, ConditionEventArgs e)
+        {
+            GetConditions();
+        }
+
+        private void ConditionRepository_ConditionDeleted(object sender, ConditionEventArgs e)
+        {
+            GetConditions();
+        }
+
+        private void ConditionRepository_ConditionCreated(object sender, ConditionEventArgs e)
+        {
+            GetConditions();
+        }
+        private void LocationRepository_LocationUpdated(object sender, LocationEventArgs e)
+        {
+            GetLocations();
+        }
+
+        private void LocationRepository_LocationDeleted(object sender, LocationEventArgs e)
+        {
+            GetLocations();
+        }
+
+        private void LocationRepository_LocationCreated(object sender, LocationEventArgs e)
+        {
+            GetLocations();
+        }
+        private void SupplierRepository_SupplierUpdated(object sender, SupplierEventArgs e)
+        {
+            GetSuppliers();
+        }
+
+        private void SupplierRepository_SupplierDeleted(object sender, SupplierEventArgs e)
+        {
+            GetSuppliers();
+        }
+
+        private void SupplierRepository_SupplierCreated(object sender, SupplierEventArgs e)
+        {
+            GetSuppliers();
+        }
+        private void SupplierDealRepository_SupplierDealUpdated(object sender, SupplierDealEventArgs e)
+        {
+            GetSupplierDeals();
+        }
+
+        private void SupplierDealRepository_SupplierDealDeleted(object sender, SupplierDealEventArgs e)
+        {
+            GetSupplierDeals();
+        }
+
+        private void SupplierDealRepository_SupplierDealCreated(object sender, SupplierDealEventArgs e)
+        {
+            GetSupplierDeals();
         }
     }
 }

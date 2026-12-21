@@ -464,5 +464,12 @@ namespace PhilateCollect.Client.Wpf.Dialogs
                 _image = App.DataShare.Repositories.StampImageRepository.Update(_image);
             }
         }
+
+        private void btnAddStock_Click(object sender, RoutedEventArgs e)
+        {
+            Components.StockItem stockItem = new();
+            stockItem.Height = 28;
+            pnlStocks.Children.Add(stockItem);
+        }
     }
 }

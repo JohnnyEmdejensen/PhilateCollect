@@ -366,7 +366,25 @@
                 <GridSplitter Grid.Column="1" Background="{DynamicResource dialog.bordercolor}"></GridSplitter>
                 <TabControl Grid.Column="2">
                     <TabItem Header="{DynamicResource stamp.tab.header.stocks}">
-
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="25"></RowDefinition>
+                                <RowDefinition Height="3"></RowDefinition>
+                                <RowDefinition></RowDefinition>
+                                <RowDefinition Height="8"></RowDefinition>
+                            </Grid.RowDefinitions>
+                            <StackPanel Grid.Row="0" Margin="8 0 8 0" Orientation="Horizontal">
+                                <Button x:Name="btnAddStock" Click="btnAddStock_Click" Height="24" Width="24" Style="{DynamicResource ToolbarButton}">
+                                    <Image Width="16" Height="16" Source="/Images/add_16.png"></Image>
+                                </Button>
+                            </StackPanel>
+                            <Label Grid.Row="1" Background="{DynamicResource desktop.bordercolor}"></Label>
+                            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                <StackPanel x:Name="pnlStocks" Margin="8 0 8 0" Orientation="Vertical">
+                                    
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Grid>
                     </TabItem>
                     <TabItem Header="{DynamicResource stamp.tab.header.images}">
                         <Grid>
