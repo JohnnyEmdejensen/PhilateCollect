@@ -45,6 +45,8 @@
     <system:String x:Key="ribbon.data.systemdata.header.coins">Coins</system:String>
     <system:String x:Key="ribbon.data.systemdata.header.publicationcountrycoinlink">Publicationcountry Coinlink</system:String>
     <system:String x:Key="ribbon.data.systemdata.header.topics">Topics</system:String>
+    <system:String x:Key="ribbon.data.systemdata.header.suppliers">Suppliers</system:String>
+    <system:String x:Key="ribbon.data.systemdata.header.supplierdeals">Supplierdeals</system:String>
 
     <system:String x:Key="continent.header.title">Continent Informations</system:String>
     <system:String x:Key="continent.title.countries">Continents</system:String>
@@ -141,6 +143,19 @@
 
     <system:String x:Key="topic.header.title">Topic Informations</system:String>
     <system:String x:Key="topic.header.topics">Topics</system:String>
+
+    <system:String x:Key="supplier.header.title">Supplier Informations</system:String>
+    <system:String x:Key="supplier.header.suppliers">Suppliers</system:String>
+    <system:String x:Key="supplier.header.name">NAME</system:String>
+    <system:String x:Key="supplier.header.address">ADDRESS</system:String>
+    <system:String x:Key="supplier.header.zip">ZIPCODE</system:String>
+    <system:String x:Key="supplier.header.city">CITY</system:String>
+    <system:String x:Key="supplier.header.country">COUNTRY</system:String>
+    <system:String x:Key="supplier.grid.column.header.name">Name</system:String>
+    <system:String x:Key="supplier.grid.column.header.address">Address</system:String>
+    <system:String x:Key="supplier.grid.column.header.zip">Zip</system:String>
+    <system:String x:Key="supplier.grid.column.header.city">City</system:String>
+    <system:String x:Key="supplier.grid.column.header.country">Country</system:String>
 
     <system:String x:Key="wanttodeletecontinent">Are you sure to delete this continent|{0}?</system:String>
     <system:String x:Key="deletecontinent">Delete continent</system:String>

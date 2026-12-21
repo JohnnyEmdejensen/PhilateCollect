@@ -701,5 +701,15 @@ namespace PhilateCollect.Client.Wpf
             dgStamps.ItemsSource = App.DataShare.StampViewCollection;
             dgStamps.EndInit();
         }
+
+        private void btnSuppliers_Click(object sender, RoutedEventArgs e)
+        {
+            App.DialogHelper.ShowSuppliers(null);
+        }
+
+        private void btnSupplierDeals_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }

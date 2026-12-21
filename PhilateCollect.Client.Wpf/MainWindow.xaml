@@ -61,6 +61,8 @@
                         <RibbonButton x:Name="btnCoins" Label="{DynamicResource ribbon.data.systemdata.header.coins}" Click="btnCoins_Click" LargeImageSource="/Images/currency_dollar_32.png" SmallImageSource="/Images/currency_dollar_16.png"></RibbonButton>
                         <RibbonButton x:Name="btnPublicationCountryCoinLink" Label="{DynamicResource ribbon.data.systemdata.header.publicationcountrycoinlink}" Click="btnPublicationCountryCoinLink_Click" LargeImageSource="/Images/currency_dollar_link_32.png" SmallImageSource="/Images/currency_dollar_link_16.png"></RibbonButton>
                         <RibbonButton x:Name="btnTopics" Label="{DynamicResource ribbon.data.systemdata.header.topics}" Click="btnTopics_Click" LargeImageSource="/Images/bottle_32.png" SmallImageSource="/Images/bottle_16.png"></RibbonButton>
+                        <RibbonButton x:Name="btnSuppliers" Label="{DynamicResource ribbon.data.systemdata.header.suppliers}" Click="btnSuppliers_Click" LargeImageSource="/Images/businessman_32.png" SmallImageSource="/Images/businessman_16.png"></RibbonButton>
+                        <RibbonButton x:Name="btnSupplierDeals" Label="{DynamicResource ribbon.data.systemdata.header.supplierdeals}" Click="btnSupplierDeals_Click" LargeImageSource="/Images/briefcase2_document_32.png" SmallImageSource="/Images/briefcase2_document_16.png"></RibbonButton>
                     </RibbonGroup>
                 </RibbonTab>
             </Ribbon>

@@ -28,7 +28,12 @@ namespace PhilateCollect.Client.Wpf.Internals
         public event DefaultHandler? ConditionCollectionChanged;
         public event DefaultHandler? LocationCollectionChanged;
         public event DefaultHandler? SupplierCollectionChanged;
+        public event DefaultHandler? SupplierViewCollectionChanged;
 
+        public void RaiseSupplierViewCollectionChangedEvent()
+        {
+            SupplierViewCollectionChanged?.Invoke(this, EventArgs.Empty);
+        }
         public void RaiseSupplierCollectionChangedEvent()
         {
             SupplierCollectionChanged?.Invoke(this, EventArgs.Empty);
