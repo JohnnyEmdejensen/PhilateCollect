@@ -151,11 +151,28 @@
     <system:String x:Key="supplier.header.zip">ZIPCODE</system:String>
     <system:String x:Key="supplier.header.city">CITY</system:String>
     <system:String x:Key="supplier.header.country">COUNTRY</system:String>
+    <system:String x:Key="supplier.header.website">WEBSITE</system:String>
     <system:String x:Key="supplier.grid.column.header.name">Name</system:String>
     <system:String x:Key="supplier.grid.column.header.address">Address</system:String>
     <system:String x:Key="supplier.grid.column.header.zip">Zip</system:String>
     <system:String x:Key="supplier.grid.column.header.city">City</system:String>
     <system:String x:Key="supplier.grid.column.header.country">Country</system:String>
+
+    <system:String x:Key="supplierdeal.header.title">Supplierdeal Informations</system:String>
+    <system:String x:Key="supplierdeal.header.supplierdeals">Supplierdeals</system:String>
+    <system:String x:Key="supplierdeal.header.supplier">SUPPLIER</system:String>
+    <system:String x:Key="supplierdeal.header.purchased">PURCHASED</system:String>
+    <system:String x:Key="supplierdeal.header.productnumber">PRODUCT NUMBER</system:String>
+    <system:String x:Key="supplierdeal.header.ordernumber">ORDER NUMBER</system:String>
+    <system:String x:Key="supplierdeal.header.invoicetnumber">INVOICE NUMBER</system:String>
+    <system:String x:Key="supplierdeal.header.description">DESCRIPTION</system:String>
+    <system:String x:Key="supplierdeal.header.price">PRICE</system:String>
+    <system:String x:Key="supplierdeal.header.items">ITEMS</system:String>
+    <system:String x:Key="supplierdeal.grid.column.header.supplier">Supplier</system:String>
+    <system:String x:Key="supplierdeal.grid.column.header.purchased">Purchased</system:String>
+    <system:String x:Key="supplierdeal.grid.column.header.productnumber">Product</system:String>
+    <system:String x:Key="supplierdeal.grid.column.header.price">Price</system:String>
+    <system:String x:Key="supplierdeal.grid.column.header.items">Items</system:String>
 
     <system:String x:Key="wanttodeletecontinent">Are you sure to delete this continent|{0}?</system:String>
     <system:String x:Key="deletecontinent">Delete continent</system:String>

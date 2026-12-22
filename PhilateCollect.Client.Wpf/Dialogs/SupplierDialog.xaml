@@ -85,6 +85,22 @@
                 <Button x:Name="btnDelete" Click="btnDelete_Click" Style="{DynamicResource ToolbarButton}">
                     <Image Width="24" Height="24" Source="/Images/delete_24.png"></Image>
                 </Button>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="8"></ColumnDefinition>
+                        <ColumnDefinition Width="3"></ColumnDefinition>
+                        <ColumnDefinition Width="8"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="2"></RowDefinition>
+                        <RowDefinition></RowDefinition>
+                        <RowDefinition Height="2"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <Label Grid.Row="1" Grid.Column="1" Background="{DynamicResource desktop.bordercolor}"></Label>
+                </Grid>
+                <Button x:Name="btnWeb" Click="btnWeb_Click" IsEnabled="False" Style="{DynamicResource ToolbarButton}">
+                    <Image Width="24" Height="24" Source="/Images/earth_location_16.png"></Image>
+                </Button>
             </StackPanel>
             <Label Grid.Row="5" Background="{DynamicResource desktop.bordercolor}"></Label>
             <Grid Grid.Row="6">
@@ -154,6 +170,16 @@
                             </Grid.RowDefinitions>
                             <Label Content="{DynamicResource supplier.header.country}" Style="{StaticResource HeaderLabel}"></Label>
                             <ComboBox x:Name="cboCountry" Grid.Row="1" SelectedValue="{Binding CountryId}"></ComboBox>
+                        </Grid>
+                    </Grid>
+                    <Grid Grid.Row="8">
+                        <Grid Grid.Column="0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="16"></RowDefinition>
+                                <RowDefinition></RowDefinition>
+                            </Grid.RowDefinitions>
+                            <Label Content="{DynamicResource supplier.header.website}" Style="{StaticResource HeaderLabel}"></Label>
+                            <TextBox Grid.Row="1" MaxLength="128" Text="{Binding Website}"></TextBox>
                         </Grid>
                     </Grid>
                 </Grid>

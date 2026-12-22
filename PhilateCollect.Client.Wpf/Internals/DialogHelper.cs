@@ -9,6 +9,14 @@ namespace PhilateCollect.Client.Wpf.Internals
 {
     public class DialogHelper
     {
+        public void ShowSupplierdeals(Entity.SupplierDeals? Deal)
+        {
+            Dialogs.SupplierdealDialog frm = new Dialogs.SupplierdealDialog
+            {
+                DataContext = Deal,
+            };
+            frm.Show();
+        }
         public void ShowSuppliers(Entity.Supplier? Supplier)
         {
             Dialogs.SupplierDialog frm = new Dialogs.SupplierDialog
@@ -264,6 +272,20 @@ namespace PhilateCollect.Client.Wpf.Internals
             Ctrl.EndInit();
         }
         public void FillSupplierGrid(DataGrid Ctrl, List<Models.SupplierView>? Items)
+        {
+            Ctrl.BeginInit();
+            Ctrl.ItemsSource = Items;
+            Ctrl.EndInit();
+        }
+        public void FillSupplierCombobox(ComboBox Ctrl, List<Entity.Supplier>? Items)
+        {
+            Ctrl.BeginInit();
+            Ctrl.ItemsSource = Items;
+            Ctrl.DisplayMemberPath = "Name";
+            Ctrl.SelectedValuePath = "Id";
+            Ctrl.EndInit();
+        }
+        public void FillSupplierDealGrid(DataGrid Ctrl, List<Models.SupplierdealView>? Items)
         {
             Ctrl.BeginInit();
             Ctrl.ItemsSource = Items;

@@ -28,6 +28,7 @@ namespace PhilateCollect.Client.Wpf.Internals
         public List<Entity.Supplier>? SupplierCollection { get; private set; }
         public List<Models.SupplierView>? SupplierViewCollection { get; private set; }
         public List<Entity.SupplierDeals>? SupplierDealCollection { get; private set; }
+        public List<Models.SupplierdealView>? SupplierDealViewCollection { get; private set; }
         public List<Entity.Stamp>? StampCollection 
         { 
             get => stampCollection;
@@ -49,6 +50,7 @@ namespace PhilateCollect.Client.Wpf.Internals
             App.EventHelper.PublicationCountryCoinLinkCollectionChanged += EventHelper_PublicationCountryCoinLinkCollectionChanged;
             App.EventHelper.StampCollectionChanged += EventHelper_StampCollectionChanged;
             App.EventHelper.SupplierCollectionChanged += EventHelper_SupplierCollectionChanged;
+            App.EventHelper.SupplierDealCollectionChanged += EventHelper_SupplierDealCollectionChanged;
             Repositories.ContinentRepository.ContinentCreated += ContinentRepository_ContinentCreated;
             Repositories.ContinentRepository.ContinentDeleted += ContinentRepository_ContinentDeleted;
             Repositories.ContinentRepository.ContinentUpdated += ContinentRepository_ContinentUpdated;
@@ -259,7 +261,7 @@ namespace PhilateCollect.Client.Wpf.Internals
             if (records != null && records.Count > 0)
                 records = records.OrderByDescending(x => x.Purchased).ToList();
             SupplierDealCollection = records;
-            App.EventHelper.RaiseLocationCollectionChangedEvent();
+            App.EventHelper.RaiseSupplierDealCollectionChangedEvent();
             Mouse.OverrideCursor = c;
         }
         private void ModelPublicationCountryCategoryLinkCollection()
@@ -400,6 +402,37 @@ namespace PhilateCollect.Client.Wpf.Internals
                 SupplierViewCollection.Add(s);
             }
             App.EventHelper.RaiseSupplierViewCollectionChangedEvent();
+        }
+        private void ModelSupplierDealCollection()
+        {
+            if (SupplierDealCollection == null || SupplierDealCollection.Count == 0) return;
+            SupplierDealViewCollection = new();
+            foreach (var deal in SupplierDealCollection)
+            {
+                Models.SupplierdealView d = new Models.SupplierdealView
+                {
+                    Description = deal.Description,
+                    Id = deal.Id,
+                    InvoiceNumber = deal.InvoiceNumber,
+                    Items = deal.Items,
+                    OrderNumber = deal.OrderNumber,
+                    Price = deal.Price,
+                    ProductNumber = deal.ProductNumber,
+                    Purchased = deal.Purchased,
+                    PurchesedFormatted = App.ToolsHelper.ConvertIssuedToString(deal.Purchased),                    
+                    SupplierId = deal.SupplierId,
+                };
+                if (App.DataShare.SupplierCollection != null && App.DataShare.SupplierCollection.Count > 0)
+                {
+                    var supplier = App.DataShare.SupplierCollection.FirstOrDefault(x => x.Id == deal.SupplierId);
+                    if (supplier != null)
+                    {
+                        d.Supplier = supplier.Name;
+                    }
+                }
+                SupplierDealViewCollection.Add(d);
+            }
+            App.EventHelper.RaiseSupplierDealViewCollectionChangedEvent();
         }
         private void ContinentRepository_ContinentUpdated(object sender, Repository.ContinentEventArgs e)
         {
@@ -544,6 +577,10 @@ namespace PhilateCollect.Client.Wpf.Internals
         private void EventHelper_SupplierCollectionChanged(object sender, EventArgs e)
         {
             ModelSupplierColection();
+        }
+        private void EventHelper_SupplierDealCollectionChanged(object sender, EventArgs e)
+        {
+            ModelSupplierDealCollection();
         }
 
 

@@ -80,6 +80,31 @@ namespace PhilateCollect.Client.Wpf.Internals
             result = year + " " + month + " " + day;
             return result.Trim();
         }
+        public long ConvertStringToIssued(string? Value)
+        {
+            long result = 0;
+            if (Value != null)
+            {
+                var arrParts = Value.Split(" ", StringSplitOptions.RemoveEmptyEntries);
+                if (arrParts.Length == 3)
+                {
+                    string m = arrParts[1].ToLower();
+                    int year = Convert.ToInt32(arrParts[0]);
+                    int day = Convert.ToInt32(arrParts[2]);
+                    int month = 0;
+                    for (int i = 0; i < months.Length; i++)
+                    {
+                        if (m.Equals(months[i].ToLower()))
+                        {
+                            month = i;
+                            break;
+                        }
+                    }
+                    result = Convert.ToInt64( string.Format("{0:0000}{1:00}{2:00}000000", year, month, day));
+                }
+            }
+            return result;
+        }
         public List<Entity.Category>? CategoryCountryFilter(Entity.PublicationCountry? Country)
         {
             List<Entity.Category>? result = null;

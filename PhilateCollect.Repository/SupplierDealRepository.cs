@@ -41,6 +41,11 @@ namespace PhilateCollect.Repository
             record.Price = Source.Price;
             record.Purchased = Source.Purchased;
             record.SupplierId = Source.SupplierId;
+            record.ProductNumber = Source.ProductNumber;
+            record.InvoiceNumber = Source.InvoiceNumber;
+            record.OrderNumber = Source.OrderNumber;
+            record.Description = Source.Description;
+
             _context.SaveChanges();
             SupplierDealUpdated?.Invoke(this, new(record));
             return record;

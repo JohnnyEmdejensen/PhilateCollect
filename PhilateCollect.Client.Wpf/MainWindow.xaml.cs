@@ -709,7 +709,7 @@ namespace PhilateCollect.Client.Wpf
 
         private void btnSupplierDeals_Click(object sender, RoutedEventArgs e)
         {
-
+            App.DialogHelper.ShowSupplierdeals(null);
         }
     }
 }

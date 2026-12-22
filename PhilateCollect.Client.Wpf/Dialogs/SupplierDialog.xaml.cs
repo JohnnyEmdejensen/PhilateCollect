@@ -1,6 +1,7 @@
 ﻿using PhilateCollect.Entity;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -57,6 +58,7 @@ namespace PhilateCollect.Client.Wpf.Dialogs
         {
             _supplier = DataContext as Entity.Supplier;
             if (_supplier == null) return;
+
             if (_supplier.Id ==0)
             {
                 _supplier = App.DataShare.Repositories.SupplierRepository.Create(_supplier);
@@ -227,12 +229,14 @@ namespace PhilateCollect.Client.Wpf.Dialogs
 
         private void dgSuppliers_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
+            btnWeb.IsEnabled = false;
             var item = dgSuppliers.SelectedItem as Models.SupplierView;
             if (item == null || App.DataShare.SupplierCollection == null) return;
             _supplier = App.DataShare.SupplierCollection.FirstOrDefault(x => x.Id == item.Id);
             DataContext = _supplier;
             SetGui();
             txtName.Focus();
+            btnWeb.IsEnabled = true;
         }
         private void EventHelper_CountryCollectionChanged(object sender, EventArgs e)
         {
@@ -247,6 +251,19 @@ namespace PhilateCollect.Client.Wpf.Dialogs
             Mouse.OverrideCursor = Cursors.Wait;
             App.DialogHelper.FillSupplierGrid(dgSuppliers, App.DataShare.SupplierViewCollection);
             Mouse.OverrideCursor = c;
+        }
+
+        private void btnWeb_Click(object sender, RoutedEventArgs e)
+        {
+            _supplier = DataContext as Entity.Supplier;
+            if (_supplier == null) return;
+            string url = _supplier.Website ?? "";
+            if (string.IsNullOrEmpty(url)) return;
+            Process.Start(new ProcessStartInfo
+            {
+                FileName = url,
+                UseShellExecute = true
+            });
         }
     }
 }

@@ -15,6 +15,8 @@ namespace PhilateCollect.Entity
         public string? Zipcode { get; set; }
         [MaxLength(128)]
         public string? City { get; set; }
+        [MaxLength(1024)]
+        public string? Website { get; set; }
         public long? CountryId { get; set; }
     }
 }
