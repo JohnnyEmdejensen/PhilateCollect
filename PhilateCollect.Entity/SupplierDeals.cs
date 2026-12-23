@@ -20,6 +20,7 @@ namespace PhilateCollect.Entity
         public string? ProductNumber { get; set; }
         [MaxLength(1024)]
         public string? Description { get; set; }
+        public bool IsVisible { get; set; }
 
         [NotMapped]
         public string? PurchesedFormatted { get; set; }

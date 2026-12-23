@@ -168,6 +168,7 @@
     <system:String x:Key="supplierdeal.header.description">DESCRIPTION</system:String>
     <system:String x:Key="supplierdeal.header.price">PRICE</system:String>
     <system:String x:Key="supplierdeal.header.items">ITEMS</system:String>
+    <system:String x:Key="supplierdeal.header.visible">VISIBLE</system:String>
     <system:String x:Key="supplierdeal.grid.column.header.supplier">Supplier</system:String>
     <system:String x:Key="supplierdeal.grid.column.header.purchased">Purchased</system:String>
     <system:String x:Key="supplierdeal.grid.column.header.productnumber">Product</system:String>

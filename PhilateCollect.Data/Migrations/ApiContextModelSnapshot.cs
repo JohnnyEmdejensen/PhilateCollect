@@ -684,6 +684,9 @@ namespace PhilateCollect.Data.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("IsVisible")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int?>("Items")
                         .HasColumnType("INTEGER");
 

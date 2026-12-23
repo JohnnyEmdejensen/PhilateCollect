@@ -108,12 +108,27 @@
                         <RowDefinition></RowDefinition>
                     </Grid.RowDefinitions>
                     <Grid Grid.Row="0">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="16"></RowDefinition>
-                            <RowDefinition></RowDefinition>
-                        </Grid.RowDefinitions>
-                        <Label Content="{DynamicResource supplierdeal.header.supplier}" Style="{StaticResource HeaderLabel}"></Label>
-                        <ComboBox x:Name="cboSupplier" Grid.Row="1" SelectedValue="{Binding SupplierId}"></ComboBox>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition></ColumnDefinition>
+                            <ColumnDefinition Width="8"></ColumnDefinition>
+                            <ColumnDefinition Width="48"></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+                        <Grid Grid.Column="0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="16"></RowDefinition>
+                                <RowDefinition></RowDefinition>
+                            </Grid.RowDefinitions>
+                            <Label Content="{DynamicResource supplierdeal.header.supplier}" Style="{StaticResource HeaderLabel}"></Label>
+                            <ComboBox x:Name="cboSupplier" Grid.Row="1" SelectedValue="{Binding SupplierId}"></ComboBox>
+                        </Grid>
+                        <Grid Grid.Column="2">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="16"></RowDefinition>
+                                <RowDefinition></RowDefinition>
+                            </Grid.RowDefinitions>
+                            <Label Content="{DynamicResource supplierdeal.header.visible}" Style="{StaticResource HeaderLabel}"></Label>
+                            <CheckBox Grid.Row="1" IsChecked="{Binding IsVisible}" VerticalAlignment="Center" HorizontalAlignment="Center"></CheckBox>
+                        </Grid>
                     </Grid>
                     <Grid Grid.Row="2">
                         <Grid.ColumnDefinitions>
