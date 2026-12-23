@@ -122,7 +122,7 @@ namespace PhilateCollect.Client.Wpf.Internals
             Mouse.OverrideCursor = Cursors.Wait;
             var records = Repositories.ContinentRepository.GetAll();
             if (records != null)
-                records = records.OrderBy(x => x.Value).ToList();
+                records = records.OrderBy(x => x.Sort).ToList();
             ContinentCollection = records;
             App.EventHelper.RaiseContinentCollectionChangedEvent();
             Mouse.OverrideCursor = c;

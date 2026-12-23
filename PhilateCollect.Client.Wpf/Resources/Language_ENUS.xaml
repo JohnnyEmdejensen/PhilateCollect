@@ -85,6 +85,7 @@
     <system:String x:Key="category.header.key">KEY</system:String>
     <system:String x:Key="category.header.value">VALUE</system:String>
     <system:String x:Key="category.header.ukvalue">UK VALUE</system:String>
+    <system:String x:Key="category.header.sort">SORT</system:String>
     <system:String x:Key="category.header.publicationcountry">PUBLICATION COUNTRY</system:String>
     <system:String x:Key="category.grid.column.header.key">Key</system:String>
     <system:String x:Key="category.grid.column.header.value">Value</system:String>
@@ -100,6 +101,7 @@
     <system:String x:Key="color.header.title">Color Informations</system:String>
     <system:String x:Key="color.title.colors">Colors</system:String>
     <system:String x:Key="color.header.key">KEY</system:String>
+    <system:String x:Key="color.header.sort">SORT</system:String>
     <system:String x:Key="color.header.value">VALUE</system:String>
     <system:String x:Key="color.header.ukvalue">UK VALUE</system:String>
     <system:String x:Key="color.grid.column.header.key">Key</system:String>

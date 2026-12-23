@@ -131,6 +131,14 @@
                         <Label Content="{DynamicResource color.header.ukvalue}" Style="{StaticResource HeaderLabel}"></Label>
                         <TextBox Grid.Row="1" Text="{Binding UKValue}"></TextBox>
                     </Grid>
+                    <Grid Grid.Row="6">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="16"></RowDefinition>
+                            <RowDefinition></RowDefinition>
+                        </Grid.RowDefinitions>
+                        <Label Content="{DynamicResource color.header.sort}" Style="{StaticResource HeaderLabel}"></Label>
+                        <TextBox Grid.Row="1" MaxLength="8" Text="{Binding Sort}" Width="80" HorizontalAlignment="Left"></TextBox>
+                    </Grid>
                 </Grid>
                 <GridSplitter Grid.Column="1"></GridSplitter>
                 <Grid Grid.Column="2">
