@@ -40,6 +40,7 @@ namespace PhilateCollect.Repository
             if (record == null) return null;
             record.Key = Source.Key;
             record.Value = Source.Value;
+            record.Sort = Source.Sort;
             _context.SaveChanges();
             ContinentUpdated?.Invoke(this, new(record));
             return record;

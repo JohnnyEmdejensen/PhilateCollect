@@ -63,6 +63,7 @@
                         <RibbonButton x:Name="btnTopics" Label="{DynamicResource ribbon.data.systemdata.header.topics}" Click="btnTopics_Click" LargeImageSource="/Images/bottle_32.png" SmallImageSource="/Images/bottle_16.png"></RibbonButton>
                         <RibbonButton x:Name="btnSuppliers" Label="{DynamicResource ribbon.data.systemdata.header.suppliers}" Click="btnSuppliers_Click" LargeImageSource="/Images/businessman_32.png" SmallImageSource="/Images/businessman_16.png"></RibbonButton>
                         <RibbonButton x:Name="btnSupplierDeals" Label="{DynamicResource ribbon.data.systemdata.header.supplierdeals}" Click="btnSupplierDeals_Click" LargeImageSource="/Images/briefcase2_document_32.png" SmallImageSource="/Images/briefcase2_document_16.png"></RibbonButton>
+                        <RibbonButton x:Name="btnLocations" Label="{DynamicResource ribbon.data.systemdata.header.locations}" Click="btnLocations_Click" LargeImageSource="/Images/cabinet_32.png" SmallImageSource="/Images/cabinet_16.png"></RibbonButton>
                     </RibbonGroup>
                 </RibbonTab>
             </Ribbon>

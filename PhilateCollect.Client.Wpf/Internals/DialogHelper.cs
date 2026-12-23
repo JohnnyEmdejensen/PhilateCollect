@@ -9,6 +9,14 @@ namespace PhilateCollect.Client.Wpf.Internals
 {
     public class DialogHelper
     {
+        public void ShowLocations(Entity.Location? Location)
+        {
+            Dialogs.LocationDialog frm = new Dialogs.LocationDialog
+            {
+                DataContext = Location,
+            };
+            frm.Show();
+        }
         public void ShowSupplierdeals(Entity.SupplierDeals? Deal)
         {
             Dialogs.SupplierdealDialog frm = new Dialogs.SupplierdealDialog
@@ -286,6 +294,12 @@ namespace PhilateCollect.Client.Wpf.Internals
             Ctrl.EndInit();
         }
         public void FillSupplierDealGrid(DataGrid Ctrl, List<Models.SupplierdealView>? Items)
+        {
+            Ctrl.BeginInit();
+            Ctrl.ItemsSource = Items;
+            Ctrl.EndInit();
+        }
+        public void FillLocationGrid(DataGrid Ctrl, List<Entity.Location>? Items)
         {
             Ctrl.BeginInit();
             Ctrl.ItemsSource = Items;

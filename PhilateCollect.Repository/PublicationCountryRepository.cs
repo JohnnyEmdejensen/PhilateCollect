@@ -43,6 +43,7 @@ namespace PhilateCollect.Repository
             record.UKValue = Source.UKValue;
             record.OnlineUrl = Source.OnlineUrl;
             record.CountryId = Source.CountryId;
+            record.Sort = Source.Sort;
             _context.SaveChanges();
             PublicationCountryUpdated?.Invoke(this, new(record));
 

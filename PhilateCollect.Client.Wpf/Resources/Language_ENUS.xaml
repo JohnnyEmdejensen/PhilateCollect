@@ -47,6 +47,7 @@
     <system:String x:Key="ribbon.data.systemdata.header.topics">Topics</system:String>
     <system:String x:Key="ribbon.data.systemdata.header.suppliers">Suppliers</system:String>
     <system:String x:Key="ribbon.data.systemdata.header.supplierdeals">Supplierdeals</system:String>
+    <system:String x:Key="ribbon.data.systemdata.header.locations">Locations</system:String>
 
     <system:String x:Key="continent.header.title">Continent Informations</system:String>
     <system:String x:Key="continent.title.countries">Continents</system:String>
@@ -174,6 +175,9 @@
     <system:String x:Key="supplierdeal.grid.column.header.productnumber">Product</system:String>
     <system:String x:Key="supplierdeal.grid.column.header.price">Price</system:String>
     <system:String x:Key="supplierdeal.grid.column.header.items">Items</system:String>
+
+    <system:String x:Key="location.header.title">Location Informations</system:String>
+    <system:String x:Key="location.header.locations">Locations</system:String>
 
     <system:String x:Key="wanttodeletecontinent">Are you sure to delete this continent|{0}?</system:String>
     <system:String x:Key="deletecontinent">Delete continent</system:String>

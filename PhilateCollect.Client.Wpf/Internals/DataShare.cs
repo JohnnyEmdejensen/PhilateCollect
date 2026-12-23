@@ -237,7 +237,7 @@ namespace PhilateCollect.Client.Wpf.Internals
             Mouse.OverrideCursor = Cursors.Wait;
             var records = Repositories.LocationRepository.GetAll();
             if (records != null && records.Count > 0)
-                records = records.OrderBy(x => x.Value).ToList();
+                records = records.OrderBy(x => x.Key).ToList();
             LocationCollection = records;
             App.EventHelper.RaiseLocationCollectionChangedEvent();
             Mouse.OverrideCursor = c;

@@ -45,7 +45,7 @@ namespace PhilateCollect.Repository
             record.InvoiceNumber = Source.InvoiceNumber;
             record.OrderNumber = Source.OrderNumber;
             record.Description = Source.Description;
-
+            record.IsVisible = Source.IsVisible;
             _context.SaveChanges();
             SupplierDealUpdated?.Invoke(this, new(record));
             return record;

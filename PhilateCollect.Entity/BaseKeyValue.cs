@@ -13,5 +13,6 @@ namespace PhilateCollect.Entity
         public string Value { get; set; } = "";
         [MaxLength(128)]
         public string UKValue { get; set; } = "";
+        public int Sort { get; set; }
     }
 }

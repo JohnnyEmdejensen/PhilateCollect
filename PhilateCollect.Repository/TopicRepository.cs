@@ -40,6 +40,7 @@ namespace PhilateCollect.Repository
             record.Key = Source.Key;
             record.Value = Source.Value;
             record.UKValue = Source.UKValue;
+            record.Sort = Source.Sort;
             _context.SaveChanges();
             TopicUpdated?.Invoke(this, new(record));
             return record;

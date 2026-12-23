@@ -33,6 +33,9 @@ namespace PhilateCollect.Data.Migrations
                         .HasMaxLength(32)
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("Sort")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("UKValue")
                         .IsRequired()
                         .HasMaxLength(128)
@@ -68,6 +71,9 @@ namespace PhilateCollect.Data.Migrations
                         .HasMaxLength(32)
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("Sort")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("UKValue")
                         .IsRequired()
                         .HasMaxLength(128)
@@ -102,6 +108,9 @@ namespace PhilateCollect.Data.Migrations
                         .IsRequired()
                         .HasMaxLength(32)
                         .HasColumnType("TEXT");
+
+                    b.Property<int>("Sort")
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("UKValue")
                         .IsRequired()
@@ -141,6 +150,9 @@ namespace PhilateCollect.Data.Migrations
                     b.Property<long>("PublicationCountryId")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int>("Sort")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("UKValue")
                         .IsRequired()
                         .HasMaxLength(128)
@@ -175,6 +187,9 @@ namespace PhilateCollect.Data.Migrations
                         .IsRequired()
                         .HasMaxLength(32)
                         .HasColumnType("TEXT");
+
+                    b.Property<int>("Sort")
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("UKValue")
                         .IsRequired()
@@ -211,6 +226,9 @@ namespace PhilateCollect.Data.Migrations
                         .HasMaxLength(32)
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("Sort")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("UKValue")
                         .IsRequired()
                         .HasMaxLength(128)
@@ -245,6 +263,9 @@ namespace PhilateCollect.Data.Migrations
                         .IsRequired()
                         .HasMaxLength(32)
                         .HasColumnType("TEXT");
+
+                    b.Property<int>("Sort")
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("UKValue")
                         .IsRequired()
@@ -319,6 +340,9 @@ namespace PhilateCollect.Data.Migrations
                         .HasMaxLength(32)
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("Sort")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("UKValue")
                         .IsRequired()
                         .HasMaxLength(128)
@@ -353,6 +377,9 @@ namespace PhilateCollect.Data.Migrations
                         .IsRequired()
                         .HasMaxLength(32)
                         .HasColumnType("TEXT");
+
+                    b.Property<int>("Sort")
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("UKValue")
                         .IsRequired()
@@ -395,6 +422,9 @@ namespace PhilateCollect.Data.Migrations
                     b.Property<string>("OnlineUrl")
                         .HasMaxLength(512)
                         .HasColumnType("TEXT");
+
+                    b.Property<int>("Sort")
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("UKValue")
                         .IsRequired()
@@ -732,6 +762,9 @@ namespace PhilateCollect.Data.Migrations
                         .HasMaxLength(32)
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("Sort")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("UKValue")
                         .IsRequired()
                         .HasMaxLength(128)
@@ -766,6 +799,9 @@ namespace PhilateCollect.Data.Migrations
                         .IsRequired()
                         .HasMaxLength(32)
                         .HasColumnType("TEXT");
+
+                    b.Property<int>("Sort")
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("UKValue")
                         .IsRequired()

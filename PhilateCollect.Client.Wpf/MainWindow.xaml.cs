@@ -711,5 +711,10 @@ namespace PhilateCollect.Client.Wpf
         {
             App.DialogHelper.ShowSupplierdeals(null);
         }
+
+        private void btnLocations_Click(object sender, RoutedEventArgs e)
+        {
+            App.DialogHelper.ShowLocations(null);
+        }
     }
 }
